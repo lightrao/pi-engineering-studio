@@ -1,0 +1,34 @@
+# Pi Engineering Studio
+
+[English](README.md) · [安装指南](docs/getting-started.md) · [安全说明](SECURITY.md) · [排障](docs/troubleshooting.md)
+
+用 [Pi](https://github.com/earendil-works/pi) 开发软件或游戏的 GitHub 模板。**一家工作室、一个仓库、一个产品。** 你决定产品方向，主会话 Sophia 可以亲自开发，也可以安排工程师分工。
+
+例如，比较两种跳跃手感时，让 designer 制作原型，让 verifier 验证按键和状态变化，最后由玩家判断哪种更好玩。不需要每次都调动整支团队。
+
+## 第一次使用
+
+1. 在 GitHub 选择 **Use this template → Create a new repository**。将新仓库克隆到本地并进入根目录。打算开发私有产品时，先选私有仓库。也可以[从本地母版导出](docs/getting-started.md#local-copy)。
+2. 准备 Git、Node.js 22.19+ 和 npm。阅读[安全说明](SECURITY.md)，检查[项目设置](.pi/settings.json)、[岗位权限](.pi/agents/)与 [MCP 启动命令](.pi/mcp-adapter.json)。没有 Pi 时可安装参考版本：
+
+   ```sh
+   npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0
+   ```
+
+3. 在仓库根目录运行 `pi`，确认可信后再授权。首次启动不要使用 `--offline`，Pi 需要安装项目扩展。用 `/login` 登录模型服务，`/model` 选择支持工具调用的模型。模板不提供账户或额度，多次委派可能增加费用。
+4. 先发出一条只读请求，不需要 MCP 或联网搜索：
+
+   > Sophia，请前台委派 verifier 读取 product/README.md，分别在根目录和 product/ 中查询 Git 根路径。禁止写入，等待完成后报告两个路径。委派失败请说明原因，不要代做。
+
+   确认 verifier 实际完成且两个路径一致。仅有启动消息不算通过。
+
+## 开始开发
+
+- [软件示例：计分器](docs/examples/software-development.md) · [游戏示例：比较跳跃手感](docs/examples/game-development.md)
+- 从根目录启动 Pi。源码、资产、文档和测试放在 [product/](product/README.md)，产品命令在其中运行，不另建仓库。每份副本独立维护，不自动同步母版。
+- 九个常驻岗位中，designer、verifier、oracle 无需额外的 MCP 或 Web 扩展；scout、architect、worker 和 reviewer 依赖 MCP 工具；researcher 和 evidence-auditor 依赖 Pi Web Access。`delegate` 是备用助手。
+- [协作章程](AGENTS.md) · [岗位分工](docs/engineering/team.md) · [工作方法](docs/engineering/workflow.md) · [定制](docs/configuration.md) · [工具配置](TOOLING_REFERENCE.md)
+
+## 许可和致谢
+
+原创部分采用 [MIT](LICENSE)。七份岗位定义基于 [Pi Subagents 0.90.0](https://github.com/nicobailon/pi-subagents/tree/v0.90.0) 修改，保留 [Nico Bailon 的 MIT 声明](LICENSES/pi-subagents.txt)。随仓库分发的 [39 个 Matt Pocock Skills](https://github.com/mattpocock/skills/tree/665a2d04a818b88e57e5f535f958794134857c25) 由 [Vercel Skills](https://github.com/vercel-labs/skills) 管理，见[锁文件](skills-lock.json)和 [Matt Pocock 的 MIT 声明](LICENSES/mattpocock-skills.txt)。再分发时保留适用声明。外部工具与模型服务另有各自的使用条款。

@@ -1,0 +1,11 @@
+# Local tool state, not part of a studio template.
+/.codegraph/
+/.serena/memories/
+.DS_Store
+Thumbs.db
+
+# Local secrets; examples must contain placeholders only.
+.env
+.env.*
+!.env.example
+!.env.*.example

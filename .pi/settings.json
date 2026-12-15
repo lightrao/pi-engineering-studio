@@ -1,0 +1,7 @@
+{
+  "packages": ["npm:pi-subagents@0.90.0"],
+  "subagents": {
+    "disableBuiltins": true,
+    "agentExcludeDirs": ["../.agents/skills"]
+  }
+}

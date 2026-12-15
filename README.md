@@ -1,0 +1,44 @@
+# Pi Engineering Studio
+
+[简体中文](README.zh-CN.md) · [Setup](docs/getting-started.md) · [Security](SECURITY.md) · [Troubleshooting](docs/troubleshooting.md)
+
+A GitHub template for building **one app or game per repository** with [Pi](https://github.com/earendil-works/pi). Describe the outcome you want. Sophia, the main Pi session, can do the work directly or ask specialists to investigate, prototype, implement, review and run it.
+
+For example, ask the designer to compare two jump timings, the verifier to check that the controls work, and a player to decide which feels better. These are different questions. You don't need to run the whole team for every change.
+
+## Quick start
+
+1. Choose **Use this template → Create a new repository** on GitHub. Start private if you plan to add private work. Clone your new repository and open its root, not `product/`. [Local alternative](docs/getting-started.md#local-copy).
+2. Review [what can run](SECURITY.md), [project settings](.pi/settings.json), [roles](.pi/agents/) and [MCP commands](.pi/mcp-adapter.json). Use Node.js 22.19+ with npm and Git. If you don't have Pi, install the reference version:
+
+   ```sh
+   npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0
+   ```
+
+3. Run `pi` from the repository root. Trust only reviewed code. Allow package installation on the first run. Use `/login` to connect a provider and `/model` to choose a model that supports tools. Model usage may cost money. No credentials or models are bundled.
+4. Try a read-only check before building:
+
+   > Sophia, delegate one foreground task to verifier. Read product/README.md and report the Git root from both the repository and product/. Do not write anything. Wait for the result. If delegation fails, tell me why; don't do it yourself.
+
+   Look for a completed **verifier** run and two identical paths. A launch notification alone isn't success. This check needs no MCP or web tools. [Full setup and checks](docs/getting-started.md).
+
+## Pick a first project
+
+- [Software: build a score counter](docs/examples/software-development.md) — check boundaries and reset behavior.
+- [Game: compare jump controls](docs/examples/game-development.md) — separate automated checks from playtesting.
+
+Keep product code, assets, tests and decisions in [product/](product/README.md). Start Pi at the root and run product commands inside `product/`. No nested Git repository. Each copy evolves independently; updates to this template don't automatically apply to yours.
+
+## Who does what?
+
+| Question | Roles | Extra setup for the supplied roles |
+| --- | --- | --- |
+| What should we try? Does it work? | designer, verifier, oracle | None beyond Pi and the project extension; product tools vary |
+| How does the system work? How should we change it? | scout, architect, worker, reviewer | [MCP tools](TOOLING_REFERENCE.md); reviewer uses CodeGraph only |
+| What does an external source actually support? | researcher, evidence-auditor | Pi Web Access |
+
+[Pi Subagents](https://github.com/nicobailon/pi-subagents) supplies delegation. The template defines nine advertised roles and one unlisted fallback, `delegate`. [Customize the team and skills](docs/configuration.md). The [charter](AGENTS.md), [team notes](docs/engineering/team.md), [workflow](docs/engineering/workflow.md) and role prompts are in Chinese. Ask for your preferred response language.
+
+## License and credits
+
+Original material: [MIT](LICENSE). Seven role definitions were adapted from [Pi Subagents 0.90.0](https://github.com/nicobailon/pi-subagents/tree/v0.90.0) ([Nico Bailon's MIT notice](LICENSES/pi-subagents.txt)). The 39 bundled [Matt Pocock Skills](https://github.com/mattpocock/skills/tree/665a2d04a818b88e57e5f535f958794134857c25) are tracked by [Vercel Skills](https://github.com/vercel-labs/skills) in [skills-lock.json](skills-lock.json) ([Matt Pocock's MIT notice](LICENSES/mattpocock-skills.txt)). Retain the applicable notices when redistributing. External tools and model services have their own terms.

@@ -1,0 +1,21 @@
+# Troubleshooting · 常见问题
+
+| Symptom | Check first |
+| --- | --- |
+| No models or API key | Run `/login`, then `/model` in Pi. Use a tool-capable model with available quota. |
+| No delegation tool | Check `git rev-parse --show-toplevel` and start Pi there. Review trust and allow network access for the first package install. Restart and run `/subagents-doctor`. A standalone `pi list` without project trust can omit project packages. |
+| Wrong roles or no skills | Check `.pi/agents/`, `.agents/skills/` and `.pi/settings.json` are present. Review user-level overrides. Don't eject built-ins or duplicate the skills. |
+| MCP blocked | Check `/mcp` with the adapter installed. Review the command, use `/reload` to revisit a declined prompt and restart after approval. Do not blanket-approve projects. |
+| Parent succeeds but child fails | Check the child transcript and requested tools. Keep Web and MCP roles in the background. Check server approvals for this copy. For writers, also check independent review requirements. |
+| No CodeGraph index | A tool response isn't a working index. See [CodeGraph](../TOOLING_REFERENCE.md#codegraph) after adding source. |
+| Unexpected costs | Stop extra runs in `/subagents-fleet`. Ask for one small task, no parallel delegation and no retries without approval. Check provider usage. |
+
+中文：没有模型先检查登录；没有岗位先检查启动位置、信任和首次安装，再运行 `/subagents-doctor`。MCP 受阻时检查 `/mcp` 并重新审阅授权。后台任务要看子会话实际调用记录，区分工具缺失、索引缺失和审查未完成。不要把写出文件当成通过验收。
+
+[Return to setup](getting-started.md) · [安全说明](../SECURITY.md)
+
+## Why do I see 41 skills? · 为什么显示 41 个技能？
+
+The template includes 39 Matt Pocock skills. In a clean Pi 1.10.0 setup, Pi Subagents 0.90.0 also supplied `pi-subagents` and `council-mode`. Other installed packages or personal skills can change the total. Compare names and sources, not just the count.
+
+模板自带 39 个 Matt Skills，另两个来自 Pi Subagents。个人环境还可能增加其他技能，请按来源核对。
