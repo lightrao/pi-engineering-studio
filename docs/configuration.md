@@ -20,3 +20,11 @@ Built-ins are disabled. Roles inherit project context, not every skill. Leave `a
 [Pi discovers skills](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/skills.md) in `.agents/skills/`. Do not copy them into `.pi/skills/`. The exclusion `../.agents/skills` is relative to `.pi/` and affects role scanning, not skill loading. To intentionally update one skill using Vercel Skills, run `npx skills@1.11.0 update tdd -p` in the root. Review changed scripts, [lockfile](../skills-lock.json) and license before accepting. No update is needed for initial setup.
 
 中文：共享原则改章程，岗位权限改 `.pi/agents/`，项目扩展版本改 `.pi/settings.json`。空的 `allowedAgents:` 禁止继续委派。保留 `.agents/skills/` 与锁文件，不要重复安装。升级后核对差异并重跑[首次检查](getting-started.md)。
+
+## Updating a studio · 更新已有工作室
+
+A template copy has its own history. Record the template version you started from. Before adopting an update, compare [releases](https://github.com/lightrao/pi-engineering-studio/releases) in a separate checkout. Review changes to instructions, role tools, package versions, scripts and notices together. Copy only the changes you need into a branch of your studio. Preserve `product/`, local customizations and private data; don't replace your entire repository or merge unrelated histories.
+
+Repeat the [first check](getting-started.md#first-session) after updating. If an MCP command changed, review the new approval prompt and repeat the [background check](getting-started.md#full-team-check). Your existing approval may no longer apply.
+
+模板不会自动升级。记下起始版本，对照上游发行说明，在独立分支按需移入变更。保留产品、定制配置和许可，不要覆盖整库。更新后重做基础检查；服务定义有变化时重新审阅授权并检查后台调用。

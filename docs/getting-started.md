@@ -12,6 +12,22 @@ cd REPO
 git rev-parse --show-toplevel
 ```
 
+[Use the template](https://github.com/lightrao/pi-engineering-studio/generate) starts from the current default branch, not necessarily the release you read about. Check `git remote -v` in your clone: it should point to **your** repository. Do not run `git init` again in a clone.
+
+## Reproduce a release
+
+To inspect exactly [v0.1.0](../CHANGELOG.md), use a separate checkout. A tag checkout has a detached HEAD and still points to the upstream repository. To build a product without its history or remote, continue with **Local copy** below.
+
+```sh
+git clone --branch v0.1.0 --depth 1 https://github.com/lightrao/pi-engineering-studio.git studio-v0.1.0
+cd studio-v0.1.0
+git rev-parse HEAD
+```
+
+Expected: `4a65b374d36b66be9751f863a4c3479a1c924f20`. This identifies the template files, not your model, user extensions or transitive dependencies.
+
+中文：GitHub 模板使用当前默认分支。克隆自己的新仓库后用 `git remote -v` 确认远端，不要再次初始化。复现首版才需单独检出上面的标签；它仍指向上游，请用下一节命令另建独立产品。
+
 ## Local copy
 
 Alternatively, from a reviewed, committed template checkout, choose an unused sibling name. Only `HEAD` is exported, not local edits, old commits or remotes. Enter the new directory **only after success**.

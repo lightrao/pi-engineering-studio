@@ -6,6 +6,8 @@ A GitHub template for building **one app or game per repository** with [Pi](http
 
 For example, ask the designer to compare two jump timings, the verifier to check that the controls work, and a player to decide which feels better. These are different questions. You don't need to run the whole team for every change.
 
+[Create your studio](https://github.com/lightrao/pi-engineering-studio/generate) · [v0.1.0 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.1.0) · [What was tested](CHANGELOG.md)
+
 ## Quick start
 
 1. Choose **Use this template → Create a new repository** on GitHub. Start private if you plan to add private work. Clone your new repository and open its root, not `product/`. [Local alternative](docs/getting-started.md#local-copy).

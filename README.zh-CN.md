@@ -6,6 +6,8 @@
 
 例如，比较两种跳跃手感时，让 designer 制作原型，让 verifier 验证按键和状态变化，最后由玩家判断哪种更好玩。不需要每次都调动整支团队。
 
+[创建自己的工作室](https://github.com/lightrao/pi-engineering-studio/generate) · [首版 v0.1.0](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.1.0) · [版本与实测范围](CHANGELOG.md)
+
 ## 第一次使用
 
 1. 在 GitHub 选择 **Use this template → Create a new repository**。将新仓库克隆到本地并进入根目录。打算开发私有产品时，先选私有仓库。也可以[从本地母版导出](docs/getting-started.md#local-copy)。
