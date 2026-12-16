@@ -72,7 +72,7 @@ language_backend:
 # The interface through which the agent (LLM) accesses Serena's functionality (overrides the global setting).
 # Valid values: tools, REPL (see the global configuration for details); leave empty to use the global setting.
 # Note: the interface is fixed at startup. If a project is activated post-init, its setting is not applied.
-agent_interface:
+agent_interface: tools
 
 # whether to use project's .gitignore files to ignore files
 ignore_all_files_in_gitignore: true
@@ -121,7 +121,7 @@ ignored_paths: []
 # whether the project is in read-only mode
 # If set to true, all editing tools will be disabled and attempts to use them will result in an error
 # Added on 2025-04-18
-read_only: false
+read_only: true
 
 # list of tool names to exclude.
 # This extends the existing exclusions (e.g. from the global configuration)

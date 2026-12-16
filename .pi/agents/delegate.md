@@ -7,7 +7,6 @@ inheritProjectContext: true
 inheritSkills: false
 defaultContext: fresh
 allowedAgents:
-tools: read, grep, find, ls, contact_supervisor
 acceptanceRole: read-only
 ---
 

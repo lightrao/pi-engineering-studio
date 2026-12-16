@@ -81,7 +81,7 @@ Check out the intended branch if it is not the default. Follow [first session](#
 ## First session
 
 1. Read [Security](../SECURITY.md). Install [Pi](https://github.com/earendil-works/pi/tree/v1.10.0/packages/coding-agent) if needed: `npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0`. This installs the CLI for your user environment, not inside the product. Check `pi --version`.
-2. Run `pi` at the new repository root. Review trust prompts. On a trusted first launch Pi installs `pi-subagents@0.90.0` in `.pi/npm/`. Do not start offline. The roles and 39 skills are already present; no export or skill install is needed.
+2. Run `pi` at the new repository root. Review trust prompts. On a trusted first launch Pi installs `pi-subagents@0.90.0` in `.pi/npm/`. Do not start offline. The roles and 39 Matt Pocock skills are already present; no export or skill install is needed.
 3. Use `/login` with a supported subscription or API key, then `/model`. Use a tool-capable model. Check provider charges before delegating: each child can make several model calls. Never paste credentials into chat or commit them.
 4. Run `/subagents-doctor`, then the [read-only check](../README.md#quick-start). Inspect the actual result. Try the [counter](examples/software-development.md) next. If the extension isn't available, restart in the same root after installation.
 
@@ -89,11 +89,11 @@ Check out the intended branch if it is not the default. Follow [first session](#
 
 ## Full team check
 
-Install only the [extra tools](../TOOLING_REFERENCE.md) you need. In a trusted interactive session approve each reviewed service separately, then restart Pi normally. Ask for these checks one at a time:
+Run one check at a time. Use [optional setup](../TOOLING_REFERENCE.md) only for capabilities you want. Give the child a public or synthetic input. Inspect the completed run and actual tool results in `/subagents-fleet` and the child transcript; a launch or successful parent call is not proof.
 
-- **Scout, background:** use Serena `initial_instructions` to report the active directory and `search_for_pattern` to find `Product` in `product/README.md`. Then use `codegraph_explore` to find a known product symbol **after** indexing real source. Report missing tools separately from an absent index. No edits or index creation.
-- **Researcher, background:** use `fetch_content` on `https://github.com/earendil-works/pi` and report the source and a verifiable fact. Use only public data.
+- **No optional providers:** ask scout to cite a line in the product instructions. Ask reviewer to check a named working change or a [fixed commit range](engineering/workflow.md#审查交接) with Git. Without an initial commit, supply a file list instead. Never count a clean working tree as proof about committed changes.
+- **Web Access:** ask a background architect or researcher to fetch https://www.rfc-editor.org/rfc/rfc2606.txt using `fetch_content` and quote its title. Check for “Reserved Top Level DNS Names”. This tests retrieval, not search credentials or `source_check`.
+- **Serena:** after configuring a language server, ask a background reviewer to discover the named tools via the adapter, call `initial_instructions`, locate a known product symbol with `find_symbol` and check a known caller with `find_referencing_symbols`. No edits.
+- **CodeGraph:** after indexing product source, ask a background scout to discover and use `codegraph_explore` with the absolute studio root as `projectPath`, a known symbol as `query` and `maxFiles: 1`. Verify file, source and caller against the checkout. Don't build the index during the check.
 
-Check each completed child via `/subagents-fleet` and its transcript. A successful parent call doesn't prove child access. [Troubleshooting](troubleshooting.md).
-
-中文：按需安装[扩展](../TOOLING_REFERENCE.md)，交互授权后重启。让后台 scout 用 Serena 检索 `product/README.md`，有代码索引后再查 CodeGraph；让 researcher 读取公开网页。核对子任务回执，不用主会话结果替代。
+中文：先在没有可选扩展的环境核对本地任务，再在已配置的环境用原岗位检查 Web、Serena 和 CodeGraph。需要环境扩展时明确指定后台执行。工具缺失、授权不足、索引缺失和查询未命中是不同问题。参见[排障](troubleshooting.md)。

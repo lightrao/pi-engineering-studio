@@ -1,5 +1,6 @@
 {
   "mcpServers": {
+    "notion": { "disabled": true },
     "serena": {
       "command": "serena",
       "args": [
@@ -11,7 +12,17 @@
         "--open-web-dashboard",
         "false"
       ],
-      "directTools": "search"
+      "directTools": "search",
+      "disabled": true,
+      "includeTools": [
+        "initial_instructions",
+        "get_symbols_overview",
+        "find_symbol",
+        "find_referencing_symbols",
+        "find_implementations",
+        "get_diagnostics_for_file",
+        "search_for_pattern"
+      ]
     },
     "codegraph": {
       "command": "npx",
@@ -21,7 +32,11 @@
         "serve",
         "--mcp"
       ],
-      "directTools": "search"
+      "directTools": "search",
+      "disabled": true,
+      "includeTools": [
+        "codegraph_explore"
+      ]
     }
   }
 }

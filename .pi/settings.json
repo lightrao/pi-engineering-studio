@@ -1,5 +1,6 @@
 {
   "packages": ["npm:pi-subagents@0.90.0"],
+  "defaultTools": ["+grep", "+find", "+ls", "+codemode", "+tool_search"],
   "subagents": {
     "disableBuiltins": true,
     "agentExcludeDirs": ["../.agents/skills"]

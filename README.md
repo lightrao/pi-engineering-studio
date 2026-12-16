@@ -29,7 +29,7 @@ Already created it? From the parent directory, run `cd MyFirstApp && pi`. GitHub
 ## Quick start
 
 1. Skip this step if you already created a studio. Otherwise choose **Use this template → Create a new repository** on GitHub. Start private if you plan to add private work. Clone your new repository and open its root, not `product/`. [Local alternative](docs/getting-started.md#local-copy).
-2. Review [what can run](SECURITY.md), [project settings](.pi/settings.json), [roles](.pi/agents/) and [MCP commands](.pi/mcp-adapter.json). Use Node.js 22.19+ with npm and Git. If you don't have Pi, install the reference version:
+2. Review [what can run](SECURITY.md), [project settings](.pi/settings.json), [roles](.pi/agents/) and [optional MCP commands](.pi/mcp-adapter.json). Use Node.js 22.19+ with npm and Git. If you don't have Pi, install the reference version:
 
    ```sh
    npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0
@@ -51,13 +51,15 @@ Keep product code, assets, tests and decisions in [product/](product/README.md).
 
 ## Who does what?
 
-| Question | Roles | Extra setup for the supplied roles |
-| --- | --- | --- |
-| What should we try? Does it work? | designer, verifier, oracle | None beyond Pi and the project extension; product tools vary |
-| How does the system work? How should we change it? | scout, architect, worker, reviewer | [MCP tools](TOOLING_REFERENCE.md); reviewer uses CodeGraph only |
-| What does an external source actually support? | researcher, evidence-auditor | Pi Web Access |
+| Question | Roles |
+| --- | --- |
+| What should we try? Does it work? | designer, verifier, oracle |
+| How does the system work? How should we change it? | scout, architect, worker, reviewer |
+| What does an external source actually support? | researcher, evidence-auditor |
 
-[Pi Subagents](https://github.com/nicobailon/pi-subagents) supplies delegation. The template defines nine advertised roles and one unlisted fallback, `delegate`. [Customize the team and skills](docs/configuration.md) or [compare two experiments](docs/engineering/maintenance.md). The [charter](AGENTS.md), [team notes](docs/engineering/team.md), [workflow](docs/engineering/workflow.md) and role prompts are in Chinese. Ask for your preferred response language.
+Choose a role for its expertise. Give it the goal, scope, allowed side effects and evidence you need. The same roles can use [optional Web and MCP tools](TOOLING_REFERENCE.md) in the background. No role requires those providers to start. **Every role can have shell and write access**, including reviewers. A read-only request is not a sandbox. See [security](SECURITY.md).
+
+[Pi Subagents](https://github.com/nicobailon/pi-subagents) supplies delegation. The template defines nine advertised roles and one unlisted fallback, `delegate`. Role prompts define deliverables. The only skills bundled by the template are the [39 Matt Pocock skills](.agents/skills/). [Customize the team and skills](docs/configuration.md) or [compare two experiments](docs/engineering/maintenance.md). The [charter](AGENTS.md), [team notes](docs/engineering/team.md), [workflow](docs/engineering/workflow.md) and role prompts are in Chinese. Ask for your preferred response language.
 
 ## License and credits
 

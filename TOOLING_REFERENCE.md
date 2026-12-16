@@ -1,44 +1,53 @@
 # Tool reference · 工具体系参考
 
-[Basic setup](docs/getting-started.md) needs only Git, Node.js with npm, Pi and a model account. The optional tools below enable specific roles, not the first verifier check. See [Security](SECURITY.md) before installing. These are reference versions, not a lockfile for your machine.
+Sophia assigns work by expertise. The ten [roles](.pi/agents/) share the same tool policy; none requires Web or MCP to start. See [setup](docs/getting-started.md), [security](SECURITY.md) and [maintenance](docs/engineering/maintenance.md). The versions below are references, not a machine lockfile.
 
-[Maintenance and regression checks](docs/engineering/maintenance.md) · [维护与对照实验](docs/engineering/maintenance.md)
+## Shared tools
+
+- [Project settings](.pi/settings.json) add `grep`, `find`, `ls`, `codemode` and `tool_search` to [Pi's selection](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/settings.md) where registered. The normal defaults include `read`, `bash`, `edit` and `write`. Project additions also apply to the main session.
+- The roles **omit** `tools` and `extensions`. Empty fields would disable tools or ambient extensions. This uses [Pi Subagents defaults](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md#tool-and-extension-selection), not a copy of the parent's tool list. Keep `allowedAgents:` empty: engineers can contact Sophia but not delegate.
+- Request `async: true` for ambient extensions. Local foreground children don't load them. Provider configuration, execution mode and host policies still matter. An installed tool may be deferred, disabled or absent. Check the **child's** actual results. Use a different method when it answers the same question; otherwise report the missing evidence.
+
+中文：岗位文件不维护工具清单。项目统一补充搜索与代码工具，实际可用范围由运行环境决定。后台任务可以发现环境扩展，前台不自动加载。主会话有 `tool_search` 不代表子会话也有；可以用适配器的 `mcp` 发现工具。所有岗位都可能执行命令并写文件；只读任务有行为约束，没有独立沙箱。
 
 ## Optional tools · 按需安装
 
-Run only the lines you need. These commands affect your **user environment**, not just one repository. Serena requires [uv](https://docs.astral.sh/uv/getting-started/installation/) and a Python 3.13 runtime that uv can locate or provision.
+Install only what you need, **outside the template**. These commands change your user environment. The first two packages may already appear under User packages in `pi list`. Serena needs uv and Python 3.13.
 
 ```sh
-# MCP: scout, architect, worker, reviewer
-pi install npm:pi-mcp-adapter@7.0.1
-# Web: researcher, evidence-auditor
+# Optional background web research
 pi install npm:pi-web-access@0.48.0
-# Serena: scout, architect, worker
+# Optional project MCP services
+pi install npm:pi-mcp-adapter@7.0.1
+# Only for Serena
 uv tool install -p 3.13 'serena-agent==2.1.0'
 serena --version
 ```
 
-[Pi MCP Adapter](https://github.com/nicobailon/pi-mcp-adapter/blob/v7.0.1/docs/configuration.md#project-server-trust) reads [the server definitions](.pi/mcp-adapter.json). Do not duplicate these servers in native Pi MCP settings. Inspect both commands and approve only required servers in a trusted interactive session. The default selection declines approval; `/reload` can prompt again. The adapter remembers the project path, server name and effective definition. New copies or changed definitions can require new approval. Don't use global auto-approval. Check `/mcp`, restart, then [test child access](docs/getting-started.md#full-team-check).
+Pi Web Access can expose `web_search`, `fetch_content`, `get_search_content` and `source_check`. Depending on [activation settings](https://github.com/nicobailon/pi-web-access/tree/v0.48.0), use `web_enable` first if offered. No role requires all four tools. Without live access, distinguish reviewing supplied sources from independently retrieving them.
 
-中文：上面的命令会安装用户级工具。按岗位选用，不必为基础验收安装全部工具。项目级 MCP 配置由 Adapter 读取，在新仓库分别确认项目和服务授权。默认选项是拒绝；误拒可用 `/reload`。重启后让对应后台岗位实测。
+## MCP setup
+
+1. Work in a **product copy**. Review the [adapter configuration](.pi/mcp-adapter.json), user-global services, paths and prerequisites below. The project masks an inherited adapter service named `notion` with `disabled: true`. This also affects Sophia here; it does not block other names or access paths. Do not duplicate the servers in native Pi MCP settings. Enable just the one you need, e.g. `/mcp-adapter enable serena` or `/mcp-adapter enable codegraph` in Pi. This updates the **tracked project file**. Review the diff before sharing.
+2. In a trusted interactive session, `/reload`, inspect each command and approve only the intended service. The prompt defaults to denial. [Approval](https://github.com/nicobailon/pi-mcp-adapter/blob/v7.0.1/docs/configuration.md#project-server-trust) is tied to the project, server name and effective definition. A one-process flag is not saved consent for a background runner. Never enable global auto-approval for this.
+3. Check the service in `/mcp`, exercise a known query and restart Pi after first discovery. Use the same role for a [background check](docs/getting-started.md#full-team-check). A changed definition, installation or product copy may require new approval or refreshed metadata.
+4. Leave `directTools: "search"` and the service filters in place. Use the adapter's [discovery tools](https://github.com/nicobailon/pi-mcp-adapter/blob/v7.0.1/docs/tools.md), e.g. `mcp({ search: "find_symbol" })` or `mcp({ server: "codegraph" })`. Call the discovered tool through the gateway or directly when offered. No role needs a strict `mcp:` selector or preloaded cache. To retire a service, finish running tasks, use `/mcp-adapter disable serena` or `/mcp-adapter disable codegraph`, then restart.
+
+中文：Serena 和 CodeGraph 默认关闭。项目另屏蔽适配器中名为 `notion` 的服务，包括本项目主会话；其他个人服务仍需自行检查。只在产品副本按需启用代码服务，审阅命令、授权并重启。用原岗位在后台核对已知查询。开关会写入项目配置，不用它切换并行任务的权限。
 
 ## Serena
 
-Start Pi at the repository root. `--project .` activates that directory. [Serena configuration](.serena/project.yml) omits `project_name`, so 2.1.0 uses the directory name. Choose a distinct name. `language_servers: []` is intentional: text search is the first check. Configure the language server for your stack before relying on symbol navigation. Put private overrides in `.serena/project.local.yml`.
+Run Pi from the studio root. `--project .` activates it. Use distinct directory names. [Project configuration](.serena/project.yml) fixes `agent_interface: tools` for individually named operations instead of the REPL, and `read_only: true` disables Serena edits. Leave those in place. Before enabling Serena configure a supported language server for **your product**, e.g. `language_servers: [typescript]` for a JS/TS product using LSP. The template's empty list is not a working symbol setup. Use `.serena/project.local.yml` for private overrides. Check [languages](https://github.com/oraios/serena/blob/v2.1.0/docs/01-about/020_programming-languages.md) and [interfaces](https://github.com/oraios/serena/blob/v2.1.0/docs/02-usage/050_configuration.md#agent-interfaces).
+
+中文：先配置语言服务并核对已知符号与引用。只命中文本不等于符号功能正常；若能查定义却查不到已知调用方，检查语言服务项目范围，参见[隔离验证](docs/engineering/maintenance.md#local-smoke-check--本次隔离验证)。仅看到 `serena_repl` 时先查接口、服务定义和缓存，不要为此放开适配器的工具过滤。
 
 ## CodeGraph
 
-The adapter runs `npx -y @colbymchenry/codegraph@1.6.5 serve --mcp`. It can fetch this package. A responding server does not mean an index exists. Review what will be indexed first. Only once you have product source, run from the **studio root**:
+The adapter can download and run `@colbymchenry/codegraph@1.6.5` via `npx -y`. Review the indexing scope first. Only after adding real source, run from the **studio root**:
 
 ```sh
 npx -y @colbymchenry/codegraph@1.6.5 --version
 npx -y @colbymchenry/codegraph@1.6.5 init --local-only
 ```
 
-中文：Serena 使用目录名，符号分析需另配语言服务器。CodeGraph 首次运行可能下载软件；有实际源码且确认索引范围后才在工作室根目录建索引。不要提交 `.codegraph/`。
-
-## 岗位能力与边界
-
-See the [role and skill map](docs/configuration.md), [Pi Subagents role format](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md) and [tool reference](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/tool-reference.md). Background children need the extensions they call. A skill adds guidance, not tools or permissions. Use one parallel workflow for independent tasks. Review submitted results rather than inferring success from launch. An asynchronous writer may require independent review before acceptance.
-
-岗位权限见各文件头。涉及扩展的岗位保留后台模式，多个独立任务用一次并行调用。异步写入岗位可能需要独立审查。发现、启动、完成和验收是四个不同的检查点。
+A responding server does not imply a usable [index](https://github.com/colbymchenry/codegraph/tree/v1.6.5#3-initialize-each-project). Don't commit `.codegraph/`. `--local-only` affects Git ignore rules, not access isolation.

@@ -14,18 +14,51 @@ Sophia 与用户确认目标和可接受的结果。问题模糊时可用 `grill
 
 > 例：修复切换存档槽后读到旧进度的问题。只改存档模块和相关测试，不改存档格式。已确认从公开的存取接口验证：写入两个不同进度，重启后分别读取，两槽互不覆盖。
 
+Sophia 可以推荐方法，但不要求事先选定工具。工程师按实际环境取证：例如调查调用关系可以查索引，也可以读源码和测试。若目标就是验收索引，文本搜索不能替代索引查询。
+
 工作可以独立验证、写入范围不冲突时才并行。独立上下文不隔离文件；可能互相覆盖时串行执行或使用独立 Git worktree，最后由 Sophia 在集成版本复验。
 
 ## 让证据对应目标
 
 - worker 在已确认的边界小步验证行为。遇到疑难故障，先找到可靠的复现方式。重要范围变化交回 Sophia。
-- 静态审查可以分为「是否遵守工程规范」和「是否满足需求」。需要独立视角时，Sophia 给两个全新上下文的 reviewer 同一基线和不同问题，不让 reviewer 继续委派。
+- 按下方说明确定差异范围。静态审查可以分为「是否遵守工程规范」和「是否满足需求」。需要独立视角时，Sophia 给两个全新上下文的 reviewer 同一基线和不同问题，不让 reviewer 继续委派。
 - verifier 在可控环境重放原始场景，必要时加入反例。无法运行就报告阻塞原因；手感、趣味和审美留给人体验。
 
 Sophia 汇总实际结果、未覆盖的风险和待决定事项。反复出现的问题可借 `retro` 判断是否值得留下回归测试、工具检查或简短约定。
 
+## 审查交接
+
+Sophia 说明目标和比较方式，[reviewer](../../.pi/agents/reviewer.md) 在可信副本核对。审查工作区时，记录审查前后的 HEAD，核对暂存、未暂存和未跟踪的文件。已有首次提交时可在仓库根目录运行：
+
+```sh
+git rev-parse --verify HEAD
+git --no-optional-locks status --short --untracked-files=all
+git --no-pager diff --no-ext-diff --no-textconv --cached HEAD --
+git --no-pager diff --no-ext-diff --no-textconv --
+```
+
+未跟踪文件不会出现在上述补丁中，需单独读取。
+
+审查历史改动时，区分两个提交的净差异和分支相对共同祖先的变化。先用 `git rev-parse --verify '<ref>^{commit}'` 固定可信引用。分支审查再用 `git merge-base --all <base> <target>` 确定实际起点；多个候选或范围不明时交回 Sophia。将完整起止 SHA 分别代入下列变量：
+
+```sh
+git --no-pager diff --name-status --no-ext-diff --no-textconv "$start" "$target" --
+git --no-pager diff --no-ext-diff --no-textconv "$start" "$target" --
+```
+
+不需要为了审查切换分支。不能执行命令或缺少本地对象时，Sophia 提供比较方式、两个 SHA、文件清单、补丁及必要的目标版本内容。过长时按路径分段，记录二进制和未覆盖部分，不对外发送私密补丁。没有首次提交时按文件清单初审，不虚构 Git 基线。
+
+对异步或动态 writer，默认自动验收会要求独立审查。分别核对任务结束、实际差异、验收证据和独立审查；`review-required` 不等于已通过。即使运行结束也要检查推断的验收结果；参见[官方验收规则](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/tool-reference.md#levels-and-inference)。verifier 的 `read-only` 不自动要求结构化证据，Sophia 仍须对照 [verifier 的交付要求](../../.pi/agents/verifier.md)检查预期、观察及副作用。
+
 ## 手册与授权
+
+共享技能可以按需参考，不必把整套流程绑定给执行者。例如：
+
+- architect 可参考 [domain-modeling 的场景分析](../../.agents/skills/domain-modeling/SKILL.md#discuss-concrete-scenarios)，只返回术语或 ADR 草案。Sophia 与用户确认后再安排写入。
+- designer 可借鉴 [prototype 的方案切换](../../.agents/skills/prototype/UI.md#4-build-the-floating-switcher)，但只做隔离原型，不接入正式页面或提交临时分支。
+- [code-review](../../.agents/skills/code-review/SKILL.md) 的并行分派和汇总由 Sophia 负责，reviewer 只审查指定问题。verifier 独立复现和记录结果，需插桩或修复时另派 worker 参考 [diagnosing-bugs](../../.agents/skills/diagnosing-bugs/SKILL.md)。
+- 研究结果由子代理返回，写文件另行授权。
 
 [AI Hero 指南](https://www.aihero.dev/skills)按工作情境组织技能。具体行为以[本项目锁定的版本](../../skills-lock.json)为准。需要选择入口时，主会话可显式使用 `/skill:ask-matt`。首次采用依赖工单或领域文档的流程前，先审阅 `setup-matt-pocock-skills` 的配置影响。
 
-`research`、`implement-spec` 和 `code-review` 包含分派逻辑；`implement` 包含提交和后续审查，`prototype` 也有提交归档建议。由 Sophia 按授权选用适合的部分，不能将手册当作提交、开分支、操作工单或扩大委派的许可。具体加载方式见[工具体系参考](../../TOOLING_REFERENCE.md#岗位能力与边界)。
+`research`、`implement-spec` 和 `DESIGN-IT-TWICE` 也包含分派逻辑，`implement` 包含提交和后续审查。技能中的步骤不构成提交、开分支、操作工单或扩大委派的许可。具体加载方式见[岗位和技能配置](../configuration.md)。

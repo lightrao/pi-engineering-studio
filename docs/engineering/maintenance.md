@@ -7,7 +7,7 @@ For maintainers, not first-time setup. Start with [two local copies](../getting-
 ## Compare two copies · 对照实验
 
 1. 在母版记下 `git rev-parse HEAD`，从这个提交导出两个不同名的同级副本。导出不含未提交改动；新仓库的提交号不能替代母版版本。记录平台、模型、扩展版本、个人设置差异及授权状态，不记录凭据。
-2. 在两边用同一输入运行只读 verifier。各自的根目录与 `product/` 应指向同一个 Git 根，两份副本的根应不同。独立 Git 历史不隔离个人扩展、账号或文件访问权限。
+2. 在两边用同一输入让 verifier 执行只读检查。各自的根目录与 `product/` 应指向同一个 Git 根，两份副本的根应不同。独立 Git 历史不隔离个人扩展、账号或文件访问权限。
 3. 例如要比较 designer 的岗位提示，只改 B 的提示，重启后让两边各自在 `product/demo.html` 写入本工作室目录名。再分别让 verifier 读取文件并核对根目录。检查另一份文件没有被改写。把设计和验收拆成两次请求，可区分调度失败和产物错误。
 4. 每次记录「基线提交、唯一改动、输入、预期、实际产物、子任务结束状态、未覆盖项」。只移入经复核的通用改动；产品、会话、记忆、缓存和个人配置留在副本。需要保留的结果另行备份。
 
@@ -15,7 +15,7 @@ For maintainers, not first-time setup. Start with [two local copies](../getting-
 
 Project definitions are complete copies, not patches. Compare upstream and local files before merging. Restore missing tracked files from the intended commit, not by ejecting built-ins or reinstalling skills.
 
-- 只改 [`.pi/agents/`](../../.pi/agents/) 下的 `<name>.md`，文件名与 `name` 一致。同步[岗位表](../configuration.md)。`disableBuiltins` 不会屏蔽用户和其他包的岗位。默认 `both` 下项目同名定义优先，但删除项目文件不会重新启用已禁用的内置岗位。不要用按名称禁用代替禁用内置来源。
+- 在 [`.pi/agents/`](../../.pi/agents/) 编辑 `<name>.md`，文件名与 `name` 一致。同步[岗位表](../configuration.md)。`disableBuiltins` 不会屏蔽用户和其他包的岗位。默认 `both` 下项目同名定义优先，但删除项目文件不会重新启用已禁用的内置岗位。不要用按名称禁用代替禁用内置来源。
 - 升级不会自动合并岗位。先确认实际安装版本，再比较上游与项目文件。以下命令只读；`diff` 返回 1 表示内容不同，不等于加载失败。`git diff HEAD` 需要已有提交，不含未跟踪文件。
 
 ```sh
@@ -27,35 +27,19 @@ diff -u .pi/npm/node_modules/pi-subagents/agents/scout.md .pi/agents/scout.md
 
 - 仅在**引入尚不存在的上游岗位**时考虑 [eject](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/tool-reference.md)。这是 `subagent` 工具参数，例如 `{"action":"eject","agent":"<name>","options":{"agentScope":"project"}}`，不是终端命令。0.90.0 省略作用域会写入用户目录；同名项目岗位会阻止导入。常规克隆无需执行。不要编辑 `node_modules`。
 - 在可信会话重启后运行 `/subagents-doctor`，请 Pi 调用 `{"action":"list","options":{"agentScope":"project"}}`，再用 `both` 对照来源。原版应有 10 个项目岗位，其中 9 个展示，`delegate` 仅点名使用。多出的先查用户目录、包和覆盖规则；缺失的查信任状态、文件头和排除路径。
-- 保留空的 `allowedAgents:`。`oracle` 默认分叉，可能看到已有判断，盲审应选择 `fresh`。新上下文中 `skillPath` 只定位目录，`skills` 才选择手册；核对实际提示与警告，不能从目录存在推断已加载。参见[岗位格式](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md)。
+- 保留空的 `allowedAgents:`。`oracle` 默认分叉，可能看到已有判断，盲审应选择 `fresh`。新上下文中 `skillPath` 只定位目录，`skills` 才选择技能；核对实际提示与警告，不能从目录存在推断已加载。参见[岗位格式](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md)。
 
-## Offline check · 离线核对技能
+## Offline check · 离线核对岗位和技能
 
-Run at the studio root with Node.js (Bash or Zsh). This checks paths and names, not content hashes, runtime discovery or execution. The original template has 39 project skills; [extension skills](../troubleshooting.md) are separate.
+From the **unmodified template root**, after installing the pinned project package:
 
 ```sh
-node <<'JS'
-const fs = require('node:fs');
-const path = require('node:path');
-const assert = require('node:assert/strict');
-const root = path.resolve('.agents/skills');
-const { subagents } = require('./.pi/settings.json');
-const excluded = subagents.agentExcludeDirs.map(p => path.resolve('.pi', p));
-assert(excluded.includes(root), 'Check agentExcludeDirs relative to .pi/');
-const names = Object.keys(require('./skills-lock.json').skills).sort();
-const dirs = fs.readdirSync(root, { withFileTypes: true })
-  .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
-assert(names.length > 0, 'Empty skills lockfile');
-assert.deepEqual(dirs, names, 'Skill directories differ from lockfile');
-for (const name of names) {
-  const file = path.join(root, name, 'SKILL.md');
-  assert(fs.statSync(file).isFile(), file);
-}
-console.log(`${names.length} project skill directories checked`);
-JS
+node scripts/check-studio.mjs
 ```
 
-排除路径从 `.pi/` 解析，只限制岗位扫描。锁文件与技能目录要从同一提交恢复，不能用上游最新版替代。更新时检查附带脚本、来源、许可和锁文件。重启后输入 `/skill:tdd` 查看补全，不必发送；若个人目录也有同名技能，另查加载路径与冲突提示。
+[The check](../../scripts/check-studio.mjs) uses the installed 0.90.0 discovery, skill injection and launch-plan code in a disposable directory. It copies only the relevant template files, isolates its user settings, checks launch plans with both code services disabled and then enabled without a cache, and removes the temporary directory. No model, index or server is required. The check targets the base template, not a customized product. Revisit the internal imports and expectations when upgrading the package.
+
+中文：预期 10 个岗位、9 个展示、3 个岗位共 5 项绑定。检查 39 个技能的名称、锁文件中的来源及选中技能的实际路径、共享工具设置、禁嵌套、服务默认值与空缓存启动计划。不核验内容哈希，也不证明后台服务或模型可用。运行前先审阅安装包。修改上游技能时核对脚本、许可、锁文件和来源。
 
 ## Child diagnostics · 后台任务排障
 
@@ -63,10 +47,26 @@ Follow the [background checks](../getting-started.md#full-team-check) one at a t
 
 | 观察 | 下一步与通过条件 |
 | --- | --- |
-| 主会话成功，后台没有工具 | 核对副本路径、用户扩展、服务授权与子会话记录。一次性 `--mcp-project-servers allow` 不保存批准。按[工具说明](../../TOOLING_REFERENCE.md)交互审阅并重启，保留 `async: true`，先用只读 scout，不扩大权限。 |
-| Serena 已连接 | 让 scout 核对激活目录，再在已知文件中命中预期文本。直接启动服务器不证明子会话可用；文本命中不证明符号分析可用。 |
+| 主会话成功，后台没有工具 | 核对副本路径、用户扩展、服务授权与子会话记录。一次性 `--mcp-project-servers allow` 不保存批准。按[工具说明](../../TOOLING_REFERENCE.md)交互审阅并重启，用 `async: true` 启动原岗位，查看 `mcp` 或 `web_enable` 是否可用。 |
+| Serena 已连接 | 让 reviewer 核对激活目录、已知符号和跨文件引用。能查定义却漏掉调用方时，检查语言服务器的项目范围（如 `jsconfig.json` 的 `include`），再与源码交叉核对。直接启动服务器不证明子会话可用；文本命中不证明符号分析可用。 |
 | CodeGraph 有响应但没找到源码 | 区分路径错误、无索引和检索未命中。确认有可索引源码且获准后才[建索引](../../TOOLING_REFERENCE.md#codegraph)。`--local-only` 控制 Git 忽略规则，不是访问沙箱。让 scout 用 `codegraph_explore`，`projectPath` 为本副本根目录绝对路径，`query` 为已知符号，`maxFiles` 为 `1`，核对返回的文件和源码。 |
 | 写出文件却报 `Auto-drain failed` 或没有验收结果 | 分开检查子任务结束状态、实际差异和独立审查。异步 writer（designer、worker）按验收要求另请 reviewer 审查，Sophia 核对证据。不要把所有失败归因于授权，也不要重复启动写入。`read-only` 是验收分类，不是 Bash 沙箱。 |
+
+## Local smoke check · 本次隔离验证
+
+Pi 1.10.0、Pi Subagents 0.90.0，临时工作室和独立用户目录。模型由本地脚本返回预设的工具调用；Pi、后台进程和工具实际运行。观察的是配置加载和工具可用性，不是模型能否自主选对工具、遵守职责或完成真实交付。
+
+**岗位提示与技能**：在仅保留 Matt 技能的副本中，核对 5 个 fresh 后台子会话收到的岗位提示、章程和技能路径。architect 和 reviewer 各读到 `codebase-design`；worker 读到该技能、`tdd` 和 `diagnosing-bugs`。designer 和 verifier 未注入技能，均读到产品说明。
+
+以下是精简技能前对共享工具的独立实测，未在本次技能调整后重跑：
+
+| 检查 | 观察与限制 |
+| --- | --- |
+| 不加载 Web 和 Adapter | 10 个岗位分别在 fresh 后台读取产品说明或技能文件。都能看到读写、Bash、搜索、`codemode` 和 `contact_supervisor`，未见主会话的 `tool_search`。worker 另写入合成文件；未测试独立验收通过。 |
+| 本地 Git | 前台 verifier 从仓库和产品目录得到相同 Git 根。reviewer 用 Git 列出 `cd5ca0c..907397b` 的 7 个变更文件，并取得 CHANGELOG.md 的补丁。不是完整代码审查。 |
+| Web Access 0.48.0 | 后台 architect 用 `fetch_content` 取回 RFC 2606 标题。沿用本机代理的网络范围设置，未写入模板。example.org 在这轮被判为提取不完整；未测搜索服务或 `source_check`。 |
+| Adapter 7.0.1 | 以无凭据的同名模拟服务测试：后台 `mcp` 报告 `notion` 已禁用，模拟进程未启动。没有个人服务定义时仍能启动。oracle 用 fork 查询了服务状态；尝试调用父会话的 `subagent` 列表操作返回 `Tool subagent not found`。 |
+| 代码服务 | 临时副本单独授权。`product/counter.js` 导出 `studioCounter`，`product/example.js` 导入调用。Serena 2.1.0 使用 TypeScript LSP 和涵盖两文件的 `jsconfig.json`，后台 reviewer、researcher 各自通过适配器查到调用方。CodeGraph 1.6.5 以缓存的可执行文件建索引，后台 scout 查到定义和调用方。未验证全新 npx 下载或实际产品索引。 |
 
 ## Evidence and release · 历史证据与发行复查
 

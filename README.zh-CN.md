@@ -29,7 +29,7 @@ gh repo create MyFirstApp --template lightrao/pi-engineering-studio --private --
 ## 第一次使用
 
 1. 已创建工作室则跳过此步。也可以在 GitHub 选择 **Use this template → Create a new repository**。将新仓库克隆到本地并进入根目录。打算开发私有产品时，先选私有仓库。也可以[从本地母版导出](docs/getting-started.md#local-copy)。
-2. 准备 Git、Node.js 22.19+ 和 npm。阅读[安全说明](SECURITY.md)，检查[项目设置](.pi/settings.json)、[岗位权限](.pi/agents/)与 [MCP 启动命令](.pi/mcp-adapter.json)。没有 Pi 时可安装参考版本：
+2. 准备 Git、Node.js 22.19+ 和 npm。阅读[安全说明](SECURITY.md)，检查[项目设置](.pi/settings.json)、[岗位职责](.pi/agents/)与 [MCP 启动命令](.pi/mcp-adapter.json)。没有 Pi 时可安装参考版本：
 
    ```sh
    npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0
@@ -46,7 +46,8 @@ gh repo create MyFirstApp --template lightrao/pi-engineering-studio --private --
 
 - [软件示例：计分器](docs/examples/software-development.md) · [游戏示例：比较跳跃手感](docs/examples/game-development.md)
 - 从根目录启动 Pi。源码、资产、文档和测试放在 [product/](product/README.md)，产品命令在其中运行，不另建仓库。每份副本独立维护，不自动同步母版。
-- 九个常驻岗位中，designer、verifier、oracle 无需额外的 MCP 或 Web 扩展；scout、architect、worker 和 reviewer 依赖 MCP 工具；researcher 和 evidence-auditor 依赖 Pi Web Access。`delegate` 是备用助手。
+- 按专长委派，工程师自主选择工具。9 个展示岗位和备用的 `delegate` 共用一套工具设置。交付要求写在[岗位提示词](.pi/agents/)里，模板只收录 [Matt Pocock 的 39 个技能](.agents/skills/)。按需为工作室启用 [Web 和 MCP](TOOLING_REFERENCE.md)，不用新建岗位。
+- **包括审查员在内的所有岗位都可能执行命令和写文件。** 只读要求是工作约定，不是沙箱。需要强制隔离时先准备[受限环境](SECURITY.md)。
 - [协作章程](AGENTS.md) · [岗位分工](docs/engineering/team.md) · [工作方法](docs/engineering/workflow.md) · [定制](docs/configuration.md) · [工具配置](TOOLING_REFERENCE.md) · [维护与对照实验](docs/engineering/maintenance.md)
 
 ## 许可和致谢
