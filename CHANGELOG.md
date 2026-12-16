@@ -12,6 +12,18 @@ Added a [maintenance guide](docs/engineering/maintenance.md) for controlled comp
 
 Documentation: added [one-command local and hosted creation](README.md#create-and-start-in-one-command), [recovery after reinstalling](docs/getting-started.md#restore-an-existing-studio), release verification, version selection and [instructions for existing studios](docs/configuration.md). That documentation update alone did not change runtime settings.
 
+### Verification of the unreleased changes · 尚未发行变更的验证
+
+These changes are on `main` as [`fde8093`](https://github.com/lightrao/pi-engineering-studio/commit/fde809327a1b2a45e3c938e7d39f1e6ee0ec874b). No tag or release has been created for them; the latest release is still [v0.1.0](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.1.0).
+
+| Check | Evidence | Limits |
+| --- | --- | --- |
+| Offline check | `node scripts/check-studio.mjs` passed for 10 project roles, the 39 Matt Pocock skills with their locked source, 5 bindings across 3 roles, no tool allowlists, no nested launches, and launch plans with both code services disabled and then enabled without a cache. | Uses the installed 0.90.0 internals and synthetic metadata. No model, server or index. |
+| Clean clone | An anonymous clone of `fde8093` matched the reviewed tree. With an empty user profile and npm cache, the first trusted start installed Pi Subagents 0.90.0 from npm. RPC `get_commands` listed 68 commands, including 41 skill commands (39 locked skills plus `pi-subagents` and `council-mode`) and `subagents-doctor`. Discovery found 10 project roles, 9 advertised, and 5 bindings resolved under `.agents/skills/`. | macOS Apple Silicon with Node.js 26.15.0 and Pi 1.10.0 only. No model credentials in this profile. |
+| Foreground delegation | In that clone, a foreground verifier read `product/README.md` and reported identical Git roots for the repository and `product/`. The clone stayed clean afterwards. | The model response came from a local script, so this checks tools and delegation, not model judgment. Web, Serena and CodeGraph were not installed in this profile. |
+
+中文：这些变更已作为 `fde8093` 推送到 `main`，尚未打标签或发布，最新正式版本仍是 v0.1.0。离线检查、匿名克隆的首次安装与岗位发现均已通过。前台 verifier 委派使用本地脚本模拟模型响应，只验证工具和委派链路。空用户目录下没有 Web、Serena 和 CodeGraph，也没有验证真实模型的判断。详见[隔离验证](docs/engineering/maintenance.md#local-smoke-check--本次隔离验证)。
+
 ## [v0.1.0](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.1.0) · 2026-12-15 UTC
 
 [Initial commit](https://github.com/lightrao/pi-engineering-studio/commit/4a65b374d36b66be9751f863a4c3479a1c924f20). One Git root and one Pi project per product. Nine advertised specialists, one fallback and 39 Matt Pocock skills. English and Chinese quick starts, a read-only verifier check and two example briefs.
