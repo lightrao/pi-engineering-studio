@@ -47,7 +47,7 @@ gh repo create MyFirstApp --template lightrao/pi-engineering-studio --private --
 - [软件示例：计分器](docs/examples/software-development.md) · [游戏示例：比较跳跃手感](docs/examples/game-development.md)
 - 从根目录启动 Pi。源码、资产、文档和测试放在 [product/](product/README.md)，产品命令在其中运行，不另建仓库。每份副本独立维护，不自动同步母版。
 - 九个常驻岗位中，designer、verifier、oracle 无需额外的 MCP 或 Web 扩展；scout、architect、worker 和 reviewer 依赖 MCP 工具；researcher 和 evidence-auditor 依赖 Pi Web Access。`delegate` 是备用助手。
-- [协作章程](AGENTS.md) · [岗位分工](docs/engineering/team.md) · [工作方法](docs/engineering/workflow.md) · [定制](docs/configuration.md) · [工具配置](TOOLING_REFERENCE.md)
+- [协作章程](AGENTS.md) · [岗位分工](docs/engineering/team.md) · [工作方法](docs/engineering/workflow.md) · [定制](docs/configuration.md) · [工具配置](TOOLING_REFERENCE.md) · [维护与对照实验](docs/engineering/maintenance.md)
 
 ## 许可和致谢
 

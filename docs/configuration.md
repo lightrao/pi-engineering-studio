@@ -21,6 +21,8 @@ Built-ins are disabled. Roles inherit project context, not every skill. Leave `a
 
 中文：共享原则改章程，岗位权限改 `.pi/agents/`，项目扩展版本改 `.pi/settings.json`。空的 `allowedAgents:` 禁止继续委派。保留 `.agents/skills/` 与锁文件，不要重复安装。升级后核对差异并重跑[首次检查](getting-started.md)。
 
+[Compare upstream roles and check skill directories offline](engineering/maintenance.md) · [岗位升级与技能核对](engineering/maintenance.md)
+
 ## Updating a studio · 更新已有工作室
 
 A template copy has its own history. Record the template version you started from. Before adopting an update, compare [releases](https://github.com/lightrao/pi-engineering-studio/releases) in a separate checkout. Review changes to instructions, role tools, package versions, scripts and notices together. Copy only the changes you need into a branch of your studio. Preserve `product/`, local customizations and private data; don't replace your entire repository or merge unrelated histories.

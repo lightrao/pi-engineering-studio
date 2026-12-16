@@ -4,6 +4,8 @@ This log describes the upstream template, not the products created from it. [Cre
 
 ## Unreleased · 尚未发行
 
+Added a [maintenance guide](docs/engineering/maintenance.md) for controlled comparisons, role upgrades, offline skill checks and background task diagnostics. Earlier prototype observations are separate from release results.
+
 Documentation: added [one-command local and hosted creation](README.md#create-and-start-in-one-command), [recovery after reinstalling](docs/getting-started.md#restore-an-existing-studio), release verification, version selection and [instructions for existing studios](docs/configuration.md). No changes to role permissions or runtime settings.
 
 ## [v0.1.0](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.1.0) · 2026-12-15 UTC

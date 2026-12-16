@@ -2,6 +2,8 @@
 
 [Basic setup](docs/getting-started.md) needs only Git, Node.js with npm, Pi and a model account. The optional tools below enable specific roles, not the first verifier check. See [Security](SECURITY.md) before installing. These are reference versions, not a lockfile for your machine.
 
+[Maintenance and regression checks](docs/engineering/maintenance.md) · [维护与对照实验](docs/engineering/maintenance.md)
+
 ## Optional tools · 按需安装
 
 Run only the lines you need. These commands affect your **user environment**, not just one repository. Serena requires [uv](https://docs.astral.sh/uv/getting-started/installation/) and a Python 3.13 runtime that uv can locate or provision.

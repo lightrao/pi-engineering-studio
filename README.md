@@ -57,7 +57,7 @@ Keep product code, assets, tests and decisions in [product/](product/README.md).
 | How does the system work? How should we change it? | scout, architect, worker, reviewer | [MCP tools](TOOLING_REFERENCE.md); reviewer uses CodeGraph only |
 | What does an external source actually support? | researcher, evidence-auditor | Pi Web Access |
 
-[Pi Subagents](https://github.com/nicobailon/pi-subagents) supplies delegation. The template defines nine advertised roles and one unlisted fallback, `delegate`. [Customize the team and skills](docs/configuration.md). The [charter](AGENTS.md), [team notes](docs/engineering/team.md), [workflow](docs/engineering/workflow.md) and role prompts are in Chinese. Ask for your preferred response language.
+[Pi Subagents](https://github.com/nicobailon/pi-subagents) supplies delegation. The template defines nine advertised roles and one unlisted fallback, `delegate`. [Customize the team and skills](docs/configuration.md) or [compare two experiments](docs/engineering/maintenance.md). The [charter](AGENTS.md), [team notes](docs/engineering/team.md), [workflow](docs/engineering/workflow.md) and role prompts are in Chinese. Ask for your preferred response language.
 
 ## License and credits
 

@@ -14,7 +14,7 @@
 
 中文：没有模型先检查登录；没有岗位先检查启动位置、信任和首次安装，再运行 `/subagents-doctor`。MCP 受阻时检查 `/mcp` 并重新审阅授权。后台任务要看子会话实际调用记录，区分工具缺失、索引缺失和审查未完成。不要把写出文件当成通过验收。
 
-[Return to setup](getting-started.md) · [安全说明](../SECURITY.md)
+[Background task diagnostics · 后台任务排障](engineering/maintenance.md#child-diagnostics--后台任务排障) · [Return to setup](getting-started.md) · [安全说明](../SECURITY.md)
 
 ## Why do I see 41 skills? · 为什么显示 41 个技能？
 
