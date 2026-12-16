@@ -37,9 +37,13 @@ To inspect exactly [v0.2.0](../CHANGELOG.md), use a separate checkout. A tag che
 git clone --branch v0.2.0 --depth 1 https://github.com/lightrao/pi-engineering-studio.git studio-v0.2.0
 cd studio-v0.2.0
 git rev-parse HEAD
+git rev-parse 'v0.2.0^{commit}'
+git fsck --no-dangling
 ```
 
-Compare the printed commit with the [v0.2.0 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.2.0) target. This identifies the template files, not your model, user extensions or transitive dependencies.
+Both revisions should be `3d00d434ece86db96dd611165584adca10b24232`, the [v0.2.0 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.2.0) target. This identifies the template files, not your model, user extensions or transitive dependencies. For the next checks, follow [First session](#first-session) and [offline verification](engineering/maintenance.md#offline-check--离线核对岗位和技能).
+
+中文：v0.2.0 是附注标签。直接查看标签对象可能得到以 `41918fc` 开头的哈希；上面的 `^{commit}` 解析到提交，应与 HEAD 一致。检出标签进入 detached HEAD 属正常现象。若提交不符，先检查远端与版本，不要直接启动项目扩展。
 
 中文：GitHub 模板使用当前默认分支。克隆自己的新仓库后用 `git remote -v` 确认远端，不要再次初始化。复现指定版本才需单独检出上面的标签；它仍指向上游，请用下一节命令另建独立产品。
 

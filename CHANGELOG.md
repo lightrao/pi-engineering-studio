@@ -4,6 +4,8 @@ This log describes the upstream template, not the products created from it. [Cre
 
 ## [v0.2.0](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.2.0) · 2026-12-16 UTC
 
+**Release commit · 发行提交**: [`3d00d434ece86db96dd611165584adca10b24232`](https://github.com/lightrao/pi-engineering-studio/commit/3d00d434ece86db96dd611165584adca10b24232) · [v0.1.0 → v0.2.0](https://github.com/lightrao/pi-engineering-studio/compare/v0.1.0...v0.2.0) · [Reproduce this release](docs/getting-started.md#reproduce-a-release)
+
 All ten roles share [Pi's configured tools](TOOLING_REFERENCE.md#shared-tools) instead of per-role allowlists. **This expands shell, write and extension access.** Review [security](SECURITY.md) before upgrading. Web and MCP are optional. Serena and CodeGraph start disabled. The project also disables the adapter entry named `notion`. All 39 Matt skills retain upstream invocation settings. Only the delegation guide remains from the package (no council or prompts). Eight roles have 15 explicit bindings; role prompts and the charter define deliverables. Reviewer can inspect fixed revisions with Git. See [migration](docs/configuration.md#updating-a-studio--更新已有工作室) and [offline checks](docs/engineering/maintenance.md#offline-check--离线核对岗位和技能).
 
 中文：10 个固定岗位共享工具，按职责和任务范围自主选用。所有岗位都可能执行命令、写入文件和使用外部服务；升级前应复查环境。两个代码服务默认关闭，项目另行屏蔽名为 `notion` 的适配器服务。39 个 Matt 技能沿用原版调用设置。包内只保留委派指南和扩展，不加载会议技能和六个模板。8 个岗位共 15 项绑定。交付要求写入岗位提示词和章程，新增离线检查。下方首版验证不代表本次变更。
@@ -14,11 +16,13 @@ Documentation: added [one-command local and hosted creation](README.md#create-an
 
 ### Verification · 验证范围
 
-The offline check passed with Pi Subagents 0.90.0: ten roles, 15 skill bindings across eight roles, upstream invocation flags (15 discoverable and 24 manual), no nested launches, and cold-cache launch plans. This is not a live MCP test. [Earlier smoke checks](docs/engineering/maintenance.md#local-smoke-check--本次隔离验证) used different skill selections.
+The offline check passed with Pi Subagents 0.90.0: ten roles, 15 skill bindings across eight roles, upstream invocation flags (15 discoverable and 24 manual), no nested launches, and cold-cache launch plans. This is not a live MCP test. See the [release checks and separate historical results](docs/engineering/maintenance.md#local-smoke-check--本次隔离验证).
 
 On macOS arm64 with Node.js 26.15.0 and Pi 1.10.0, an anonymous clone of [02d4b2a](https://github.com/lightrao/pi-engineering-studio/commit/02d4b2a159a07ff7bfd8132bdf67db1f242f0df7) installed Pi Subagents 0.90.0 on first trusted launch with an empty user profile and npm cache. RPC listed 61 commands, including 40 skills and `subagents-doctor`. In a separate authenticated session in the clone, GPT-6.3 Astra delegated to a foreground verifier with fresh context. It read the product placeholder and returned matching Git roots. No tracked or untracked changes remained. Only release documentation changed after this check.
 
-中文：匿名克隆首次安装、40 个技能入口、10 个岗位和 15 项绑定通过检查。另用已登录的真实模型完成前台 verifier 只读委派，确认工作室与产品共用 Git 根。未验证新账户登录、后台 Web/MCP 服务、真实产品索引、完整示例或其他平台。
+A second anonymous clone checked out the annotated v0.2.0 tag at `3d00d43`. Git integrity, RPC discovery and the offline role checks passed again. The published GitHub Release targets that commit. The live delegation was not repeated on the tag.
+
+中文：候选提交与正式标签之间只有发行文档变更。正式标签另行匿名克隆，复查了 Git 完整性、命令发现及离线岗位配置。候选提交的匿名克隆首次安装、40 个技能入口、10 个岗位和 15 项绑定通过检查。另用已登录的真实模型完成前台 verifier 只读委派，确认工作室与产品共用 Git 根。未验证新账户登录、后台 Web/MCP 服务、真实产品索引、完整示例或其他平台。
 
 ## [v0.1.0](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.1.0) · 2026-12-15 UTC
 

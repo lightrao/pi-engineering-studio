@@ -54,7 +54,20 @@ Follow the [background checks](../getting-started.md#full-team-check) one at a t
 
 ## Local smoke check · 本次隔离验证
 
-**原版调用设置**：以下旧版记录仅供对照。当前以离线检查和 Pi 实际加载结果为准。
+### v0.2.0 发行验收
+
+2026-12-16 UTC，macOS arm64、Node.js 26.15.0、Pi 1.10.0、Pi Subagents 0.90.0。[发行记录](../../CHANGELOG.md)中的候选提交和最终提交仅相差五份文档。以下各步分开记录，避免把已登录环境的能力归到空用户目录。
+
+| 阶段 | 输入和操作 | 实际结果与限制 |
+| --- | --- | --- |
+| 候选安装 | 匿名克隆 `02d4b2a`，空用户目录、空 npm 缓存，审查并信任后首次运行 Pi RPC | 安装项目包，`get_commands` 返回 61 个命令，含 40 个技能命令和 `subagents-doctor`。有 `skill:to-spec`，无 `skill:council-mode`。未登录模型也可以检查资源。 |
+| 岗位与绑定 | 在克隆根目录运行 `node scripts/check-studio.mjs` | 10 个岗位、9 个展示、8 个岗位的 15 项绑定解析通过。核对了工具策略与禁止再委派，不代表逐岗运行过模型。 |
+| 真实委派 | 同一候选副本，另用已登录的 GPT-6.3 Astra 主会话，指定一次前台 verifier、`async: false`、`fresh` | 子任务读取 `product/README.md`，首行是 `# Product · 产品`。`git rev-parse --show-toplevel` 和 `git -C product rev-parse --show-toplevel` 返回同一路径，结束后 `git status --short` 无输出。 |
+| 正式标签 | 按[版本复现步骤](../getting-started.md#reproduce-a-release)另行匿名克隆 v0.2.0，复用上一轮 npm 缓存 | 标签解析到 `3d00d43`。Git 完整性检查、61 个命令与 40 个技能的 RPC 核对、离线脚本均通过。工作区干净，未在标签副本重跑真实委派。 |
+
+**下一个产品的验收**：先确认产品源码、技术栈和测试范围。模板的 `product/README.md` 只是占位说明；没有语言服务和索引时不要为通过检查而填入虚假数据。按[工具准备与验收](../../TOOLING_REFERENCE.md#mcp-setup)核对授权和真实调用方，再用后台任务检查两项代码服务。新账号登录、后台 Web/MCP、完整产品示例和其他平台不在本次发行实测范围内。
+
+### 历史实验（不作为 v0.2.0 验收）
 
 Pi 1.10.0、Pi Subagents 0.90.0，临时工作室和独立用户目录。模型由本地脚本返回预设的工具调用；Pi、后台进程和工具实际运行。观察的是配置加载和工具可用性，不是模型能否自主选对工具、遵守职责或完成真实交付。
 
