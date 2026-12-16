@@ -4,6 +4,21 @@
 
 Install [Git](https://git-scm.com/downloads) and [Node.js](https://nodejs.org/en/download) 22.19 or newer with npm. Check `git --version`, `node --version` and `npm --version`. Reference environment: macOS on Apple Silicon, Node.js 26.15.0, Pi 1.10.0. Other platforms haven't been verified. Shell snippets use Bash or Zsh.
 
+Start outside any existing repository. The [one-line commands](../README.md#create-and-start-in-one-command) both create a new directory, not a subdirectory of the template. Use a separate name for each experiment or product. Neither method requires the internal development lab.
+
+| Goal | Source and history | GitHub access |
+| --- | --- | --- |
+| Disposable local experiment | Public `main` archive, new Git root, no commits or remote | No account; needs curl and tar |
+| New hosted product | Template default branch, new history and your own `origin` | Sign in as the owner with `gh auth login` or use the website |
+| Compare two experiments | [Export](#local-copy) the same reviewed commit twice under different names | No network needed for the export |
+| Inspect the template itself | `git clone https://github.com/lightrao/pi-engineering-studio.git` keeps upstream history and `origin` | Public HTTPS clone, no login required |
+
+The archive command uses `pipefail` so a failed download or extraction stops before initialization and launch. Inspect any leftover directory before retrying. After a successful export, review `git status --short` and make an initial commit before relying on Git history. For hosted creation, `--private` applies to **your new repository**, not the public source; `--clone` downloads it into the current directory. Check `gh auth status` before creating anything. Never use the template author's credentials.
+
+中文：在各工作室的父目录选择[一条启动命令](../README.zh-CN.md#一条命令创建并启动)。无需预先克隆母版或安装内部实验室。公开下载不用登录，解压后没有远端或初始提交；检查文件再提交。下载失败可能留下目录，先核查再重试。创建私有仓库需要自己的 GitHub 账号，`--clone` 会把新仓库下载到当前目录。直接克隆母版则保留上游历史和远端，不适合直接提交产品。对照实验可从同一固定提交导出多个同级副本；记录提交号、模型和工具版本，个人配置仍可能共享。
+
+### Browser alternative
+
 On GitHub, [create from the template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template), then copy the new repository URL from **Code**. Replace `OWNER` and `REPO` below. Don't push private product work back to the template.
 
 ```sh
@@ -48,6 +63,20 @@ git rev-parse --show-toplevel
 ```
 
 中文：使用 GitHub 模板生成自己的仓库后克隆，或在已提交的母版根目录执行上面的本地导出命令。导出只包含 `HEAD`，不会带走未提交修改。成功后才进入新目录。不要直接复制 `.git/`。
+
+## Restore an existing studio
+
+Do **not** generate from the template again. On the original machine check `git remote -v`, `git status -sb` and `git log -1 --oneline`. Review, commit and push intended work to **your product repository** and verify the branch and latest commit on GitHub. A clean working tree alone does not mean the commit was pushed. For a local-only experiment, arrange a separate backup or create a remote first.
+
+On a new machine reinstall the prerequisites. For a private repository, sign in with an account that has access. Replace `OWNER` and `MyFirstApp` with the actual owner and repository. From a fresh parent directory:
+
+```bash
+gh repo clone OWNER/MyFirstApp && cd MyFirstApp && git remote -v && git log -1 --oneline
+```
+
+Check out the intended branch if it is not the default. Follow [first session](#first-session) again. A clone restores published Git content, not unpushed work, ignored files, personal Pi sessions, credentials or installed dependencies. Restore private configuration separately; keep secrets out of Git. Existing studios do not automatically [receive template updates](configuration.md).
+
+中文：换机要克隆自己的产品仓库，不要重新生成模板。平时确认远端、分支和最近提交已推送；工作区干净并不等于已备份。纯本地项目需另行备份。重装工具、登录有权限的账号后执行上面的克隆命令，核对分支与提交，再从根目录启动 `pi`。未推送的工作、忽略文件、个人会话、凭据和本地依赖不会随克隆恢复。单独安全保管私有配置，重新审阅信任提示和模型授权。
 
 ## First session
 

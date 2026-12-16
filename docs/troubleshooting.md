@@ -2,6 +2,8 @@
 
 | Symptom | Check first |
 | --- | --- |
+| Creation stopped before Pi opened | Check the first failed command. If the repository was created but cloning failed, use [recovery](getting-started.md#restore-an-existing-studio), not `gh repo create` again. Inspect partial directories before retrying. |
+| `origin` points to the template | You cloned the source. Keep any edits safe and [create an independent studio](getting-started.md#create-a-repository) before adding product work. A local archive copy normally has no remote. |
 | No models or API key | Run `/login`, then `/model` in Pi. Use a tool-capable model with available quota. |
 | No delegation tool | Check `git rev-parse --show-toplevel` and start Pi there. Review trust and allow network access for the first package install. Restart and run `/subagents-doctor`. A standalone `pi list` without project trust can omit project packages. |
 | Wrong roles or no skills | Check `.pi/agents/`, `.agents/skills/` and `.pi/settings.json` are present. Review user-level overrides. Don't eject built-ins or duplicate the skills. |

@@ -8,9 +8,27 @@
 
 [创建自己的工作室](https://github.com/lightrao/pi-engineering-studio/generate) · [首版 v0.1.0](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.1.0) · [版本与实测范围](CHANGELOG.md)
 
+## 一条命令创建并启动
+
+在存放各工作室的父目录中运行，**二选一**。无需先克隆母版。使用 Bash 或 Zsh、Git、Node.js 22.19+、npm 和 Pi，先看下方安装步骤和[安全说明](SECURITY.md)。将所有 `MyFirstApp` 换成未占用的仓库名。想先检查文件，可去掉末尾的 `&& pi`。
+
+**本地实验，无需 GitHub 账号**（需要 curl 和 tar）。下载公开版 `main`，初始化独立仓库，不创建云端备份。
+
+```bash
+mkdir MyFirstApp && cd MyFirstApp && (set -o pipefail; curl -fsSL https://github.com/lightrao/pi-engineering-studio/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1) && git init -b main && pi
+```
+
+**在自己的 GitHub 账号下创建私有仓库并克隆**。需要 GitHub CLI；先用 `gh auth status` 确认账号，未登录时运行 `gh auth login`。
+
+```bash
+gh repo create MyFirstApp --template lightrao/pi-engineering-studio --private --clone && cd MyFirstApp && pi
+```
+
+已有工作室？下次在父目录运行 `cd MyFirstApp && pi`。GitHub 登录不代替模型授权。参见[创建方式](docs/getting-started.md#create-a-repository)和[换机恢复](docs/getting-started.md#restore-an-existing-studio)。
+
 ## 第一次使用
 
-1. 在 GitHub 选择 **Use this template → Create a new repository**。将新仓库克隆到本地并进入根目录。打算开发私有产品时，先选私有仓库。也可以[从本地母版导出](docs/getting-started.md#local-copy)。
+1. 已创建工作室则跳过此步。也可以在 GitHub 选择 **Use this template → Create a new repository**。将新仓库克隆到本地并进入根目录。打算开发私有产品时，先选私有仓库。也可以[从本地母版导出](docs/getting-started.md#local-copy)。
 2. 准备 Git、Node.js 22.19+ 和 npm。阅读[安全说明](SECURITY.md)，检查[项目设置](.pi/settings.json)、[岗位权限](.pi/agents/)与 [MCP 启动命令](.pi/mcp-adapter.json)。没有 Pi 时可安装参考版本：
 
    ```sh

@@ -8,9 +8,27 @@ For example, ask the designer to compare two jump timings, the verifier to check
 
 [Create your studio](https://github.com/lightrao/pi-engineering-studio/generate) · [v0.1.0 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.1.0) · [What was tested](CHANGELOG.md)
 
+## Create and start in one command
+
+Choose **one** command in the parent directory for your studios. No template checkout is needed. Use Bash or Zsh, Git, Node.js 22.19+, npm and Pi. Review the setup below and [security notes](SECURITY.md) first. Replace every `MyFirstApp` with an unused name. Omit the final `&& pi` to inspect the files before launching.
+
+**Local experiment, no GitHub account** (requires curl and tar). Download public `main` and initialize an independent repository without a remote backup.
+
+```bash
+mkdir MyFirstApp && cd MyFirstApp && (set -o pipefail; curl -fsSL https://github.com/lightrao/pi-engineering-studio/archive/refs/heads/main.tar.gz | tar -xz --strip-components=1) && git init -b main && pi
+```
+
+**Create a private repository in your own GitHub account and clone it.** Requires GitHub CLI. Check the active account with `gh auth status`; run `gh auth login` if needed.
+
+```bash
+gh repo create MyFirstApp --template lightrao/pi-engineering-studio --private --clone && cd MyFirstApp && pi
+```
+
+Already created it? From the parent directory, run `cd MyFirstApp && pi`. GitHub authentication does not sign you into a model provider. See [creation options](docs/getting-started.md#create-a-repository) and [recovery](docs/getting-started.md#restore-an-existing-studio).
+
 ## Quick start
 
-1. Choose **Use this template → Create a new repository** on GitHub. Start private if you plan to add private work. Clone your new repository and open its root, not `product/`. [Local alternative](docs/getting-started.md#local-copy).
+1. Skip this step if you already created a studio. Otherwise choose **Use this template → Create a new repository** on GitHub. Start private if you plan to add private work. Clone your new repository and open its root, not `product/`. [Local alternative](docs/getting-started.md#local-copy).
 2. Review [what can run](SECURITY.md), [project settings](.pi/settings.json), [roles](.pi/agents/) and [MCP commands](.pi/mcp-adapter.json). Use Node.js 22.19+ with npm and Git. If you don't have Pi, install the reference version:
 
    ```sh
