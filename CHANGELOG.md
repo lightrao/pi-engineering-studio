@@ -2,7 +2,7 @@
 
 This log describes the upstream template, not the products created from it. [Create a studio](https://github.com/lightrao/pi-engineering-studio/generate) from the default branch or [reproduce a specific release](docs/getting-started.md#reproduce-a-release).
 
-## Unreleased · 尚未发行
+## [v0.2.0](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.2.0) · 2026-12-16 UTC
 
 All ten roles share [Pi's configured tools](TOOLING_REFERENCE.md#shared-tools) instead of per-role allowlists. **This expands shell, write and extension access.** Review [security](SECURITY.md) before upgrading. Web and MCP are optional. Serena and CodeGraph start disabled. The project also disables the adapter entry named `notion`. All 39 Matt skills retain upstream invocation settings. Only the delegation guide remains from the package (no council or prompts). Eight roles have 15 explicit bindings; role prompts and the charter define deliverables. Reviewer can inspect fixed revisions with Git. See [migration](docs/configuration.md#updating-a-studio--更新已有工作室) and [offline checks](docs/engineering/maintenance.md#offline-check--离线核对岗位和技能).
 
@@ -16,7 +16,9 @@ Documentation: added [one-command local and hosted creation](README.md#create-an
 
 The offline check passed with Pi Subagents 0.90.0: ten roles, 15 skill bindings across eight roles, upstream invocation flags (15 discoverable and 24 manual), no nested launches, and cold-cache launch plans. This is not a live MCP test. [Earlier smoke checks](docs/engineering/maintenance.md#local-smoke-check--本次隔离验证) used different skill selections.
 
-中文：岗位、技能绑定、原版调用设置与空缓存启动计划已通过离线检查。先前版本的实测不能代替本次验收。
+On macOS arm64 with Node.js 26.15.0 and Pi 1.10.0, an anonymous clone of [02d4b2a](https://github.com/lightrao/pi-engineering-studio/commit/02d4b2a159a07ff7bfd8132bdf67db1f242f0df7) installed Pi Subagents 0.90.0 on first trusted launch with an empty user profile and npm cache. RPC listed 61 commands, including 40 skills and `subagents-doctor`. In a separate authenticated session in the clone, GPT-6.3 Astra delegated to a foreground verifier with fresh context. It read the product placeholder and returned matching Git roots. No tracked or untracked changes remained. Only release documentation changed after this check.
+
+中文：匿名克隆首次安装、40 个技能入口、10 个岗位和 15 项绑定通过检查。另用已登录的真实模型完成前台 verifier 只读委派，确认工作室与产品共用 Git 根。未验证新账户登录、后台 Web/MCP 服务、真实产品索引、完整示例或其他平台。
 
 ## [v0.1.0](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.1.0) · 2026-12-15 UTC
 

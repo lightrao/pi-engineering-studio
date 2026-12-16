@@ -6,7 +6,7 @@
 
 例如，比较两种跳跃手感时，让 designer 制作原型，让 verifier 验证按键和状态变化，最后由玩家判断哪种更好玩。不需要每次都调动整支团队。
 
-[创建自己的工作室](https://github.com/lightrao/pi-engineering-studio/generate) · [首版 v0.1.0](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.1.0) · [版本与实测范围](CHANGELOG.md)
+[创建自己的工作室](https://github.com/lightrao/pi-engineering-studio/generate) · [正式版 v0.2.0](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.2.0) · [版本与实测范围](CHANGELOG.md)
 
 ## 一条命令创建并启动
 

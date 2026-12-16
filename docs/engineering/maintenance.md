@@ -76,6 +76,6 @@ Pi 1.10.0、Pi Subagents 0.90.0，临时工作室和独立用户目录。模型�
 
 Earlier prototype observations, **not release tests**: two copies held distinct files at the same relative path. Direct Serena 2.1.0 sessions identified distinct roots. A parent session found known text, but CodeGraph reported a missing index. An offline role check resolved 9 skill bindings across 6 roles; it did not launch children.
 
-早期原型还出现过后台写入有回执、MCP 工具缺失及独立审查未完成同时发生的情况，未确定单一原因。以上仅用于设计回归检查。公开版实测范围以[发行记录](../../CHANGELOG.md)为准。新账号登录、后台授权、源码检索、完整[软件](../examples/software-development.md)与[游戏](../examples/game-development.md)流程及不同平台分别记录，未测项不要沿用旧结论。当前 `main`（`fde8093`）尚未发行：发行前的真实模型委派，以及空用户目录下的 Web 和代码服务验收仍未完成。
+早期原型还出现过后台写入有回执、MCP 工具缺失及独立审查未完成同时发生的情况，未确定单一原因。以上仅用于设计回归检查。公开版实测范围以[发行记录](../../CHANGELOG.md)为准。新账号登录、后台授权、源码检索、完整[软件](../examples/software-development.md)与[游戏](../examples/game-development.md)流程及不同平台分别记录，未测项不要沿用旧结论。v0.2.0 在单独的已登录环境验证了前台委派，不涵盖空用户目录下的 Web 和代码服务。
 
 发行前检查 `git status --short`、`git diff --cached`、提交身份、双语入口、版本、许可证、锁文件与安全说明。在干净副本复查安装、岗位发现和真实委派。提交文档不等于发布；推送、打标签和发布需另获授权。发布后对照默认分支、标签、Release 与匿名克隆，保留旧标签。模板不会复制远端安全设置，新仓库需单独检查。若仅发布产品，单独审查交付文件、依赖与许可，不要公开整个工作室。
