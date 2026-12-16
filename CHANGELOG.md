@@ -2,6 +2,14 @@
 
 This log describes the upstream template, not the products created from it. [Create a studio](https://github.com/lightrao/pi-engineering-studio/generate) from the default branch or [reproduce a specific release](docs/getting-started.md#reproduce-a-release).
 
+## [v0.2.1](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.2.1) · 2026-12-16 UTC
+
+[v0.2.0 → v0.2.1](https://github.com/lightrao/pi-engineering-studio/compare/v0.2.0...v0.2.1) · [Reproduce this release](docs/getting-started.md#reproduce-a-release)
+
+Keep nine advertised roles and the unlisted fallback `delegate`. Shorter role prompts and charter; per-task `options.skill` replaces 15 fixed bindings. Only worker and designer retain the default `edit` and `write` tools. Shell access remains. See [migration](docs/configuration.md#updating-a-studio--更新已有工作室) and [local checks](docs/engineering/maintenance.md#v021-本地候选验收).
+
+中文：保留 9 个展示岗位和备用助手，精简章程与岗位职责。Sophia 按任务选配技能，保留 Matt 原版 39 个技能和 MCP 配置。八个岗位排除编辑工具，仍可通过 Shell 写入。更新离线检查，使用 OpenRouter `deepseek/deepseek-v4.1-flash-1214` 验证零、单、双技能三种前台只读委派。未验证后台服务或完整产品交付。
+
 ## [v0.2.0](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.2.0) · 2026-12-16 UTC
 
 **Release commit · 发行提交**: [`3d00d434ece86db96dd611165584adca10b24232`](https://github.com/lightrao/pi-engineering-studio/commit/3d00d434ece86db96dd611165584adca10b24232) · [v0.1.0 → v0.2.0](https://github.com/lightrao/pi-engineering-studio/compare/v0.1.0...v0.2.0) · [Reproduce this release](docs/getting-started.md#reproduce-a-release)

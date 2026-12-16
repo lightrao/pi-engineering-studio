@@ -6,7 +6,7 @@
 
 Sophia 与用户确认目标和可接受的结果。问题模糊时可用 `grilling` 追问，涉及共享术语与决策记录时参考 `grill-with-docs`，方向复杂时用 `wayfinder` 理清选择。外部事实交给 researcher，重要引文可请 evidence-auditor 独立核查。
 
-对话无法回答的体验问题交给 designer。例如比较两种跳跃输入缓冲窗口，保持关卡和速度相同，让玩家实际切换试玩。原型可以丢弃，保留的是验证过的设计决定。正式实现由 Sophia 或 worker 负责。
+对话无法回答的体验问题交给 designer。例如比较两种跳跃输入缓冲窗口，保持关卡和速度相同，让玩家实际切换试玩。原型使用 `product/` 内约定的独立路径和合成数据，可以丢弃，保留的是验证过的设计决定。正式实现由 Sophia 或 worker 负责。
 
 ## 给工程师足够的上下文
 
@@ -16,13 +16,13 @@ Sophia 与用户确认目标和可接受的结果。问题模糊时可用 `grill
 
 Sophia 可以推荐方法，但不要求事先选定工具。工程师按实际环境取证：例如调查调用关系可以查索引，也可以读源码和测试。若目标就是验收索引，文本搜索不能替代索引查询。
 
-工作可以独立验证、写入范围不冲突时才并行。独立上下文不隔离文件；可能互相覆盖时串行执行或使用独立 Git worktree，最后由 Sophia 在集成版本复验。
+需要 Web、Serena 或 CodeGraph 时用后台委派（`async: true`）。并行任务通过一次 `subagent` 调用组织工作流，重试前核对已有运行和改动。工作可以独立验证、写入范围不冲突时才并行。独立上下文不隔离文件；可能互相覆盖时串行执行或使用独立 Git worktree，最后由 Sophia 在集成版本复验。
 
 ## 让证据对应目标
 
 - worker 在已确认的边界小步验证行为。遇到疑难故障，先找到可靠的复现方式。重要范围变化交回 Sophia。
-- 按下方说明确定差异范围。静态审查可以分为「是否遵守工程规范」和「是否满足需求」。需要独立视角时，Sophia 给两个全新上下文的 reviewer 同一基线和不同问题，不让 reviewer 继续委派。
-- verifier 在可控环境重放原始场景，必要时加入反例。无法运行就报告阻塞原因；手感、趣味和审美留给人体验。
+- 按下方说明确定差异范围。静态审查可以分为「是否遵守工程规范」和「是否满足需求」。需要独立视角时，Sophia 给两个全新上下文（`options.context: "fresh"`）的 reviewer 同一基线和不同问题，不让 reviewer 继续委派。
+- verifier 先确认脚本、数据目标与隔离条件，在可控环境重放原始场景，核对运行前后的工作区差异；出现意外改动时暂停并报告。必要时加入反例。无法运行就报告阻塞原因；手感、趣味和审美留给人体验。
 
 Sophia 汇总实际结果、未覆盖的风险和待决定事项。反复出现的问题可借 `retro` 判断是否值得留下回归测试、工具检查或简短约定。
 
@@ -48,16 +48,15 @@ git --no-pager diff --no-ext-diff --no-textconv "$start" "$target" --
 
 不需要为了审查切换分支。不能执行命令或缺少本地对象时，Sophia 提供比较方式、两个 SHA、文件清单、补丁及必要的目标版本内容。过长时按路径分段，记录二进制和未覆盖部分，不对外发送私密补丁。没有首次提交时按文件清单初审，不虚构 Git 基线。
 
-对异步或动态 writer，默认自动验收会要求独立审查。分别核对任务结束、实际差异、验收证据和独立审查；`review-required` 不等于已通过。即使运行结束也要检查推断的验收结果；参见[官方验收规则](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/tool-reference.md#levels-and-inference)。verifier 的 `read-only` 不自动要求结构化证据，Sophia 仍须对照 [verifier 的交付要求](../../.pi/agents/verifier.md)检查预期、观察及副作用。
+对异步或动态 writer，默认自动验收会要求独立审查。分别核对任务结束、实际差异、验收证据和独立审查；`review-required` 不等于已通过。即使运行结束也要检查推断的验收结果；参见[官方验收规则](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/tool-reference.md#levels-and-inference)。verifier 的 `read-only` 不自动要求结构化证据，Sophia 仍须核对 [verifier](../../.pi/agents/verifier.md) 的环境、输入、命令、预期、实际观察、脱敏证据与副作用，区分通过、失败、阻塞、未测及需人工体验。
 
 ## 手册与授权
 
-共享技能可以按需参考，不必把整套流程绑定给执行者。例如：
+Sophia 先按问题选人，再判断原版技能的完整方法是否适合本次职责、环境和授权。适合时用[委派参数 `options.skill`](../configuration.md) 选配；普通任务直接交代目标。需要用户确认、跨岗位调度或额外授权的流程由 Sophia 协调。
 
-- architect 可参考 [domain-modeling 的场景分析](../../.agents/skills/domain-modeling/SKILL.md#discuss-concrete-scenarios)，只返回术语或 ADR 草案。Sophia 与用户确认后再安排写入。
-- designer 可借鉴 [prototype 的方案切换](../../.agents/skills/prototype/UI.md#4-build-the-floating-switcher)，但只做隔离原型，不接入正式页面或提交临时分支。
-- [code-review](../../.agents/skills/code-review/SKILL.md) 的并行分派和汇总由 Sophia 负责，reviewer 只审查指定问题。verifier 独立复现和记录结果，需插桩或修复时另派 worker 参考 [diagnosing-bugs](../../.agents/skills/diagnosing-bugs/SKILL.md)。
-- 研究结果由子代理返回，写文件另行授权。
+例如，用户确认公开接口和测试边界后，worker 可选用 [tdd](../../.agents/skills/tdd/SKILL.md)。独立验收交给 verifier，提供场景与预期即可。涉及并行分派的 [code-review](../../.agents/skills/code-review/SKILL.md) 由 Sophia 组织，各 reviewer 独立审查指定范围。
+
+技能按需通过 `read` 取阅。遇到路径不符或技能缺失时报告差异。产品术语、规格、决策与工单归入 `product/`，规格和工单先在会话中起草。仅手动技能由用户通过 `/skill:名称` 发起。
 
 [AI Hero 指南](https://www.aihero.dev/skills)按工作情境组织技能。技能沿用[锁定版本](../../skills-lock.json)的原版调用设置。需要选择入口时，用户可显式使用 `/skill:ask-matt`。首次采用依赖工单或领域文档的流程前，先审阅 `setup-matt-pocock-skills` 的配置影响。
 

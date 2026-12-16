@@ -27,7 +27,7 @@ diff -u .pi/npm/node_modules/pi-subagents/agents/scout.md .pi/agents/scout.md
 
 - 仅在**引入尚不存在的上游岗位**时考虑 [eject](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/tool-reference.md)。这是 `subagent` 工具参数，例如 `{"action":"eject","agent":"<name>","options":{"agentScope":"project"}}`，不是终端命令。0.90.0 省略作用域会写入用户目录；同名项目岗位会阻止导入。常规克隆无需执行。不要编辑 `node_modules`。
 - 在可信会话重启后运行 `/subagents-doctor`，请 Pi 调用 `{"action":"list","options":{"agentScope":"project"}}`，再用 `both` 对照来源。原版应有 10 个项目岗位，其中 9 个展示，`delegate` 仅点名使用。多出的先查用户目录、包和覆盖规则；缺失的查信任状态、文件头和排除路径。
-- 保留空的 `allowedAgents:`。`oracle` 默认分叉，可能看到已有判断，盲审应选择 `fresh`。新上下文中 `skillPath` 只定位目录，`skills` 才选择技能；核对实际提示与警告，不能从目录存在推断已加载。参见[岗位格式](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md)。
+- 保留空的 `allowedAgents:`。`oracle` 默认分叉，可能看到已有判断，盲审应选择 `fresh`。`skillPath` 定位目录，岗位省略 `skills`，委派时用 `options.skill` 选配；核对实际提示与警告，不能从目录存在推断已加载。参见[岗位格式](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md)。
 
 ## Offline check · 离线核对岗位和技能
 
@@ -39,7 +39,7 @@ node scripts/check-studio.mjs
 
 [The check](../../scripts/check-studio.mjs) uses the installed 0.90.0 discovery, skill injection and launch-plan code in a disposable directory. It copies only the relevant template files, isolates its user settings, checks launch plans with both code services disabled and then enabled without a cache, and removes the temporary directory. No model, index or server is required. For a product using the same team and both code services, run `node scripts/check-studio.mjs --product` after [setup](../../TOOLING_REFERENCE.md#mcp-setup). Revisit the internal imports and expectations when upgrading the package.
 
-中文：预期 10 个岗位、9 个展示、8 个岗位共 15 项绑定。检查 39 个上游技能的调用设置（15 个自动发现、24 个手动）、名称、锁文件中的来源及选中技能的实际路径、共享工具设置、禁嵌套、服务默认值与空缓存启动计划。不核验内容哈希，也不证明后台服务或模型可用。运行前先审阅安装包。修改上游技能时核对脚本、许可、锁文件和来源。
+中文：预期 10 个岗位、9 个展示、零固定绑定。检查八个岗位的 `edit`、`write` 排除策略，模拟省略技能、单项、多项及手动技能过滤，检查 39 个上游技能的调用设置（15 个自动发现、24 个手动）、名称、锁文件中的来源及选中技能的实际路径、共享工具设置、禁嵌套、服务默认值与空缓存启动计划。不核验内容哈希，也不证明后台服务或模型可用。运行前先审阅安装包。修改上游技能时核对脚本、许可、锁文件和来源。
 
 ## Child diagnostics · 后台任务排障
 
@@ -53,6 +53,18 @@ Follow the [background checks](../getting-started.md#full-team-check) one at a t
 | 写出文件却报 `Auto-drain failed` 或没有验收结果 | 分开检查子任务结束状态、实际差异和独立审查。异步 writer（designer、worker）按验收要求另请 reviewer 审查，Sophia 核对证据。不要把所有失败归因于授权，也不要重复启动写入。`read-only` 是验收分类，不是 Bash 沙箱。 |
 
 ## Local smoke check · 本次隔离验证
+
+### v0.2.1 本地候选验收
+
+macOS arm64、Node.js 26.15.0、Pi 1.10.0、Pi Subagents 0.90.0。离线脚本通过。最终岗位描述与正文精简后，在已登录的本地母版中进行前台只读委派。主会话与子代理均指定 OpenRouter `deepseek/deepseek-v4.1-flash-1214`，禁用扩展自动发现和原生 MCP，显式加载项目包。下表记录子会话返回的读取结果与工具自报，未尝试写入。
+
+| 岗位与委派参数 | 观察结果 |
+| --- | --- |
+| delegate，省略 `options.skill` | 点名调用成功。从产品说明归纳目标、运行方法和验收条件，未见技能目录；报告有 read、bash，缺少 edit、write。 |
+| verifier，`options.skill: "codebase-design"` | 读到项目技能标题及首句、产品说明标题；报告有 read、bash，缺少 edit、write。 |
+| worker，`options.skill: "tdd, diagnosing-bugs"` | 分别读到项目中两份技能的标题，报告有 read、bash、edit、write。 |
+
+首次询问技能列表时，delegate 列出了磁盘目录。明确只核对系统提示中的 `<available_skills>` 后复测，结果如表。三岗均使用默认 fresh。检查覆盖技能定位与读取，未执行完整技能流程、后台服务、产品开发或全岗位模型验收。
 
 ### v0.2.0 发行验收
 

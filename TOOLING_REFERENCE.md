@@ -1,14 +1,14 @@
 # Tool reference · 工具体系参考
 
-Sophia assigns work by expertise. The ten [roles](.pi/agents/) share the same tool policy; none requires Web or MCP to start. See [setup](docs/getting-started.md), [security](SECURITY.md) and [maintenance](docs/engineering/maintenance.md). The versions below are references, not a machine lockfile.
+Sophia assigns work by expertise. The ten [roles](.pi/agents/) start from a common tool selection; none requires Web or MCP to start. See [setup](docs/getting-started.md), [security](SECURITY.md) and [maintenance](docs/engineering/maintenance.md). The versions below are references, not a machine lockfile.
 
 ## Shared tools
 
 - [Project settings](.pi/settings.json) add `grep`, `find`, `ls`, `codemode` and `tool_search` to [Pi's selection](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/settings.md) where registered. The normal defaults include `read`, `bash`, `edit` and `write`. Project additions also apply to the main session.
-- The roles **omit** `tools` and `extensions`. Empty fields would disable tools or ambient extensions. This uses [Pi Subagents defaults](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md#tool-and-extension-selection), not a copy of the parent's tool list. Keep `allowedAgents:` empty: engineers can contact Sophia but not delegate.
+- The roles **omit** `tools` and `extensions`. Empty fields would disable tools or ambient extensions. This uses [Pi Subagents defaults](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md#tool-and-extension-selection), not a copy of the parent's tool list. All roles except worker and designer set `excludeTools: edit, write`. Keep `allowedAgents:` empty: engineers can contact Sophia but not delegate.
 - Request `async: true` for ambient extensions. Local foreground children don't load them. Provider configuration, execution mode and host policies still matter. An installed tool may be deferred, disabled or absent. Check the **child's** actual results. Use a different method when it answers the same question; otherwise report the missing evidence.
 
-中文：岗位文件不维护工具清单。项目统一补充搜索与代码工具，实际可用范围由运行环境决定。后台任务可以发现环境扩展，前台不自动加载。主会话有 `tool_search` 不代表子会话也有；可以用适配器的 `mcp` 发现工具。所有岗位都可能执行命令并写文件；只读任务有行为约束，没有独立沙箱。
+中文：岗位沿用默认工具，除 worker 和 designer 外均通过 `excludeTools` 排除 `edit`、`write`。项目统一补充搜索与代码工具，实际可用范围由运行环境决定。后台任务可以发现环境扩展，前台不自动加载。主会话有 `tool_search` 不代表子会话也有；可以用适配器的 `mcp` 发现工具。所有岗位都可能执行命令并写文件；只读任务有行为约束，没有独立沙箱。
 
 ## Optional tools · 按需安装
 

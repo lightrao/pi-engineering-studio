@@ -28,5 +28,5 @@ Expect 39 original Matt skills and `pi-subagents`. The project filters `council-
 | 能输入 `/skill:to-spec`，但模型没有自行选用 | 这是原版手动入口。40 个技能中 16 个可自动发现、24 个仅手动调用。不要为此重装技能。 |
 | 看到 41 个技能、`council-mode` 或 `/parallel-review` | 在工作室根目录检查 `pi list`、项目版本和[包过滤规则](../.pi/settings.json)。确认项目已受信任，排除个人同名资源后重启。不要直接删除包内文件。 |
 | 同名警告或调用了不同的正文 | 比对实际文件路径和[配置范围](configuration.md#configuration-boundaries--配置边界)。原版应来自 `.agents/skills/`，委派指南来自项目包。先备份个人改动，再移除重复配置。 |
-| 主会话与岗位的技能目录不同 | 正常情况下岗位按名称绑定，不继承完整目录。先核对[岗位表](configuration.md)，再用 fresh 委派检查实际技能路径。 |
+| 主会话与岗位的技能目录不同 | 岗位默认零绑定。核对委派的 `options.skill` 与岗位的 `skillPath`，再用 fresh 检查[实际解析路径](configuration.md)。fork 可能显示父会话目录。 |
 | 命令总数不是 61 | 61 是 v0.2.0 空用户环境下的 RPC 观察值，包含非技能命令。个人模板和扩展会改变总数；按名称和来源排查。 |

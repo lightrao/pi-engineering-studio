@@ -2,25 +2,37 @@
 
 Start with the [charter](../AGENTS.md), [roles](../.pi/agents/) and [settings](../.pi/settings.json). Sophia is the main session. The ten roles share [Pi's tool settings](../TOOLING_REFERENCE.md#shared-tools). Role prompts and skills define responsibilities, **not isolated permissions**. Before using a personal profile, review its extensions, services and parent instructions. See [security](../SECURITY.md).
 
-| Role | Deliverable | Explicit skills |
-| --- | --- | --- |
-| scout | Current behavior and evidence | `codebase-design`, `domain-modeling` |
-| architect | Design alternatives, domain terms | `codebase-design`, `domain-modeling` |
-| designer | Disposable prototype | `prototype` |
-| worker | Implementation and tests | `tdd`, `codebase-design`, `diagnosing-bugs` |
-| reviewer | Independent findings on a specified scope | `codebase-design`, `code-review` |
-| verifier | Reproducible observations | `tdd`, `diagnosing-bugs` |
-| researcher | Primary sources | `research` |
-| oracle | Challenge assumptions | `codebase-design`, `domain-modeling` |
-| evidence-auditor, delegate | Independent checks or bounded investigation | — |
+| Role | Responsibility |
+| --- | --- |
+| scout | Trace current behavior and dependencies |
+| researcher | Investigate external facts and alternatives |
+| evidence-auditor | Check claims against original sources |
+| architect | Design interfaces and system evolution |
+| designer | Explore product and game experiences through prototypes |
+| worker | Implement, test and repair |
+| reviewer | Independently review designs and code changes |
+| verifier | Run and observe acceptance scenarios |
+| oracle | Challenge decisions and assumptions |
+| delegate | Handle fallback research and analysis |
 
-Built-in roles are disabled. Leave `allowedAgents:` empty to deny nested launches. Nine roles are advertised; `delegate` is unlisted. Use `async: true` for ambient extensions. Worker and designer are writers. The other roles have read-only assignments, **not read-only tools**. See the [official role format](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md#frontmatter-reference).
+Built-in roles are disabled. Leave `allowedAgents:` empty to deny nested launches. Nine roles are advertised; `delegate` is unlisted. Use `async: true` for ambient extensions. Worker and designer are writers. The other eight set `excludeTools: edit, write`. Shell and extensions can still modify files. See the [official role format](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md#frontmatter-reference).
 
 **Fresh vs fork.** Nine roles prefer fresh context. Oracle prefers a [fork](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/tool-reference.md#fork-context-details): the parent transcript, prompt, skill catalog and tool declarations can remain visible despite `inheritSkills: false` and `systemPromptMode: replace`. This does not grant the parent's tools. Request `options.context: "fresh"` for a blind review and provide only the evidence needed.
 
-**Skills.** [Pi](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/skills.md) discovers 39 shared skills under `.agents/skills/`. The `../.agents/skills` exclusion is relative to `.pi/` and affects role scanning only. [Pi Subagents](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md#skills) resolves `skillPath` relative to the role file, selects `skills` by name and provides locations for on-demand `read`. This is not a filesystem access boundary. Missing skills may warn without stopping a run. All 15 explicit bindings come from [Matt Pocock’s collection](../.agents/skills/), tracked in [skills-lock.json](../skills-lock.json). Keep team rules in the charter and deliverables in the role prompts. Add a template-owned skill only for a method that recurs and that the shared collection lacks; keep one-off requirements in the role prompt or the task. To intentionally update one upstream skill using Vercel Skills run `npx skills@1.11.0 update tdd -p` at the root and review the diff. No update is needed for setup.
+**Skills.** [Pi](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/skills.md) discovers 39 shared skills under `.agents/skills/`. The `../.agents/skills` exclusion is relative to `.pi/` and affects role scanning only. [Pi Subagents](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md#skills) resolves `skillPath` relative to the role file, so every role can locate [Matt’s project copies](../.agents/skills/) without preselecting any. Sophia may pass `options.skill` on a task. The child receives metadata and paths for on-demand `read`, not the full text. Verify the resolved paths: missing files can trigger fallback discovery or warnings. See the [lockfile](../skills-lock.json).
 
-中文：8 个岗位共 15 项显式绑定。evidence-auditor 与 delegate 不预选技能。岗位只借用相关方法，例如 verifier 复现而不修复，researcher 查证而不写报告。团队约定写在章程里，岗位提示词说明交付要求。只有反复出现且共享技能没有覆盖的方法，才新增模板自带技能；一次性要求写进岗位提示词或任务交接。技能提供方法，不授予权限；有冲突的步骤按[交接规则](engineering/workflow.md)处理。盲审显式选择 fresh。`acceptanceRole` 不限制写入或 Bash。安装项目包后在母版运行 `node scripts/check-studio.mjs`；产品副本按实际配置核对，重启再检查 `/subagents-doctor` 和实际调用。
+中文：十个岗位均保留 `skillPath: ../../.agents/skills` 定位原版目录，省略岗位级 `skills`。Sophia 按任务选配与职责和授权相容的技能。以下是一次前台委派参数示例，假设用户已确认测试边界：
+
+```json
+{
+  "agent": "worker",
+  "task": "在 product/ 计分器中实现重置功能。已确认从公开按钮验证：加两次再重置，显示 0。仅修改计分器及其测试。",
+  "options": { "skill": "tdd" },
+  "async": false
+}
+```
+
+普通调查可以省略 `options.skill`；多项用逗号分隔，如 `"options": { "skill": "tdd, diagnosing-bugs" }`。选择只对本次委派生效。用 fresh 核对实际路径；fork 还可能看到父会话目录。手动技能保留用户入口。详见[任务交接](engineering/workflow.md)。
 
 ## Configuration boundaries · 配置边界
 
@@ -43,12 +55,11 @@ A new studio inherits repository files, not the creator’s Pi profile. Start Pi
 
 - 原版 24 个文件设置了 `disable-model-invocation: true`，其余 15 个省略此字段。项目不建立同名替代入口，也不通过顶层 `skills` 过滤这批技能。遇到具体问题，先记录技能名、输入和实际表现，再评估是否需要调整。
 - 包内岗位、技能和提示词模板分开管理。`subagents.disableBuiltins` 控制岗位；`packages[].skills` 排除 `council-mode`；`packages[].prompts: []` 只过滤该包的六个模板，不影响个人提示词或并行委派。
-- 15 项岗位绑定指岗位与技能之间的对应关系，不是额外的 15 个技能。例如 architect 与 reviewer 都引用同一份 `codebase-design`。主会话能发现某技能，不代表每个工程师都继承该目录。
 
 [Compare two copies and check the template](engineering/maintenance.md) · [维护与对照实验](engineering/maintenance.md)
 
 ## Updating a studio · 更新已有工作室
 
-A template copy has independent Git history. Compare [releases](../CHANGELOG.md), selectively migrate reviewed changes on a branch, and preserve `product/`, custom roles, local settings, licenses and credentials. For upgrades from v0.1.0 migrate the roles, skill bindings, charter and tool configuration together. Re-enable only reviewed services. Repeat the [first check](getting-started.md#first-session) and [background checks](getting-started.md#full-team-check).
+A template copy has independent Git history. Compare [releases](../CHANGELOG.md), selectively migrate reviewed changes on a branch, and preserve `product/`, custom roles, local settings, licenses and credentials. From v0.2.0, migrate role files, charter, workflow and offline check together. Remove fixed `skills` fields, retain `skillPath` and check the eight exclusions. Re-enable only reviewed services. Repeat the [first check](getting-started.md#first-session) and [background checks](getting-started.md#full-team-check).
 
-模板不会自动更新已有工作室。首版迁移要同时核对岗位、技能绑定、章程、服务开关及授权，不要用新副本覆盖原产品和个人配置。所有岗位都可能获得写入和联网能力；无法接受该变化时，先隔离环境或保留原来的限制。
+从 v0.2.0 升级时一起核对岗位、章程、工作方法和离线脚本。保留产品与个人设置，沿用原版技能和 MCP 配置。运行 `node scripts/check-studio.mjs`，重启后用 `/subagents-doctor` 和实际委派复核。已启用两个代码服务的产品见[产品检查](engineering/maintenance.md#offline-check--离线核对岗位和技能)。

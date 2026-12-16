@@ -6,7 +6,7 @@ A GitHub template for building **one app or game per repository** with [Pi](http
 
 For example, ask the designer to compare two jump timings, the verifier to check that the controls work, and a player to decide which feels better. These are different questions. You don't need to run the whole team for every change.
 
-[Create your studio](https://github.com/lightrao/pi-engineering-studio/generate) · [v0.2.0 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.2.0) · [What was tested](CHANGELOG.md) · [What carries over to a new studio](docs/configuration.md#configuration-boundaries--配置边界)
+[Create your studio](https://github.com/lightrao/pi-engineering-studio/generate) · [v0.2.1 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.2.1) · [What was tested](CHANGELOG.md) · [What carries over to a new studio](docs/configuration.md#configuration-boundaries--配置边界)
 
 ## Create and start in one command
 
@@ -57,9 +57,9 @@ Keep product code, assets, tests and decisions in [product/](product/README.md).
 | How does the system work? How should we change it? | scout, architect, worker, reviewer |
 | What does an external source actually support? | researcher, evidence-auditor |
 
-Choose a role for its expertise. Give it the goal, scope, allowed side effects and evidence you need. The same roles can use [optional Web and MCP tools](TOOLING_REFERENCE.md) in the background. No role requires those providers to start. **Every role can have shell and write access**, including reviewers. A read-only request is not a sandbox. See [security](SECURITY.md).
+Choose a role for its expertise. Give it the goal, scope, allowed side effects and evidence you need. The same roles can use [optional Web and MCP tools](TOOLING_REFERENCE.md) in the background. No role requires those providers to start. Only worker and designer retain the default `edit` and `write` tools. **Every role can still write via the shell**. A read-only request is not a sandbox. See [security](SECURITY.md).
 
-[Pi Subagents](https://github.com/nicobailon/pi-subagents) supplies delegation. The template defines nine advertised roles and one unlisted fallback, `delegate`. Role prompts define deliverables. The [39 Matt Pocock skills](.agents/skills/) retain their upstream invocation settings: 15 discoverable by the model, 24 manual. The `pi-subagents` guide adds one more discoverable skill. Once product source is available, [set up both code services](TOOLING_REFERENCE.md#mcp-setup). [Customize the team and skills](docs/configuration.md) or [compare two experiments](docs/engineering/maintenance.md). The [charter](AGENTS.md), [team notes](docs/engineering/team.md), [workflow](docs/engineering/workflow.md) and role prompts are in Chinese. Ask for your preferred response language.
+[Pi Subagents](https://github.com/nicobailon/pi-subagents) supplies delegation. The template defines nine advertised roles and one unlisted fallback, `delegate`. Role descriptions and prompts use job titles. Sophia selects skills per task with `options.skill`; no role has fixed bindings. The [39 Matt Pocock skills](.agents/skills/) retain their upstream invocation settings: 15 discoverable by the model, 24 manual. The `pi-subagents` guide adds one more discoverable skill. Once product source is available, [set up both code services](TOOLING_REFERENCE.md#mcp-setup). [Customize the team and skills](docs/configuration.md) or [compare two experiments](docs/engineering/maintenance.md). The [charter](AGENTS.md), [team notes](docs/engineering/team.md), [workflow](docs/engineering/workflow.md) and most role prompts are in Chinese. Ask for your preferred response language.
 
 ## License and credits
 

@@ -33,27 +33,23 @@ try {
     cpSync(join(src, path), join(root, path), { recursive: true });
   }
   const { discoverAgents } = await import('../.pi/npm/node_modules/pi-subagents/src/agents/agents.js');
-  const { resolveSkills, buildSkillInjection } = await import('../.pi/npm/node_modules/pi-subagents/src/agents/skills.js');
+  const { resolveSkills, buildSkillInjection, normalizeSkillInput } = await import('../.pi/npm/node_modules/pi-subagents/src/agents/skills.js');
+  const { resolveStepBehavior } = await import('../.pi/npm/node_modules/pi-subagents/src/runs/shared/child-launch-plan.js');
   const { resolvePiLaunchToolPlan } = await import('../.pi/npm/node_modules/pi-subagents/src/runs/shared/child-tool-plan.js');
   const discover = () => {
     const { agents, agentDiagnostics } = discoverAgents(root, 'both');
     assert.deepEqual(agentDiagnostics, []);
     return Object.fromEntries(agents.map(a => [a.name, a]));
   };
-  const plan = a => resolvePiLaunchToolPlan({ ...a, agentName: a.name, cwd: root, requireReadTool: !!a.skills });
+  const plan = (a, requireReadTool = false) => resolvePiLaunchToolPlan({ ...a, agentName: a.name, cwd: root, requireReadTool });
   const settings = json(join(root, '.pi/settings.json'));
   assert.deepEqual(settings.packages, [{ source: 'npm:pi-subagents@0.90.0', skills: ['!council-mode'], prompts: [] }]);
   assert.deepEqual(settings.subagents, { disableBuiltins: true, agentExcludeDirs: ['../.agents/skills'] });
   assert.deepEqual(settings.defaultTools.toSorted(), ['+codemode', '+find', '+grep', '+ls', '+tool_search']);
   const base = discover();
-  const expected = {
-    architect: ['codebase-design', 'domain-modeling'], reviewer: ['codebase-design', 'code-review'],
-    worker: ['tdd', 'codebase-design', 'diagnosing-bugs'],
-    designer: ['prototype'], verifier: ['tdd', 'diagnosing-bugs'], researcher: ['research'],
-    scout: ['codebase-design', 'domain-modeling'], oracle: ['codebase-design', 'domain-modeling'],
-    delegate: [], 'evidence-auditor': [],
-  };
-  assert.deepEqual(Object.keys(base).sort(), Object.keys(expected).sort());
+  const expected = ['architect', 'delegate', 'designer', 'evidence-auditor', 'oracle',
+    'researcher', 'reviewer', 'scout', 'verifier', 'worker'];
+  assert.deepEqual(Object.keys(base).sort(), expected);
   const { skills: lock } = json(join(src, 'skills-lock.json'));
   const locked = Object.keys(lock).sort();
   const shared = join(root, '.agents/skills');
@@ -80,7 +76,21 @@ try {
     'to-questionnaire', 'to-spec', 'to-tickets', 'triage', 'wait-what', 'wayfinder',
     'writing-beats', 'writing-fragments', 'writing-shape',
   ], 'Review upstream invocation defaults when updating skills');
-  for (const [name, skills] of Object.entries(expected)) {
+  // skillPath locates the project copy. Only the invocation selects a skill.
+  function checkSkills(a, skill, visible) {
+    const { skills } = resolveStepBehavior(a, { skills: normalizeSkillInput(skill) });
+    const { resolved, missing } = resolveSkills(skills || [], root, a.skillPath, dirname(a.filePath));
+    assert.deepEqual(missing, [], a.name);
+    assert.deepEqual(resolved.map(s => s.path), (skills || []).map(s => join(shared, s, 'SKILL.md')), a.name);
+    const injection = buildSkillInjection(resolved);
+    assert.deepEqual([...injection.matchAll(/<name>(.*?)<\/name>/g)].map(m => m[1]), visible, a.name);
+    if (!visible.length) assert.equal(injection, '', a.name);
+    for (const name of visible) {
+      assert.ok(injection.includes(`<location>${join(shared, name, 'SKILL.md')}</location>`), name);
+    }
+    assert.deepEqual(plan(a, visible.length > 0).excludeTools, a.excludeTools ?? [], a.name);
+  }
+  for (const name of expected) {
     const a = base[name];
     assert.equal(a.source, 'project', name);
     assert.equal(a.advertise, name !== 'delegate', name);
@@ -89,28 +99,31 @@ try {
     assert.equal(a.inheritSkills, false, name);
     assert.equal(a.inheritProjectContext, true, name);
     assert.deepEqual(a.allowedAgents, [], name);
-    assert.deepEqual(a.skills ?? [], skills, name);
-    assert.deepEqual(a.skillPath ?? [], skills.length ? ['../../.agents/skills'] : [], name);
-    const { resolved, missing } = resolveSkills(skills, root, a.skillPath, dirname(a.filePath));
-    assert.deepEqual(missing, [], name);
-    const injection = buildSkillInjection(resolved);
-    for (const skill of skills) {
-      assert.ok(injection.includes(`<location>${join(shared, skill, 'SKILL.md')}</location>`), skill);
-    }
+    assert.equal(a.skills, undefined, name);
+    assert.deepEqual(a.skillPath, ['../../.agents/skills'], name);
+    checkSkills(a, undefined, []);
     const writer = ['designer', 'worker'].includes(name);
     assert.equal(a.acceptanceRole, writer ? 'writer' : 'read-only', name);
     assert.equal(a.defaultAsync, undefined, name);
     assert.equal(a.tools, undefined, name);
     assert.equal(a.extensions, undefined, name);
-    assert.deepEqual(a.excludeTools ?? [], [], name);
+    const exclusions = writer ? [] : ['edit', 'write'];
+    assert.deepEqual(a.excludeTools ?? [], exclusions, name);
     assert.deepEqual(a.subagentOnlyExtensions ?? [], [], name);
     const p = plan(a);
+    assert.deepEqual(p.excludeTools, exclusions, name);
     assert.equal(p.explicitToolAllowlist, false, name);
     assert.equal(p.disableAmbientExtensions, false, name);
     assert.equal(p.fanoutAuthorized, false, name);
     assert.deepEqual(p.requiredChildTools, [], name);
   }
-  console.log('PASS: 10 fixed roles, shared tool policy, no nested launches, 39 Matt Pocock skills and 15 bindings across 8 roles; 15 discoverable, 24 manual (Matt)');
+  checkSkills(base.verifier, 'codebase-design', ['codebase-design']);
+  checkSkills(base.worker, 'tdd', ['tdd']);
+  checkSkills(base.worker, 'tdd, diagnosing-bugs', ['tdd', 'diagnosing-bugs']);
+  checkSkills(base.worker, undefined, []);
+  checkSkills(base.worker, hidden, []);
+  checkSkills(base.worker, locked, locked.filter(name => !hidden.includes(name)));
+  console.log('PASS: 9 advertised + delegate, 8 edit/write exclusions, no nested launches or fixed skills; dynamic selection, 15 discoverable and 24 manual');
 
   // Check both services enabled without any cache. This checks the launch
   // plan, not provider registration, access to a server or a model response.
