@@ -20,7 +20,7 @@ Project definitions are complete copies, not patches. Compare upstream and local
 
 ```sh
 node -p "require('./.pi/npm/node_modules/pi-subagents/package.json').version"
-git status --short -- .pi/agents .agents/skills skills-lock.json
+git status --short -- .pi/settings.json .pi/agents .agents/skills skills-lock.json
 git diff HEAD -- .pi/agents
 diff -u .pi/npm/node_modules/pi-subagents/agents/scout.md .pi/agents/scout.md
 ```
@@ -37,9 +37,9 @@ From the **unmodified template root**, after installing the pinned project packa
 node scripts/check-studio.mjs
 ```
 
-[The check](../../scripts/check-studio.mjs) uses the installed 0.90.0 discovery, skill injection and launch-plan code in a disposable directory. It copies only the relevant template files, isolates its user settings, checks launch plans with both code services disabled and then enabled without a cache, and removes the temporary directory. No model, index or server is required. The check targets the base template, not a customized product. Revisit the internal imports and expectations when upgrading the package.
+[The check](../../scripts/check-studio.mjs) uses the installed 0.90.0 discovery, skill injection and launch-plan code in a disposable directory. It copies only the relevant template files, isolates its user settings, checks launch plans with both code services disabled and then enabled without a cache, and removes the temporary directory. No model, index or server is required. For a product using the same team and both code services, run `node scripts/check-studio.mjs --product` after [setup](../../TOOLING_REFERENCE.md#mcp-setup). Revisit the internal imports and expectations when upgrading the package.
 
-中文：预期 10 个岗位、9 个展示、3 个岗位共 5 项绑定。检查 39 个技能的名称、锁文件中的来源及选中技能的实际路径、共享工具设置、禁嵌套、服务默认值与空缓存启动计划。不核验内容哈希，也不证明后台服务或模型可用。运行前先审阅安装包。修改上游技能时核对脚本、许可、锁文件和来源。
+中文：预期 10 个岗位、9 个展示、8 个岗位共 15 项绑定。检查 39 个上游技能的调用设置（15 个自动发现、24 个手动）、名称、锁文件中的来源及选中技能的实际路径、共享工具设置、禁嵌套、服务默认值与空缓存启动计划。不核验内容哈希，也不证明后台服务或模型可用。运行前先审阅安装包。修改上游技能时核对脚本、许可、锁文件和来源。
 
 ## Child diagnostics · 后台任务排障
 
@@ -53,6 +53,8 @@ Follow the [background checks](../getting-started.md#full-team-check) one at a t
 | 写出文件却报 `Auto-drain failed` 或没有验收结果 | 分开检查子任务结束状态、实际差异和独立审查。异步 writer（designer、worker）按验收要求另请 reviewer 审查，Sophia 核对证据。不要把所有失败归因于授权，也不要重复启动写入。`read-only` 是验收分类，不是 Bash 沙箱。 |
 
 ## Local smoke check · 本次隔离验证
+
+**原版调用设置**：以下旧版记录仅供对照。当前以离线检查和 Pi 实际加载结果为准。
 
 Pi 1.10.0、Pi Subagents 0.90.0，临时工作室和独立用户目录。模型由本地脚本返回预设的工具调用；Pi、后台进程和工具实际运行。观察的是配置加载和工具可用性，不是模型能否自主选对工具、遵守职责或完成真实交付。
 

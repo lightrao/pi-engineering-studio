@@ -19,8 +19,8 @@
 
 [Background task diagnostics · 后台任务排障](engineering/maintenance.md#child-diagnostics--后台任务排障) · [Return to setup](getting-started.md) · [安全说明](../SECURITY.md)
 
-## Why do I see 41 skills? · 为什么显示 41 个技能？
+## Why do I see 40 skills? · 为什么显示 40 个技能？
 
-The template includes 39 Matt Pocock skills. In a clean Pi 1.10.0 setup, Pi Subagents 0.90.0 also supplied `pi-subagents` and `council-mode`. Other installed packages or personal skills can change the total. Compare names and sources, not just the count.
+Expect 39 original Matt skills and `pi-subagents`. The project filters `council-mode` and all six package prompts. Other installed packages or personal skills can change the total. Compare names and sources, not just the count.
 
-模板自带 39 个 Matt Skills，另两个来自 Pi Subagents。个人环境还可能增加其他技能，请按来源核对。
+项目共 16 个可自动发现、24 个仅手动调用。若仍看到 `council-mode`、旧模板或同名警告，重启 Pi，核对项目是否受信任、[过滤规则](../.pi/settings.json)与个人资源来源。

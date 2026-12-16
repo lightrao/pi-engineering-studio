@@ -1,6 +1,7 @@
-// Offline regression check for the uncustomized template and pi-subagents 0.90.0.
+// Offline regression check for the template or a product with both code services enabled and pi-subagents 0.90.0.
 import assert from 'node:assert/strict';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
@@ -8,9 +9,19 @@ const src = join(import.meta.dirname, '..');
 const pkg = join(src, '.pi/npm/node_modules/pi-subagents');
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 assert.equal(json(join(pkg, 'package.json')).version, '0.90.0', 'Recheck the pinned resolver APIs');
-const serena = readFileSync(join(src, '.serena/project.yml'), 'utf8');
-assert.match(serena, /^agent_interface: tools$/m, 'Use named Serena tools, not REPL');
-assert.match(serena, /^read_only: true$/m, 'Serena is for analysis only');
+const product = process.argv[2] === '--product';
+assert.deepEqual(process.argv.slice(2), product ? ['--product'] : [], 'Usage: node scripts/check-studio.mjs [--product]');
+const { parse } = createRequire(join(pkg, 'package.json'))('yaml');
+const yaml = path => parse(readFileSync(path, 'utf8'));
+const local = join(src, '.serena/project.local.yml');
+const serena = { ...yaml(join(src, '.serena/project.yml')), ...(existsSync(local) ? yaml(local) : {}) };
+assert.equal(serena.agent_interface, 'tools', 'Use named Serena tools, not REPL');
+assert.equal(serena.read_only, true, 'Serena is for analysis only');
+if (product) {
+  assert.ok(Array.isArray(serena.language_servers) && serena.language_servers.some(s => typeof s === 'string' && s.trim()), 'Configure a product language server first');
+  assert.ok(readdirSync(join(src, 'product')).some(n => n !== 'README.md'), 'Product still looks empty');
+  assert.ok(existsSync(join(src, '.codegraph')) && readdirSync(join(src, '.codegraph')).length, 'Initialize the reviewed product index first');
+}
 const tmp = mkdtempSync(join(tmpdir(), 'studio-check-'));
 try {
   const root = join(tmp, 'studio');
@@ -31,13 +42,16 @@ try {
   };
   const plan = a => resolvePiLaunchToolPlan({ ...a, agentName: a.name, cwd: root, requireReadTool: !!a.skills });
   const settings = json(join(root, '.pi/settings.json'));
-  assert.deepEqual(settings.packages, ['npm:pi-subagents@0.90.0']);
+  assert.deepEqual(settings.packages, [{ source: 'npm:pi-subagents@0.90.0', skills: ['!council-mode'], prompts: [] }]);
+  assert.deepEqual(settings.subagents, { disableBuiltins: true, agentExcludeDirs: ['../.agents/skills'] });
   assert.deepEqual(settings.defaultTools.toSorted(), ['+codemode', '+find', '+grep', '+ls', '+tool_search']);
   const base = discover();
   const expected = {
-    architect: ['codebase-design'], reviewer: ['codebase-design'],
+    architect: ['codebase-design', 'domain-modeling'], reviewer: ['codebase-design', 'code-review'],
     worker: ['tdd', 'codebase-design', 'diagnosing-bugs'],
-    designer: [], verifier: [], scout: [], oracle: [], delegate: [], researcher: [], 'evidence-auditor': [],
+    designer: ['prototype'], verifier: ['tdd', 'diagnosing-bugs'], researcher: ['research'],
+    scout: ['codebase-design', 'domain-modeling'], oracle: ['codebase-design', 'domain-modeling'],
+    delegate: [], 'evidence-auditor': [],
   };
   assert.deepEqual(Object.keys(base).sort(), Object.keys(expected).sort());
   const { skills: lock } = json(join(src, 'skills-lock.json'));
@@ -45,10 +59,27 @@ try {
   const shared = join(root, '.agents/skills');
   assert.equal(locked.length, 39);
   assert.deepEqual(readdirSync(shared, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort(), locked);
-  for (const name of locked) {
-    assert.equal(lock[name].source, 'mattpocock/skills', name);
-    assert.match(readFileSync(join(shared, name, 'SKILL.md'), 'utf8'), new RegExp(`^name: ${name}\\s*$`, 'm'));
+  assert.equal(settings.skills, undefined, 'Use upstream skill discovery without project overrides');
+  function header(dir, name) {
+    const text = readFileSync(join(dir, name, 'SKILL.md'), 'utf8');
+    const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(text);
+    assert.ok(match, name);
+    const data = parse(match[1]);
+    assert.equal(data.name, name);
+    assert.ok(data.description?.trim(), name);
+    return data;
   }
+  const hidden = locked.filter(name => {
+    assert.equal(lock[name].source, 'mattpocock/skills', name);
+    return header(shared, name)['disable-model-invocation'] === true;
+  });
+  assert.deepEqual(hidden, [
+    'ask-matt', 'chief-of-staff', 'claude-handoff', 'grill-me', 'grill-with-docs', 'handoff',
+    'implement', 'implement-spec', 'improve-codebase-architecture', 'loop-me', 'retro',
+    'setup-matt-pocock-skills', 'setup-ts-deep-modules', 'software-factory', 'teach',
+    'to-questionnaire', 'to-spec', 'to-tickets', 'triage', 'wait-what', 'wayfinder',
+    'writing-beats', 'writing-fragments', 'writing-shape',
+  ], 'Review upstream invocation defaults when updating skills');
   for (const [name, skills] of Object.entries(expected)) {
     const a = base[name];
     assert.equal(a.source, 'project', name);
@@ -79,16 +110,16 @@ try {
     assert.equal(p.fanoutAuthorized, false, name);
     assert.deepEqual(p.requiredChildTools, [], name);
   }
-  console.log('PASS: 10 fixed roles, shared tool policy, no nested launches, 39 Matt Pocock skills and 5 bindings across 3 roles');
+  console.log('PASS: 10 fixed roles, shared tool policy, no nested launches, 39 Matt Pocock skills and 15 bindings across 8 roles; 15 discoverable, 24 manual (Matt)');
 
-  // Simulate enabling both services without any cache. This checks the launch
+  // Check both services enabled without any cache. This checks the launch
   // plan, not provider registration, access to a server or a model response.
   const configPath = join(root, '.pi/mcp-adapter.json');
   const config = json(configPath);
   assert.deepEqual(config.mcpServers.notion, { disabled: true });
   for (const server of ['codegraph', 'serena']) {
     const def = config.mcpServers[server];
-    assert.equal(def.disabled, true, server);
+    assert.equal(def.disabled ?? false, !product, server);
     assert.equal(def.directTools, 'search', server);
     const allowed = server === 'codegraph' ? ['codegraph_explore'] : [
       'initial_instructions', 'get_symbols_overview', 'find_symbol', 'find_referencing_symbols',
@@ -105,7 +136,7 @@ try {
     assert.equal(p.explicitToolAllowlist, false, a.name);
     assert.deepEqual(p.effectiveMcpSelections, [], a.name);
   }
-  console.log('PASS: project MCP defaults and cold-cache launch plans; no provider required');
+  console.log('PASS: %s MCP settings and cold-cache plans; no live queries', product ? 'product' : 'template');
 } finally {
   rmSync(tmp, { recursive: true, force: true });
 }

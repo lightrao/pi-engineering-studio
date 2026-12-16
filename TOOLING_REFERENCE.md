@@ -28,12 +28,18 @@ Pi Web Access can expose `web_search`, `fetch_content`, `get_search_content` and
 
 ## MCP setup
 
-1. Work in a **product copy**. Review the [adapter configuration](.pi/mcp-adapter.json), user-global services, paths and prerequisites below. The project masks an inherited adapter service named `notion` with `disabled: true`. This also affects Sophia here; it does not block other names or access paths. Do not duplicate the servers in native Pi MCP settings. Enable just the one you need, e.g. `/mcp-adapter enable serena` or `/mcp-adapter enable codegraph` in Pi. This updates the **tracked project file**. Review the diff before sharing.
+1. Work in a **product copy**. Review the [adapter configuration](.pi/mcp-adapter.json), user-global services, paths and prerequisites below. The project masks an inherited adapter service named `notion` with `disabled: true`. This also affects Sophia here; it does not block other names or access paths. Do not duplicate the servers in native Pi MCP settings. For a supported product with real source, configure the language server and build the reviewed index first. Then run `/mcp-adapter enable serena` and `/mcp-adapter enable codegraph` separately in Pi. Keep Notion disabled. This updates the **tracked project file**. Review the diff before sharing.
 2. In a trusted interactive session, `/reload`, inspect each command and approve only the intended service. The prompt defaults to denial. [Approval](https://github.com/nicobailon/pi-mcp-adapter/blob/v7.0.1/docs/configuration.md#project-server-trust) is tied to the project, server name and effective definition. A one-process flag is not saved consent for a background runner. Never enable global auto-approval for this.
 3. Check the service in `/mcp`, exercise a known query and restart Pi after first discovery. Use the same role for a [background check](docs/getting-started.md#full-team-check). A changed definition, installation or product copy may require new approval or refreshed metadata.
 4. Leave `directTools: "search"` and the service filters in place. Use the adapter's [discovery tools](https://github.com/nicobailon/pi-mcp-adapter/blob/v7.0.1/docs/tools.md), e.g. `mcp({ search: "find_symbol" })` or `mcp({ server: "codegraph" })`. Call the discovered tool through the gateway or directly when offered. No role needs a strict `mcp:` selector or preloaded cache. To retire a service, finish running tasks, use `/mcp-adapter disable serena` or `/mcp-adapter disable codegraph`, then restart.
 
-中文：Serena 和 CodeGraph 默认关闭。项目另屏蔽适配器中名为 `notion` 的服务，包括本项目主会话；其他个人服务仍需自行检查。只在产品副本按需启用代码服务，审阅命令、授权并重启。用原岗位在后台核对已知查询。开关会写入项目配置，不用它切换并行任务的权限。
+中文：Serena 和 CodeGraph 默认关闭。项目另屏蔽适配器中名为 `notion` 的服务，包括本项目主会话；其他个人服务仍需自行检查。有实际源码的产品副本默认准备两项代码服务。先按下文配置语言服务、审阅索引范围并获准建索引，再分别启用两项服务，核对命令、授权并重启。不支持的语言或未获授权的服务保持关闭。开关会写入项目配置，不用它切换并行任务的权限。
+
+### Product acceptance · 产品验收
+
+1. 在工作室根目录运行 `node scripts/check-studio.mjs --product`。它检查团队配置、开关、只读模式、语言列表和产品及索引目录的初步迹象，不验证语言支持、索引内容或服务可用性。
+2. 选取一个有已知跨文件调用方的产品符号。让 Sophia 用一次并行后台委派，分别让两个 fresh scout 通过 Serena 的 `find_symbol`、`find_referencing_symbols` 和 CodeGraph 的 `codegraph_explore` 查询。禁止改文件、建索引或代为授权。
+3. 核对两份子会话的真实工具记录、定义、调用位置和源码。若服务缺失、结果不符或仅文本命中，记录缺口，按[排障指南](docs/engineering/maintenance.md#child-diagnostics--后台任务排障)处理，不把工具可见当作通过。
 
 ## Serena
 

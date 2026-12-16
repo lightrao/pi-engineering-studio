@@ -59,6 +59,6 @@ git --no-pager diff --no-ext-diff --no-textconv "$start" "$target" --
 - [code-review](../../.agents/skills/code-review/SKILL.md) 的并行分派和汇总由 Sophia 负责，reviewer 只审查指定问题。verifier 独立复现和记录结果，需插桩或修复时另派 worker 参考 [diagnosing-bugs](../../.agents/skills/diagnosing-bugs/SKILL.md)。
 - 研究结果由子代理返回，写文件另行授权。
 
-[AI Hero 指南](https://www.aihero.dev/skills)按工作情境组织技能。具体行为以[本项目锁定的版本](../../skills-lock.json)为准。需要选择入口时，主会话可显式使用 `/skill:ask-matt`。首次采用依赖工单或领域文档的流程前，先审阅 `setup-matt-pocock-skills` 的配置影响。
+[AI Hero 指南](https://www.aihero.dev/skills)按工作情境组织技能。技能沿用[锁定版本](../../skills-lock.json)的原版调用设置。需要选择入口时，用户可显式使用 `/skill:ask-matt`。首次采用依赖工单或领域文档的流程前，先审阅 `setup-matt-pocock-skills` 的配置影响。
 
-`research`、`implement-spec` 和 `DESIGN-IT-TWICE` 也包含分派逻辑，`implement` 包含提交和后续审查。技能中的步骤不构成提交、开分支、操作工单或扩大委派的许可。具体加载方式见[岗位和技能配置](../configuration.md)。
+原版 `research`、`implement-spec` 和 `DESIGN-IT-TWICE` 也包含分派逻辑，`implement` 包含提交和后续审查。技能中的步骤不构成提交、开分支、操作工单或扩大委派的许可。具体加载方式见[岗位和技能配置](../configuration.md)。

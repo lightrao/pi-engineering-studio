@@ -46,7 +46,7 @@ gh repo create MyFirstApp --template lightrao/pi-engineering-studio --private --
 
 - [软件示例：计分器](docs/examples/software-development.md) · [游戏示例：比较跳跃手感](docs/examples/game-development.md)
 - 从根目录启动 Pi。源码、资产、文档和测试放在 [product/](product/README.md)，产品命令在其中运行，不另建仓库。每份副本独立维护，不自动同步母版。
-- 按专长委派，工程师自主选择工具。9 个展示岗位和备用的 `delegate` 共用一套工具设置。交付要求写在[岗位提示词](.pi/agents/)里，模板只收录 [Matt Pocock 的 39 个技能](.agents/skills/)。按需为工作室启用 [Web 和 MCP](TOOLING_REFERENCE.md)，不用新建岗位。
+- 按专长委派，工程师自主选择工具。9 个展示岗位和备用的 `delegate` 共用一套工具设置。交付要求写在[岗位提示词](.pi/agents/)里，保留 [Matt 的 39 个技能](.agents/skills/)的原版调用设置：15 个可自动发现、24 个仅手动调用。另有一个可自动发现的 `pi-subagents` 指南。模板关闭两个代码服务；有实际源码后按[工具说明](TOOLING_REFERENCE.md#mcp-setup)启用并验证 Serena 和 CodeGraph。
 - **包括审查员在内的所有岗位都可能执行命令和写文件。** 只读要求是工作约定，不是沙箱。需要强制隔离时先准备[受限环境](SECURITY.md)。
 - [协作章程](AGENTS.md) · [岗位分工](docs/engineering/team.md) · [工作方法](docs/engineering/workflow.md) · [定制](docs/configuration.md) · [工具配置](TOOLING_REFERENCE.md) · [维护与对照实验](docs/engineering/maintenance.md)
 
