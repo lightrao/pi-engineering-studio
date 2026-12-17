@@ -2,6 +2,18 @@
 
 This log describes the upstream template, not the products created from it. [Create a studio](https://github.com/lightrao/pi-engineering-studio/generate) from the default branch or [reproduce a specific release](docs/getting-started.md#reproduce-a-release).
 
+## [v0.3.0](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.0) · 2026-12-17 UTC
+
+[v0.2.1 → v0.3.0](https://github.com/lightrao/pi-engineering-studio/compare/v0.2.1...v0.3.0) · [Reproduce this release](docs/getting-started.md#reproduce-a-release)
+
+**Review permissions before upgrading.** All roles now retain `edit` and `write`. The unlisted `delegate` runs in the background by default and can dispatch the nine specialists, not itself. Sophia and background delegate inherit personal integrations, including Notion when configured. Specialists use fresh context and explicit extensions without the personal adapter. These tool settings are not a shell or network sandbox.
+
+Serena and CodeGraph are enabled but still require project approval, a language server and a reviewed index for useful queries. The specialist approval reader requires pi-mcp-adapter 7.0.1. Migrate `.pi/role-tools/` together with the roles and adapter configuration. See [security](SECURITY.md) and [setup](TOOLING_REFERENCE.md#mcp-setup).
+
+中文：全员保留编辑与写入工具。主管替身 `delegate` 默认在后台运行，可调度九个专岗。只有 Sophia 与后台助手继承个人 Notion 适配器；专岗默认使用全新上下文和独立扩展。这不是系统级隔离。两项代码服务已开启，仍需逐项目审批和准备语言服务、索引。已有工作室不会自动升级。
+
+Checks · 验证：离线岗位、技能及权限检查通过。隔离的 Pi SDK 会话使用模拟服务验证了专岗工具发现与 Notion 排除；未验证真实外部服务、完整嵌套委派或产品交付。
+
 ## [v0.2.1](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.2.1) · 2026-12-16 UTC
 
 [v0.2.0 → v0.2.1](https://github.com/lightrao/pi-engineering-studio/compare/v0.2.0...v0.2.1) · [Reproduce this release](docs/getting-started.md#reproduce-a-release)

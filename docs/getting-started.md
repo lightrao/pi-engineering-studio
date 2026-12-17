@@ -31,19 +31,19 @@ git rev-parse --show-toplevel
 
 ## Reproduce a release
 
-To inspect exactly [v0.2.1](../CHANGELOG.md), use a separate checkout. A tag checkout has a detached HEAD and still points to the upstream repository. To build a product without its history or remote, continue with **Local copy** below.
+To inspect exactly [v0.3.0](../CHANGELOG.md), use a separate checkout. A tag checkout has a detached HEAD and still points to the upstream repository. To build a product without its history or remote, continue with **Local copy** below.
 
 ```sh
-git clone --branch v0.2.1 --depth 1 https://github.com/lightrao/pi-engineering-studio.git studio-v0.2.1
-cd studio-v0.2.1
+git clone --branch v0.3.0 --depth 1 https://github.com/lightrao/pi-engineering-studio.git studio-v0.3.0
+cd studio-v0.3.0
 git rev-parse HEAD
-git rev-parse 'v0.2.1^{commit}'
+git rev-parse 'v0.3.0^{commit}'
 git fsck --no-dangling
 ```
 
-Both revisions should match the commit listed in the [v0.2.1 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.2.1) target. This identifies the template files, not your model, user extensions or transitive dependencies. For the next checks, follow [First session](#first-session) and [offline verification](engineering/maintenance.md#offline-check--离线核对岗位和技能).
+Both revisions should match the commit listed in the [v0.3.0 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.0) target. This identifies the template files, not your model, user extensions or transitive dependencies. For the next checks, follow [First session](#first-session) and [offline verification](engineering/maintenance.md#offline-check--离线核对岗位和技能).
 
-中文：v0.2.1 是附注标签。标签对象与提交的哈希不同；上面的 `^{commit}` 解析到提交，应与 HEAD 一致。检出标签进入 detached HEAD 属正常现象。若提交不符，先检查远端与版本，不要直接启动项目扩展。
+中文：v0.3.0 是附注标签。标签对象与提交的哈希不同；上面的 `^{commit}` 解析到提交，应与 HEAD 一致。检出标签进入 detached HEAD 属正常现象。若提交不符，先检查远端与版本，不要直接启动项目扩展。
 
 中文：GitHub 模板使用当前默认分支。克隆自己的新仓库后用 `git remote -v` 确认远端，不要再次初始化。复现指定版本才需单独检出上面的标签；它仍指向上游，请用下一节命令另建独立产品。
 
@@ -97,7 +97,7 @@ Run one check at a time. Use [optional setup](../TOOLING_REFERENCE.md) only for 
 
 - **No optional providers:** ask scout to cite a line in the product instructions. Ask reviewer to check a named working change or a [fixed commit range](engineering/workflow.md#审查交接) with Git. Without an initial commit, supply a file list instead. Never count a clean working tree as proof about committed changes.
 - **Web Access:** ask a background architect or researcher to fetch https://www.rfc-editor.org/rfc/rfc2606.txt using `fetch_content` and quote its title. Check for “Reserved Top Level DNS Names”. This tests retrieval, not search credentials or `source_check`.
-- **Serena:** after configuring a language server, ask a background reviewer to discover the named tools via the adapter, call `initial_instructions`, locate a known product symbol with `find_symbol` and check a known caller with `find_referencing_symbols`. No edits.
+- **Serena:** after configuring a language server, ask a background reviewer to discover the named tools via `tool_search`, call `initial_instructions`, locate a known product symbol with `find_symbol` and check a known caller with `find_referencing_symbols`. No edits.
 - **CodeGraph:** after indexing product source, ask a background scout to discover and use `codegraph_explore` with the absolute studio root as `projectPath`, a known symbol as `query` and `maxFiles: 1`. Verify file, source and caller against the checkout. Don't build the index during the check.
 
 中文：先在没有可选扩展的环境核对本地任务，再在已配置的环境用原岗位检查 Web、Serena 和 CodeGraph。需要环境扩展时明确指定后台执行。工具缺失、授权不足、索引缺失和查询未命中是不同问题。参见[排障](troubleshooting.md)。

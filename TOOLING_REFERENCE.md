@@ -5,10 +5,16 @@ Sophia assigns work by expertise. The ten [roles](.pi/agents/) start from a comm
 ## Shared tools
 
 - [Project settings](.pi/settings.json) add `grep`, `find`, `ls`, `codemode` and `tool_search` to [Pi's selection](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/settings.md) where registered. The normal defaults include `read`, `bash`, `edit` and `write`. Project additions also apply to the main session.
-- The roles **omit** `tools` and `extensions`. Empty fields would disable tools or ambient extensions. This uses [Pi Subagents defaults](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md#tool-and-extension-selection), not a copy of the parent's tool list. All roles except worker and designer set `excludeTools: edit, write`. Keep `allowedAgents:` empty: engineers can contact Sophia but not delegate.
-- Request `async: true` for ambient extensions. Local foreground children don't load them. Provider configuration, execution mode and host policies still matter. An installed tool may be deferred, disabled or absent. Check the **child's** actual results. Use a different method when it answers the same question; otherwise report the missing evidence.
+- All roles keep edit/write and use fresh context. Only background delegate inherits Sophia's ambient extensions and may delegate to the nine specialists (no self-recursion; host depth limits apply). Use the [Pi Subagents role rules](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md#tool-and-extension-selection).
+- Specialists explicitly load [search](.pi/role-tools/search.ts) and [code and Web tools](.pi/role-tools/specialist.ts), not the personal adapter. The [Pi SDK](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/sdk.md) supplies tool search and native MCP. [Server selection](.pi/role-tools/servers.mjs) defaults to hidden and exposes only approved code tools via [deferred discovery](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/mcp.md#control-tool-exposure).
 
-中文：岗位沿用默认工具，除 worker 和 designer 外均通过 `excludeTools` 排除 `edit`、`write`。项目统一补充搜索与代码工具，实际可用范围由运行环境决定。后台任务可以发现环境扩展，前台不自动加载。主会话有 `tool_search` 不代表子会话也有；可以用适配器的 `mcp` 发现工具。所有岗位都可能执行命令并写文件；只读任务有行为约束，没有独立沙箱。
+| 岗位 | 编辑、工具发现、Serena、CodeGraph | Web | 个人 Notion | 调度 |
+| --- | --- | --- | --- | --- |
+| Sophia、后台 delegate | 全部 | 按需 | 继承个人配置 | 九个专岗 |
+| scout、reviewer、verifier | 全部 | 任务明确需要时 | 不接入 | 无 |
+| architect、designer、worker、researcher、evidence-auditor、oracle | 全部 | 按需 | 不接入 | 无 |
+
+Web 区分是工作约定，不是断网。所有人都有 Bash 和文件编辑能力，见[安全边界](SECURITY.md)。审批、服务准备和工具注册缺一不可；不能从岗位表推断连接成功。
 
 ## Optional tools · 按需安装
 
@@ -28,12 +34,12 @@ Pi Web Access can expose `web_search`, `fetch_content`, `get_search_content` and
 
 ## MCP setup
 
-1. Work in a **product copy**. Review the [adapter configuration](.pi/mcp-adapter.json), user-global services, paths and prerequisites below. The project masks an inherited adapter service named `notion` with `disabled: true`. This also affects Sophia here; it does not block other names or access paths. Do not duplicate the servers in native Pi MCP settings. For a supported product with real source, configure the language server and build the reviewed index first. Then run `/mcp-adapter enable serena` and `/mcp-adapter enable codegraph` separately in Pi. Keep Notion disabled. This updates the **tracked project file**. Review the diff before sharing.
+1. Review the [project commands](.pi/mcp-adapter.json) and personal integrations. Both code services are enabled, not pre-approved. Keep Notion only in the user adapter. Never put credentials in this repository. Prepare the product language server and reviewed index before approving the commands.
 2. In a trusted interactive session, `/reload`, inspect each command and approve only the intended service. The prompt defaults to denial. [Approval](https://github.com/nicobailon/pi-mcp-adapter/blob/v7.0.1/docs/configuration.md#project-server-trust) is tied to the project, server name and effective definition. A one-process flag is not saved consent for a background runner. Never enable global auto-approval for this.
 3. Check the service in `/mcp`, exercise a known query and restart Pi after first discovery. Use the same role for a [background check](docs/getting-started.md#full-team-check). A changed definition, installation or product copy may require new approval or refreshed metadata.
-4. Leave `directTools: "search"` and the service filters in place. Use the adapter's [discovery tools](https://github.com/nicobailon/pi-mcp-adapter/blob/v7.0.1/docs/tools.md), e.g. `mcp({ search: "find_symbol" })` or `mcp({ server: "codegraph" })`. Call the discovered tool through the gateway or directly when offered. No role needs a strict `mcp:` selector or preloaded cache. To retire a service, finish running tasks, use `/mcp-adapter disable serena` or `/mcp-adapter disable codegraph`, then restart.
+4. Leave `directTools: "search"` and the service filters in place. For Sophia and background delegate use the adapter's [discovery tools](https://github.com/nicobailon/pi-mcp-adapter/blob/v7.0.1/docs/tools.md), e.g. `mcp({ search: "find_symbol" })` or `mcp({ server: "codegraph" })`. Call the discovered tool through the gateway or directly when offered. No role needs a strict `mcp:` selector or preloaded cache. To retire a service, finish running tasks, use `/mcp-adapter disable serena` or `/mcp-adapter disable codegraph`, then restart.
 
-中文：Serena 和 CodeGraph 默认关闭。项目另屏蔽适配器中名为 `notion` 的服务，包括本项目主会话；其他个人服务仍需自行检查。有实际源码的产品副本默认准备两项代码服务。先按下文配置语言服务、审阅索引范围并获准建索引，再分别启用两项服务，核对命令、授权并重启。不支持的语言或未获授权的服务保持关闭。开关会写入项目配置，不用它切换并行任务的权限。
+专岗通过 `tool_search` 查找 `mcp__serena__find_symbol` 或 `mcp__codegraph__codegraph_explore`，没有通用 mcp 网关。扩展从 Pi 用户目录的 npm/node_modules 读取可选 Web 包和 7.0.1 适配器。仅复用该项目已保存的精确命令审批，不自动批准。依赖[此版本内部审批接口](https://github.com/nicobailon/pi-mcp-adapter/blob/v7.0.1/project-server-trust.ts)；版本变化时专岗停用代码服务，复核后再升级。个人 Notion 不存在时不补建。后台 delegate 继承个人扩展，强制前台不会自动加载。
 
 ### Product acceptance · 产品验收
 

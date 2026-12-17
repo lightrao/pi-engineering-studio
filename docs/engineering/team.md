@@ -14,9 +14,9 @@ Sophia 是主会话，不另设同名子代理。她可以直接实现，也可�
 | 审查与保障 | [verifier](../../.pi/agents/verifier.md) · 独立验证 | 软件实际运行符合预期吗？ | 可重放的验收结果与未测项 |
 | 审查与保障 | [oracle](../../.pi/agents/oracle.md) · 技术顾问 | 重要决定是否违背原始目标？ | 最强反例、代价与改变判断的条件 |
 
-[delegate](../../.pi/agents/delegate.md) 承担专岗之外的只读调查、分析与整理任务，不列入常驻目录，仅在没有合适专岗时由 Sophia 点名使用。
+[delegate](../../.pi/agents/delegate.md) 是 Sophia 的影子，按需点名，默认在后台执行。可独立实施、集成及委派九个专岗，不委派自己。
 
-Sophia 按任务[选配技能](../configuration.md)，说明目标、允许的改动和验收依据；工程师自主选择方法。各岗位沿用[共享工具设置](../../TOOLING_REFERENCE.md#shared-tools)，仅 worker 与 designer 保留默认 `edit`、`write`。
+Sophia 按任务[选配技能](../configuration.md)，说明目标、允许的改动和验收依据；工程师自主选择方法。各岗位沿用[共享工具设置](../../TOOLING_REFERENCE.md#shared-tools)，全员保留 `edit`、`write`。只有 Sophia 和后台 delegate 接入个人 Notion。
 
 ## 如何选择
 

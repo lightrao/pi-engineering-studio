@@ -1,6 +1,5 @@
 {
   "mcpServers": {
-    "notion": { "disabled": true },
     "serena": {
       "command": "serena",
       "args": [
@@ -13,7 +12,7 @@
         "false"
       ],
       "directTools": "search",
-      "disabled": true,
+      "disabled": false,
       "includeTools": [
         "initial_instructions",
         "get_symbols_overview",
@@ -33,7 +32,7 @@
         "--mcp"
       ],
       "directTools": "search",
-      "disabled": true,
+      "disabled": false,
       "includeTools": [
         "codegraph_explore"
       ]

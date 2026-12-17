@@ -5,11 +5,11 @@ advertise: true
 systemPromptMode: replace
 inheritProjectContext: true
 inheritSkills: false
-defaultContext: fork
+defaultContext: fresh
 allowedAgents:
+extensions: ../role-tools/search.ts, ../role-tools/specialist.ts
 skillPath: ../../.agents/skills
 aliases: advisor
-excludeTools: edit, write
 acceptanceRole: read-only
 thinking: high
 ---

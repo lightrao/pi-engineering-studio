@@ -13,11 +13,11 @@ Start with the [charter](../AGENTS.md), [roles](../.pi/agents/) and [settings](.
 | reviewer | Independently review designs and code changes |
 | verifier | Run and observe acceptance scenarios |
 | oracle | Challenge decisions and assumptions |
-| delegate | Handle fallback research and analysis |
+| delegate | Act for Sophia, implement and dispatch specialists |
 
-Built-in roles are disabled. Leave `allowedAgents:` empty to deny nested launches. Nine roles are advertised; `delegate` is unlisted. Use `async: true` for ambient extensions. Worker and designer are writers. The other eight set `excludeTools: edit, write`. Shell and extensions can still modify files. See the [official role format](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md#frontmatter-reference).
+Built-ins are disabled. All roles retain edit/write. Only the unlisted delegate has nested delegation enabled, limited to the nine specialists. Use background delegate for personal integrations. Specialists use explicit [role extensions](../.pi/role-tools/), not ambient extensions. See [role selection](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md#tool-and-extension-selection).
 
-**Fresh vs fork.** Nine roles prefer fresh context. Oracle prefers a [fork](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/tool-reference.md#fork-context-details): the parent transcript, prompt, skill catalog and tool declarations can remain visible despite `inheritSkills: false` and `systemPromptMode: replace`. This does not grant the parent's tools. Request `options.context: "fresh"` for a blind review and provide only the evidence needed.
+**Fresh vs fork.** All roles default to fresh. Do not fork a parent transcript into a specialist: it may contain Notion data. Pass only authorized task inputs.
 
 **Skills.** [Pi](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/skills.md) discovers 39 shared skills under `.agents/skills/`. The `../.agents/skills` exclusion is relative to `.pi/` and affects role scanning only. [Pi Subagents](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md#skills) resolves `skillPath` relative to the role file, so every role can locate [Matt’s project copies](../.agents/skills/) without preselecting any. Sophia may pass `options.skill` on a task. The child receives metadata and paths for on-demand `read`, not the full text. Verify the resolved paths: missing files can trigger fallback discovery or warnings. See the [lockfile](../skills-lock.json).
 
@@ -60,6 +60,6 @@ A new studio inherits repository files, not the creator’s Pi profile. Start Pi
 
 ## Updating a studio · 更新已有工作室
 
-A template copy has independent Git history. Compare [releases](../CHANGELOG.md), selectively migrate reviewed changes on a branch, and preserve `product/`, custom roles, local settings, licenses and credentials. From v0.2.0, migrate role files, charter, workflow and offline check together. Remove fixed `skills` fields, retain `skillPath` and check the eight exclusions. Re-enable only reviewed services. Repeat the [first check](getting-started.md#first-session) and [background checks](getting-started.md#full-team-check).
+A template copy has independent Git history. Compare [releases](../CHANGELOG.md), selectively migrate reviewed changes on a branch, and preserve `product/`, custom roles, local settings, licenses and credentials. From v0.2.0, migrate role files, charter, workflow and offline check together. Remove fixed `skills` fields, retain `skillPath` and migrate `.pi/role-tools/` with the new role files. Re-enable only reviewed services. Repeat the [first check](getting-started.md#first-session) and [background checks](getting-started.md#full-team-check).
 
-从 v0.2.0 升级时一起核对岗位、章程、工作方法和离线脚本。保留产品与个人设置，沿用原版技能和 MCP 配置。运行 `node scripts/check-studio.mjs`，重启后用 `/subagents-doctor` 和实际委派复核。已启用两个代码服务的产品见[产品检查](engineering/maintenance.md#offline-check--离线核对岗位和技能)。
+从 v0.2.0 升级时一起核对岗位、章程、工作方法和离线脚本。保留产品与个人设置，同步岗位扩展和 MCP 配置，保留原版技能。运行 `node scripts/check-studio.mjs`，重启后用 `/subagents-doctor` 和实际委派复核。已启用两个代码服务的产品见[产品检查](engineering/maintenance.md#offline-check--离线核对岗位和技能)。

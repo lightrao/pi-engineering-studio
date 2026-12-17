@@ -7,8 +7,8 @@ inheritProjectContext: true
 inheritSkills: false
 defaultContext: fresh
 allowedAgents:
+extensions: ../role-tools/search.ts, ../role-tools/specialist.ts
 skillPath: ../../.agents/skills
-excludeTools: edit, write
 acceptanceRole: read-only
 thinking: high
 ---

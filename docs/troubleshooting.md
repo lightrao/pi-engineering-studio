@@ -7,10 +7,10 @@
 | No models or API key | Run `/login`, then `/model` in Pi. Use a tool-capable model with available quota. |
 | No delegation tool | Check `git rev-parse --show-toplevel` and start Pi there. Review trust and allow network access for the first package install. Restart and run `/subagents-doctor`. A standalone `pi list` without project trust can omit project packages. |
 | Wrong roles or no skills | Check `.pi/agents/`, `.agents/skills/` and `.pi/settings.json` are present. Review user-level overrides. Don't eject built-ins or duplicate the skills. |
-| An optional tool is missing | Check [shared tools](../TOOLING_REFERENCE.md#shared-tools), user extensions and the child transcript. The parent and child need not expose the same tools. Try the adapter gateway for MCP discovery. |
+| An optional tool is missing | Check [shared tools](../TOOLING_REFERENCE.md#shared-tools), user extensions and the child transcript. The parent and child need not expose the same tools. Specialists use `tool_search`, not the personal gateway. |
 | Only `serena_repl` or no symbols | Check `agent_interface: tools`, local overrides, the language server and the activated root. Reconnect and recheck metadata before retrying. |
 | No committed diff | Check the exact range with Git or supply the fixed versions and patch to reviewer. A clean working tree does not cover committed changes. |
-| MCP blocked | Both code servers start disabled. The adapter entry `notion` is intentionally disabled in this project. After [setup](../TOOLING_REFERENCE.md#mcp-setup) check `/mcp` with the adapter installed. Review the command, use `/reload` to revisit a declined prompt and restart after approval. Do not blanket-approve projects. |
+| MCP blocked | Both code services need approval. Only Sophia and background delegate inherit Notion. After [setup](../TOOLING_REFERENCE.md#mcp-setup) check `/mcp` with the adapter installed. Review the command, use `/reload` to revisit a declined prompt and restart after approval. Do not blanket-approve projects. |
 | Parent succeeds but child fails | Check the child transcript and requested tools. Use background launches for ambient Web and MCP extensions. Check server approvals for this copy. For writers, also check independent review requirements. |
 | No CodeGraph index | A tool response isn't a working index. See [CodeGraph](../TOOLING_REFERENCE.md#codegraph) after adding source. |
 | Unexpected costs | Stop extra runs in `/subagents-fleet`. Ask for one small task, no parallel delegation and no retries without approval. Check provider usage. |

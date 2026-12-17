@@ -27,7 +27,7 @@ diff -u .pi/npm/node_modules/pi-subagents/agents/scout.md .pi/agents/scout.md
 
 - 仅在**引入尚不存在的上游岗位**时考虑 [eject](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/tool-reference.md)。这是 `subagent` 工具参数，例如 `{"action":"eject","agent":"<name>","options":{"agentScope":"project"}}`，不是终端命令。0.90.0 省略作用域会写入用户目录；同名项目岗位会阻止导入。常规克隆无需执行。不要编辑 `node_modules`。
 - 在可信会话重启后运行 `/subagents-doctor`，请 Pi 调用 `{"action":"list","options":{"agentScope":"project"}}`，再用 `both` 对照来源。原版应有 10 个项目岗位，其中 9 个展示，`delegate` 仅点名使用。多出的先查用户目录、包和覆盖规则；缺失的查信任状态、文件头和排除路径。
-- 保留空的 `allowedAgents:`。`oracle` 默认分叉，可能看到已有判断，盲审应选择 `fresh`。`skillPath` 定位目录，岗位省略 `skills`，委派时用 `options.skill` 选配；核对实际提示与警告，不能从目录存在推断已加载。参见[岗位格式](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md)。
+- 只有 delegate 允许调度九个专岗。全员默认 `fresh`，不得向专岗分叉含个人资料的历史。`skillPath` 定位目录，岗位省略 `skills`，委派时用 `options.skill` 选配；核对实际提示与警告，不能从目录存在推断已加载。参见[岗位格式](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md)。
 
 ## Offline check · 离线核对岗位和技能
 
@@ -37,9 +37,9 @@ From the **unmodified template root**, after installing the pinned project packa
 node scripts/check-studio.mjs
 ```
 
-[The check](../../scripts/check-studio.mjs) uses the installed 0.90.0 discovery, skill injection and launch-plan code in a disposable directory. It copies only the relevant template files, isolates its user settings, checks launch plans with both code services disabled and then enabled without a cache, and removes the temporary directory. No model, index or server is required. For a product using the same team and both code services, run `node scripts/check-studio.mjs --product` after [setup](../../TOOLING_REFERENCE.md#mcp-setup). Revisit the internal imports and expectations when upgrading the package.
+[The check](../../scripts/check-studio.mjs) uses the installed 0.90.0 discovery, skill injection and launch-plan code in a disposable directory. It copies only the relevant template files, isolates its user settings, checks cold-cache launch plans, specialist allowlists and mock approval denials, and removes the temporary directory. No model, index or server is required. For a product using the same team and both code services, run `node scripts/check-studio.mjs --product` after [setup](../../TOOLING_REFERENCE.md#mcp-setup). Revisit the internal imports and expectations when upgrading the package.
 
-中文：预期 10 个岗位、9 个展示、零固定绑定。检查八个岗位的 `edit`、`write` 排除策略，模拟省略技能、单项、多项及手动技能过滤，检查 39 个上游技能的调用设置（15 个自动发现、24 个手动）、名称、锁文件中的来源及选中技能的实际路径、共享工具设置、禁嵌套、服务默认值与空缓存启动计划。不核验内容哈希，也不证明后台服务或模型可用。运行前先审阅安装包。修改上游技能时核对脚本、许可、锁文件和来源。
+中文：预期 10 个岗位、9 个展示、零固定绑定。检查全员编辑能力、专岗扩展白名单与模拟拒绝授权，模拟省略技能、单项、多项及手动技能过滤，检查 39 个上游技能的调用设置（15 个自动发现、24 个手动）、名称、锁文件中的来源及选中技能的实际路径、共享工具设置、仅 delegate 可再委派、服务默认值与空缓存启动计划。不核验内容哈希，也不证明后台服务或模型可用。运行前先审阅安装包。修改上游技能时核对脚本、许可、锁文件和来源。
 
 ## Child diagnostics · 后台任务排障
 
@@ -50,9 +50,11 @@ Follow the [background checks](../getting-started.md#full-team-check) one at a t
 | 主会话成功，后台没有工具 | 核对副本路径、用户扩展、服务授权与子会话记录。一次性 `--mcp-project-servers allow` 不保存批准。按[工具说明](../../TOOLING_REFERENCE.md)交互审阅并重启，用 `async: true` 启动原岗位，查看 `mcp` 或 `web_enable` 是否可用。 |
 | Serena 已连接 | 让 reviewer 核对激活目录、已知符号和跨文件引用。能查定义却漏掉调用方时，检查语言服务器的项目范围（如 `jsconfig.json` 的 `include`），再与源码交叉核对。直接启动服务器不证明子会话可用；文本命中不证明符号分析可用。 |
 | CodeGraph 有响应但没找到源码 | 区分路径错误、无索引和检索未命中。确认有可索引源码且获准后才[建索引](../../TOOLING_REFERENCE.md#codegraph)。`--local-only` 控制 Git 忽略规则，不是访问沙箱。让 scout 用 `codegraph_explore`，`projectPath` 为本副本根目录绝对路径，`query` 为已知符号，`maxFiles` 为 `1`，核对返回的文件和源码。 |
-| 写出文件却报 `Auto-drain failed` 或没有验收结果 | 分开检查子任务结束状态、实际差异和独立审查。异步 writer（designer、worker）按验收要求另请 reviewer 审查，Sophia 核对证据。不要把所有失败归因于授权，也不要重复启动写入。`read-only` 是验收分类，不是 Bash 沙箱。 |
+| 写出文件却报 `Auto-drain failed` 或没有验收结果 | 分开检查子任务结束状态、实际差异和独立审查。异步 writer（delegate、designer、worker）按验收要求另请 reviewer 审查，Sophia 核对证据。不要把所有失败归因于授权，也不要重复启动写入。`read-only` 是验收分类，不是 Bash 沙箱。 |
 
 ## Local smoke check · 本次隔离验证
+
+以下为历史版本记录，不代表当前岗位权限。
 
 ### v0.2.1 本地候选验收
 
