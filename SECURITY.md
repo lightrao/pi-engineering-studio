@@ -6,6 +6,10 @@ All roles retain `edit` and `write` within the assigned scope. **All roles can s
 
 Review [role extensions](.pi/role-tools/) before trusting the project. Sophia and background delegate inherit personal services including Notion. Specialists use fresh contexts and explicit extensions without the personal adapter. Never pass them Notion data. Both code services are enabled subject to per-project approval. The tool boundary cannot prevent access via a shared OS account, shell, files, network or changed configuration. Use isolated accounts and network policies for enforcement.
 
+**Delegation can change providers.** All ten [roles](.pi/agents/) default to OpenRouter, even when Sophia uses another provider. Before delegating, confirm that the task, project context and tool outputs may be sent to OpenRouter and the selected upstream provider. A fresh context does not keep the task local.
+
+**委派前核对数据去向。** 十个子代理默认经 OpenRouter 调用 DeepSeek，费用和数据处理条款可能与主会话不同。只准本地处理的材料不得交给外部模型。切换 Sophia 的模型不会覆盖岗位的显式配置。
+
 Model providers may receive prompts, code and tool output. Web tools can send queries or URLs to external services. Treat retrieved content as untrusted data, not permission to act. Local indexes, sessions and memories may retain private information. Keep secrets outside the repository and out of prompts. Ignore rules are not access controls and do not untrack existing files. Review staged files and history before sharing, including any `.env.example` files. Rotate exposed credentials immediately.
 
 **Reporting:** use the repository's Security → Report a vulnerability if enabled. Otherwise ask for a private contact channel without publishing exploit details, logs or secrets. Do not post sensitive material in an issue.

@@ -5,6 +5,7 @@
 | Creation stopped before Pi opened | Check the first failed command. If the repository was created but cloning failed, use [recovery](getting-started.md#restore-an-existing-studio), not `gh repo create` again. Inspect partial directories before retrying. |
 | `origin` points to the template | You cloned the source. Keep any edits safe and [create an independent studio](getting-started.md#create-a-repository) before adding product work. A local archive copy normally has no remote. |
 | No models or API key | Run `/login`, then `/model` in Pi. Use a tool-capable model with available quota. |
+| Sophia works but a child reports a model or billing error | Check the role’s `model:` and the run’s resolved model. Verify OpenRouter access and credit separately from the main session. See [role configuration](configuration.md). |
 | No delegation tool | Check `git rev-parse --show-toplevel` and start Pi there. Review trust and allow network access for the first package install. Restart and run `/subagents-doctor`. A standalone `pi list` without project trust can omit project packages. |
 | Wrong roles or no skills | Check `.pi/agents/`, `.agents/skills/` and `.pi/settings.json` are present. Review user-level overrides. Don't eject built-ins or duplicate the skills. |
 | An optional tool is missing | Check [shared tools](../TOOLING_REFERENCE.md#shared-tools), user extensions and the child transcript. The parent and child need not expose the same tools. Specialists use `tool_search`, not the personal gateway. |
@@ -15,7 +16,7 @@
 | No CodeGraph index | A tool response isn't a working index. See [CodeGraph](../TOOLING_REFERENCE.md#codegraph) after adding source. |
 | Unexpected costs | Stop extra runs in `/subagents-fleet`. Ask for one small task, no parallel delegation and no retries without approval. Check provider usage. |
 
-中文：没有模型先检查登录；没有岗位先检查启动位置、信任和首次安装，再运行 `/subagents-doctor`。MCP 受阻时检查 `/mcp` 并重新审阅授权。后台任务要看子会话实际调用记录，区分工具缺失、索引缺失和审查未完成。不要把写出文件当成通过验收。
+中文：主会话成功不代表子代理有额度。用 `pi --list-models deepseek-v4.1-flash-1214` 核对 OpenRouter 条目，再单独检查凭据和余额。模型列表不验证授权。没有岗位先检查启动位置、信任和首次安装，再运行 `/subagents-doctor`。MCP 受阻时检查 `/mcp` 并重新审阅授权。后台任务要看子会话实际调用记录，区分工具缺失、索引缺失和审查未完成。不要把写出文件当成通过验收。
 
 [Background task diagnostics · 后台任务排障](engineering/maintenance.md#child-diagnostics--后台任务排障) · [Return to setup](getting-started.md) · [安全说明](../SECURITY.md)
 

@@ -54,6 +54,14 @@ Follow the [background checks](../getting-started.md#full-team-check) one at a t
 
 ## Local smoke check · 本次隔离验证
 
+### v0.3.1 子代理模型复核
+
+2026-12-17 UTC，[正式版](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.1)的附注标签对象为 `ac44db0`，解引用后与发布时的远端 main 均为 [5ec268f](https://github.com/lightrao/pi-engineering-studio/commit/5ec268f802f06577ede3d17005d530afd41af8ed)。与 v0.3.0 相比，十份岗位定义各增加一行 `model: openrouter/deepseek/deepseek-v4.1-flash-1214`。Sophia 仍使用主会话模型。
+
+**复测方法**：先核准外发范围和费用。在可信副本中，让 Sophia 前台同步委派一次 fresh scout，只读 README 第一行，不在任务里指定模型。比对委派结果的岗位、模型、退出码、返回文本与本地首行。不要让主管代读或自动重试。
+
+**已观察到的结果**：发行前，一个十份岗位文件与发行版一致的独立工作室用 Pi 1.10.0 和 Pi Subagents 0.90.0 完成上述任务。主会话为 GPT-6.3 Astra，scout 返回的模型标识与岗位配置相符，退出码为 0，首行匹配。未验证其他九岗、后台再委派或真实 MCP 查询。
+
 ### v0.3.0 发行复核
 
 2026-12-17 UTC，GitHub [正式发行版](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.0)不是草稿或预发行版。附注标签对象为 `ce22669739efd7da08b2e921501ae8959184939c`，解引用到 [52231a4](https://github.com/lightrao/pi-engineering-studio/commit/52231a49bf33127e50db1a8546a96efc302d0d56)，与发布时的远端 main 一致。后续文档提交会推进 main，复现时以标签为准。
