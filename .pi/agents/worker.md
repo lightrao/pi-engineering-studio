@@ -1,5 +1,6 @@
 ---
 name: worker
+model: openrouter/deepseek/deepseek-v4.1-flash-1214
 description: 软件开发工程师
 advertise: true
 systemPromptMode: replace

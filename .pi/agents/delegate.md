@@ -1,5 +1,6 @@
 ---
 name: delegate
+model: openrouter/deepseek/deepseek-v4.1-flash-1214
 description: 通用助手
 advertise: false
 systemPromptMode: replace

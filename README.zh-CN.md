@@ -6,7 +6,7 @@
 
 例如，比较两种跳跃手感时，让 designer 制作原型，让 verifier 验证按键和状态变化，最后由玩家判断哪种更好玩。不需要每次都调动整支团队。
 
-[创建自己的工作室](https://github.com/lightrao/pi-engineering-studio/generate) · [正式版 v0.3.0](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.0) · [版本与实测范围](CHANGELOG.md) · [哪些配置随仓库分发](docs/configuration.md#configuration-boundaries--配置边界)
+[创建自己的工作室](https://github.com/lightrao/pi-engineering-studio/generate) · [正式版 v0.3.1](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.1) · [版本与实测范围](CHANGELOG.md) · [哪些配置随仓库分发](docs/configuration.md#configuration-boundaries--配置边界)
 
 ## 一条命令创建并启动
 
@@ -35,7 +35,7 @@ gh repo create MyFirstApp --template lightrao/pi-engineering-studio --private --
    npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0
    ```
 
-3. 在仓库根目录运行 `pi`，确认可信后再授权。首次启动不要使用 `--offline`，Pi 需要安装项目扩展。用 `/login` 登录模型服务，`/model` 选择支持工具调用的模型。模板不提供账户或额度，多次委派可能增加费用。
+3. 在仓库根目录运行 `pi`，确认可信后再授权。首次启动不要使用 `--offline`，Pi 需要安装项目扩展。用 `/login` 登录模型服务，`/model` 选择支持工具调用的模型。模板不提供账户或额度，多次委派可能增加费用。 Sophia 使用主会话模型。十个子代理默认使用 `openrouter/deepseek/deepseek-v4.1-flash-1214`。委派前请配置 OpenRouter 凭据并确认数据传输与费用，或删除 `.pi/agents/*.md` 各文件中的 `model:` 行以继承父会话模型。
 4. 先发出一条只读请求，不需要 MCP 或联网搜索：
 
    > Sophia，请前台委派 verifier 读取 product/README.md，分别在根目录和 product/ 中查询 Git 根路径。禁止写入，等待完成后报告两个路径。委派失败请说明原因，不要代做。

@@ -6,7 +6,7 @@ A GitHub template for building **one app or game per repository** with [Pi](http
 
 For example, ask the designer to compare two jump timings, the verifier to check that the controls work, and a player to decide which feels better. These are different questions. You don't need to run the whole team for every change.
 
-[Create your studio](https://github.com/lightrao/pi-engineering-studio/generate) · [v0.3.0 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.0) · [What was tested](CHANGELOG.md) · [What carries over to a new studio](docs/configuration.md#configuration-boundaries--配置边界)
+[Create your studio](https://github.com/lightrao/pi-engineering-studio/generate) · [v0.3.1 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.1) · [What was tested](CHANGELOG.md) · [What carries over to a new studio](docs/configuration.md#configuration-boundaries--配置边界)
 
 ## Create and start in one command
 
@@ -35,7 +35,7 @@ Already created it? From the parent directory, run `cd MyFirstApp && pi`. GitHub
    npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0
    ```
 
-3. Run `pi` from the repository root. Trust only reviewed code. Allow package installation on the first run. Use `/login` to connect a provider and `/model` to choose a model that supports tools. Model usage may cost money. No credentials or models are bundled.
+3. Run `pi` from the repository root. Trust only reviewed code. Allow package installation on the first run. Use `/login` to connect a provider and `/model` to choose a model that supports tools. Model usage may cost money. No credentials or models are bundled. Sophia uses the main session model. All ten subagents default to `openrouter/deepseek/deepseek-v4.1-flash-1214`. Before delegating, authorize OpenRouter and review data sharing and charges, or remove `model:` from each `.pi/agents/*.md` file to inherit the parent model.
 4. Try a read-only check before building:
 
    > Sophia, delegate one foreground task to verifier. Read product/README.md and report the Git root from both the repository and product/. Do not write anything. Wait for the result. If delegation fails, tell me why; don't do it yourself.

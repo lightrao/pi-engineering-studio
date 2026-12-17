@@ -1,5 +1,6 @@
 ---
 name: researcher
+model: openrouter/deepseek/deepseek-v4.1-flash-1214
 description: 技术研究工程师
 advertise: true
 systemPromptMode: replace

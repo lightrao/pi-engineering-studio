@@ -2,6 +2,10 @@
 
 Start with the [charter](../AGENTS.md), [roles](../.pi/agents/) and [settings](../.pi/settings.json). Sophia is the main session. The ten roles share [Pi's tool settings](../TOOLING_REFERENCE.md#shared-tools). Role prompts and skills define responsibilities, **not isolated permissions**. Before using a personal profile, review its extensions, services and parent instructions. See [security](../SECURITY.md).
 
+The ten role files specify a default OpenRouter model. Remove a role’s `model:` line to inherit its parent’s model instead.
+
+十份岗位文件随模板分发模型标识，不含凭据。删除某个岗位的 `model:` 行即可恢复继承父会话模型。
+
 | Role | Responsibility |
 | --- | --- |
 | scout | Trace current behavior and dependencies |
@@ -41,7 +45,7 @@ A new studio inherits repository files, not the creator’s Pi profile. Start Pi
 | 范围 | 配置来源 | 换机或新建工作室时核对 |
 | --- | --- | --- |
 | Pi 本体 | 安装版本与启动参数 | 用 `pi --version` 确认版本。模板在默认工具基础上请求 `grep`、`find`、`ls`、`codemode`、`tool_search`，不保证每个子会话均已注册这些工具。 |
-| 个人 | `~/.pi/agent/`、`~/.agents/skills/` | 模型、认证、主题、快捷键、个人系统提示、模板及可选 Web/MCP 扩展不随仓库分发。不要把个人目录复制进项目。 |
+| 个人 | `~/.pi/agent/`、`~/.agents/skills/` | 主会话模型、认证、主题、快捷键、个人系统提示、模板及可选 Web/MCP 扩展不随仓库分发。不要把个人目录复制进项目。 |
 | 工作室 | [章程](../AGENTS.md)、[项目设置](../.pi/settings.json)、[岗位](../.pi/agents/) | Sophia 是主会话的职责名称，不需要另装同名 Agent。项目固定 Pi Subagents 0.90.0，禁用包内岗位，保留 10 个项目岗位。 |
 | 产品 | [产品目录](../product/README.md)、[工具配置](../TOOLING_REFERENCE.md#mcp-setup) | 模板中只有占位说明。补入源码后再选择语言服务、审查索引范围、逐项授权并进行后台验收；不在产品目录另建 Pi 项目。 |
 

@@ -1,5 +1,6 @@
 ---
 name: designer
+model: openrouter/deepseek/deepseek-v4.1-flash-1214
 description: 产品设计师
 advertise: true
 systemPromptMode: replace
