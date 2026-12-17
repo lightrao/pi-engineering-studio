@@ -31,19 +31,19 @@ git rev-parse --show-toplevel
 
 ## Reproduce a release
 
-To inspect exactly [v0.3.2](../CHANGELOG.md), use a separate checkout. A tag checkout has a detached HEAD and still points to the upstream repository. To build a product without its history or remote, continue with **Local copy** below.
+To inspect exactly [v0.4.0](../CHANGELOG.md), use a separate checkout. A tag checkout has a detached HEAD and still points to the upstream repository. To build a product without its history or remote, continue with **Local copy** below.
 
 ```sh
-git clone --branch v0.3.2 --depth 1 https://github.com/lightrao/pi-engineering-studio.git studio-v0.3.2
-cd studio-v0.3.2
+git clone --branch v0.4.0 --depth 1 https://github.com/lightrao/pi-engineering-studio.git studio-v0.4.0
+cd studio-v0.4.0
 git rev-parse HEAD
-git rev-parse 'v0.3.2^{commit}'
+git rev-parse 'v0.4.0^{commit}'
 git fsck --no-dangling
 ```
 
-Both revisions should match the commit listed in the [v0.3.2 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.2) target. This identifies the template files, not your main session model, user extensions or transitive dependencies. For the next checks, follow [First session](#first-session).
+Both revisions should match the commit listed in the [v0.4.0 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.4.0) target. This identifies the template files, not your main session model, user extensions or transitive dependencies. For the next checks, follow [First session](#first-session).
 
-中文：v0.3.2 是附注标签。标签对象与提交的哈希不同；上面的 `^{commit}` 解析到提交，应与 HEAD 一致。检出标签进入 detached HEAD 属正常现象。若提交不符，先检查远端与版本，不要直接启动项目扩展。
+中文：v0.4.0 是附注标签。标签对象与提交的哈希不同；上面的 `^{commit}` 解析到提交，应与 HEAD 一致。检出标签进入 detached HEAD 属正常现象。若提交不符，先检查远端与版本，不要直接启动项目扩展。
 
 中文：GitHub 模板使用当前默认分支。克隆自己的新仓库后用 `git remote -v` 确认远端，不要再次初始化。复现指定版本才需单独检出上面的标签；它仍指向上游，请用下一节命令另建独立产品。
 

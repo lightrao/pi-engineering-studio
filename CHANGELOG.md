@@ -2,11 +2,19 @@
 
 This log describes the upstream template, not the products created from it. [Create a studio](https://github.com/lightrao/pi-engineering-studio/generate) from the default branch or [reproduce a specific release](docs/getting-started.md#reproduce-a-release).
 
-## Unreleased · 未发布
+## [v0.4.0](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.4.0) · 2026-12-17 UTC
+
+[Migration · 迁移](docs/configuration.md) · [Review handoff · 审查交接](docs/engineering/workflow.md#交付审查与验收) · [v0.3.2 → v0.4.0](https://github.com/lightrao/pi-engineering-studio/compare/v0.3.2...v0.4.0)
 
 Specialists now check effective project approvals and exclusions, reject unsupported definitions and report failures. Normal subagent launches use a fresh-context guard. Migrate the new project extension together with the delegate role (including its foreground guard) and recheck CodeGraph approval after the telemetry flag change. The same ten roles now share `subagents.defaultModel`; migrate [project settings](.pi/settings.json) and roles together. Use Pi’s own model list and Subagents diagnostics instead of the template preflight scripts.
 
 中文：修复专岗审批与工具过滤，新增常规委派 fresh 保护。环境和岗位诊断交给 Pi 与 Subagents，仅保留桥接和委派扩展的回归测试。升级时同步新增扩展与 delegate 岗位，审阅 CodeGraph 命令，按需重新审批。十岗型号不变，改由项目设置统一指定。同步迁移岗位和设置，保留自选模型。
+
+Sophia reports the host status separately from the delivery decision. Structured reviewer findings and independent verification do not change a writer’s `review-required` status in Pi Subagents 0.90.0.
+
+中文：Sophia 根据结构化审查与独立运行验证判断是否交付，另报宿主原始状态。Pi Subagents 0.90.0 不会将独立审查结果回填到 writer 的 `review-required` 记录。
+
+Checks · 验证：Offline regression tests and local links passed. 隔离样例中，真实 reviewer 和 verifier 识别了错误实现，并确认了修复；未逐岗或跨平台验证。
 
 ## [v0.3.2](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.2) · 2026-12-17 UTC
 

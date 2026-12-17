@@ -6,7 +6,7 @@ A GitHub template for building **one app or game per repository** with [Pi](http
 
 For example, ask the designer to compare two jump timings, the verifier to check that the controls work, and a player to decide which feels better. These are different questions. You don't need to run the whole team for every change.
 
-[Create your studio](https://github.com/lightrao/pi-engineering-studio/generate) · [v0.3.2 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.2) · [What was tested](CHANGELOG.md) · [What carries over to a new studio](docs/configuration.md#configuration-boundaries--配置边界)
+[Create your studio](https://github.com/lightrao/pi-engineering-studio/generate) · [v0.4.0 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.4.0) · [What was tested](CHANGELOG.md) · [What carries over to a new studio](docs/configuration.md#configuration-boundaries--配置边界)
 
 ## Create and start in one command
 

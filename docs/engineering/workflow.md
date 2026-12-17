@@ -48,7 +48,32 @@ git --no-pager diff --no-ext-diff --no-textconv "$start" "$target" --
 
 不需要为了审查切换分支。不能执行命令或缺少本地对象时，Sophia 提供比较方式、两个 SHA、文件清单、补丁及必要的目标版本内容。过长时按路径分段，记录二进制和未覆盖部分，不对外发送私密补丁。没有首次提交时按文件清单初审，不虚构 Git 基线。
 
-对异步或动态 writer，默认自动验收会要求独立审查。分别核对任务结束、实际差异、验收证据和独立审查；`review-required` 不等于已通过。即使运行结束也要检查推断的验收结果；参见[官方验收规则](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/tool-reference.md#levels-and-inference)。verifier 的 `read-only` 不自动要求结构化证据，Sophia 仍须核对 [verifier](../../.pi/agents/verifier.md) 的环境、输入、命令、预期、实际观察、脱敏证据与副作用，区分通过、失败、阻塞、未测及需人工体验。
+### 交付审查与验收
+
+Sophia 或 delegate 发起交付审查时，用前台 `subagent` 调用（`async: false`，直接传 `options.script`，无需 `workflow: true` 或另写代码块）。把只读范围、基线和验收标准放在 `args.task`，要求 reviewer 列出实际审阅的文件，问题注明位置和影响；无法核实或覆盖不全时选 `incomplete` 并说明缺口。以下 `options` 用[官方工作流](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/workflows.md)直接返回结构化结论，避免正文遮住 JSON。另行委派 verifier；delegate 将原始结论交回 Sophia。
+
+```json
+{
+  "context": "fresh",
+  "script": "const r = await runs.run('review', { agent: 'reviewer', task: args.task, context: 'fresh' }); return r.ok ? r.structuredOutput : null;",
+  "outputSchema": {
+    "type": "object",
+    "properties": {
+      "verdict": { "type": "string", "enum": ["approve", "blocked", "incomplete"] },
+      "blockers": { "type": "array", "items": { "type": "string" } },
+      "warnings": { "type": "array", "items": { "type": "string" } },
+      "reviewedFiles": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["verdict", "blockers", "warnings", "reviewedFiles"],
+    "additionalProperties": false
+  }
+}
+```
+
+- **宿主验收**：保留默认策略，照录 writer 的 `acceptance.evidenceStatus` 和 `acceptance.status`。Pi Subagents 0.90.0 对异步或动态 writer 默认要求审查，但[不能接收独立审查结果](https://github.com/nicobailon/pi-subagents/issues/3433#issuecomment-7459544089)。`review-required` 不代表运行失败，也不能改报为 `reviewed`。
+- **工程交付**：Sophia 核对同一版本的实际差异、writer 证据、reviewer 的 `structuredOutput` 和独立运行验证。只有审查覆盖约定范围、结论为 `approve`、无阻塞项且证据与验证通过，才可接受交付。结果缺失、矛盾或版本变化时先补验；有阻塞项则退回修复并复审。说明警告和剩余风险。
+
+verifier 的 `read-only` 不自动要求结构化证据，Sophia 仍须核对 [verifier](../../.pi/agents/verifier.md) 的环境、输入、命令、预期、实际观察、脱敏证据与副作用，区分通过、失败、阻塞、未测及需人工体验。
 
 ## 手册与授权
 
