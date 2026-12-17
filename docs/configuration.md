@@ -48,4 +48,4 @@ Pi discovers 15 of Matt’s 39 skills automatically; 24 are manual. The package 
 
 A template copy has independent Git history. Compare [releases](../CHANGELOG.md), selectively migrate reviewed changes on a branch, and preserve `product/`, custom roles, local settings, licenses and credentials. Re-enable only reviewed services. Repeat the [first check](getting-started.md#first-session) and [background checks](getting-started.md#full-team-check).
 
-从 v0.3.2 迁移时一起审阅 `.pi/agents/delegate.md` 中的 `subagentOnlyExtensions`、`.pi/extensions/studio-context.ts`、`.pi/role-tools/` 和 `.pi/mcp-adapter.json`，重启后核对扩展及 CodeGraph 新命令的审批。不要复制旧审批文件。
+从 v0.3.2 迁移时，同步核对 `.pi/settings.json` 与 `.pi/agents/` 下的全部岗位。默认型号已集中到[团队模型](#team-model--团队模型)，保留自选型号和岗位覆盖。一起审阅 `.pi/agents/delegate.md` 中的 `subagentOnlyExtensions`、`.pi/extensions/studio-context.ts`、`.pi/role-tools/` 和 `.pi/mcp-adapter.json`，重启后核对扩展及 CodeGraph 新命令的审批。不要复制旧审批文件。

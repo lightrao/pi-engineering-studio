@@ -52,14 +52,15 @@ try {
     console.warn = warn;
   }
   const roles = new URL('../.pi/agents/', import.meta.url);
-  const delegate = readFileSync(new URL('delegate.md', roles), 'utf8');
+  const headerOf = file => readFileSync(new URL(file, roles), 'utf8').split(/^---\r?$/m)[1];
+  const delegate = headerOf('delegate.md');
   assert.match(delegate, /^subagentOnlyExtensions: .*\.\.\/extensions\/studio-context\.ts/m, 'Keep the foreground delegate guard');
   const specialists = readdirSync(roles).filter(f => f.endsWith('.md') && f !== 'delegate.md');
   assert.match(delegate, /^allowNestedSubagents: true$/m);
   assert.deepEqual(delegate.match(/^allowedAgents: (.+)$/m)?.[1].split(/, */).sort(),
     specialists.map(f => f.slice(0, -3)).sort(), 'Delegate may dispatch specialists only');
   for (const file of specialists) {
-    const header = readFileSync(new URL(file, roles), 'utf8').split(/^---\r?$/m)[1];
+    const header = headerOf(file);
     assert.match(header, /^allowedAgents:$/m, file);
     assert.match(header, /^extensions: \.\.\/role-tools\/search\.ts, \.\.\/role-tools\/specialist\.ts$/m, file);
   }
