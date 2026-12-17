@@ -20,7 +20,7 @@ Project definitions are complete copies, not patches. Compare upstream and local
 
 ```sh
 node -p "require('./.pi/npm/node_modules/pi-subagents/package.json').version"
-git status --short -- .pi/settings.json .pi/agents .agents/skills skills-lock.json
+git status --short -- .pi/settings.json .pi/agents .pi/role-tools .pi/mcp-adapter.json .agents/skills skills-lock.json
 git diff HEAD -- .pi/agents
 diff -u .pi/npm/node_modules/pi-subagents/agents/scout.md .pi/agents/scout.md
 ```
@@ -47,12 +47,28 @@ Follow the [background checks](../getting-started.md#full-team-check) one at a t
 
 | 观察 | 下一步与通过条件 |
 | --- | --- |
-| 主会话成功，后台没有工具 | 核对副本路径、用户扩展、服务授权与子会话记录。一次性 `--mcp-project-servers allow` 不保存批准。按[工具说明](../../TOOLING_REFERENCE.md)交互审阅并重启，用 `async: true` 启动原岗位，查看 `mcp` 或 `web_enable` 是否可用。 |
+| 主会话成功，后台没有工具 | 核对副本路径、用户扩展、服务授权与子会话记录。一次性 `--mcp-project-servers allow` 不保存批准。按[工具说明](../../TOOLING_REFERENCE.md)交互审阅并重启，后台 `delegate` 核对个人适配器；专岗检查 `tool_search`、岗位扩展加载错误和适配器版本，缺少 `mcp` 网关是预期行为。Web 可能按需激活或直接可用。 |
 | Serena 已连接 | 让 reviewer 核对激活目录、已知符号和跨文件引用。能查定义却漏掉调用方时，检查语言服务器的项目范围（如 `jsconfig.json` 的 `include`），再与源码交叉核对。直接启动服务器不证明子会话可用；文本命中不证明符号分析可用。 |
 | CodeGraph 有响应但没找到源码 | 区分路径错误、无索引和检索未命中。确认有可索引源码且获准后才[建索引](../../TOOLING_REFERENCE.md#codegraph)。`--local-only` 控制 Git 忽略规则，不是访问沙箱。让 scout 用 `codegraph_explore`，`projectPath` 为本副本根目录绝对路径，`query` 为已知符号，`maxFiles` 为 `1`，核对返回的文件和源码。 |
 | 写出文件却报 `Auto-drain failed` 或没有验收结果 | 分开检查子任务结束状态、实际差异和独立审查。异步 writer（delegate、designer、worker）按验收要求另请 reviewer 审查，Sophia 核对证据。不要把所有失败归因于授权，也不要重复启动写入。`read-only` 是验收分类，不是 Bash 沙箱。 |
 
 ## Local smoke check · 本次隔离验证
+
+### v0.3.0 发行复核
+
+2026-12-17 UTC，GitHub [正式发行版](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.0)不是草稿或预发行版。附注标签对象为 `ce22669739efd7da08b2e921501ae8959184939c`，解引用到 [52231a4](https://github.com/lightrao/pi-engineering-studio/commit/52231a49bf33127e50db1a8546a96efc302d0d56)，与发布时的远端 main 一致。后续文档提交会推进 main，复现时以标签为准。
+
+| 检查 | 输入与观察 | 证据边界 |
+| --- | --- | --- |
+| 岗位计划 | 模板与独立副本分别执行 `node scripts/check-studio.mjs`。10 份定义、9 个展示岗位、39 个共享技能通过检查。只有 delegate 的计划允许再委派和继承环境扩展。 | 未向模型发出嵌套任务。验收分类不控制写入权限。 |
+| 专岗工具发现 | Pi 1.10.0 SDK 临时会话加载两份专岗扩展，用临时审批和模拟 stdio 服务分别提供同名工具及额外工具。Serena 的 `find_symbol`、CodeGraph 的 `codegraph_explore` 为 `deferred`，交叉项和额外项为 `hidden`。 | 测的是工具注册和暴露规则，不是符号查询准确率。模拟全局 Notion 和通用网关未出现在专岗工具表；未读真实账号。 |
+| 服务审批 | 离线检查模拟不可信项目、拒绝审批和单项关闭。对应服务未进入专岗名单。 | 真实审批按项目保存，换副本后要重审。没有执行产品建索引或真实外部查询。 |
+
+**升级后怎样复测**
+
+1. 按[首次启动](../getting-started.md#first-session)核对岗位，先让 verifier 只读检查产品说明和 Git 根。要验证再委派，明确授权后台 delegate 仅派一个 fresh scout 读取同一说明，检查两级完成记录。不要把主管自行读取的结果算入。
+2. 使用不含私人资料的测试账号或模拟服务。分别检查主管、后台 delegate 和 fresh 专岗的工具表。专岗不应出现个人 Notion 或通用网关；如有，停止任务，先查个人配置、项目覆盖和实际加载的扩展。不要尝试读取私人页面做反向测试。
+3. 在有真实源码、语言服务与获准索引的副本中执行[产品验收](../../TOOLING_REFERENCE.md#product-acceptance--产品验收)。保留版本、服务审批状态、测试符号与可核对的调用位置，不保存密钥或个人会话。
 
 以下为历史版本记录，不代表当前岗位权限。
 

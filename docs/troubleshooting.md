@@ -11,7 +11,7 @@
 | Only `serena_repl` or no symbols | Check `agent_interface: tools`, local overrides, the language server and the activated root. Reconnect and recheck metadata before retrying. |
 | No committed diff | Check the exact range with Git or supply the fixed versions and patch to reviewer. A clean working tree does not cover committed changes. |
 | MCP blocked | Both code services need approval. Only Sophia and background delegate inherit Notion. After [setup](../TOOLING_REFERENCE.md#mcp-setup) check `/mcp` with the adapter installed. Review the command, use `/reload` to revisit a declined prompt and restart after approval. Do not blanket-approve projects. |
-| Parent succeeds but child fails | Check the child transcript and requested tools. Use background launches for ambient Web and MCP extensions. Check server approvals for this copy. For writers, also check independent review requirements. |
+| Parent succeeds but child fails | Check the child transcript and requested tools. Use background delegate for personal integrations. Specialists need the explicit role extensions, pi-mcp-adapter 7.0.1 and saved approvals for this copy. See [verification](engineering/maintenance.md#v030-发行复核). For writers, also check independent review requirements. |
 | No CodeGraph index | A tool response isn't a working index. See [CodeGraph](../TOOLING_REFERENCE.md#codegraph) after adding source. |
 | Unexpected costs | Stop extra runs in `/subagents-fleet`. Ask for one small task, no parallel delegation and no retries without approval. Check provider usage. |
 
