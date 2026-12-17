@@ -2,6 +2,16 @@
 
 This log describes the upstream template, not the products created from it. [Create a studio](https://github.com/lightrao/pi-engineering-studio/generate) from the default branch or [reproduce a specific release](docs/getting-started.md#reproduce-a-release).
 
+## [v0.3.2](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.2) · 2026-12-17 UTC
+
+[Environment guide](docs/environment.md) · [Reproduce this release](docs/getting-started.md#reproduce-a-release) · [v0.3.1 → v0.3.2](https://github.com/lightrao/pi-engineering-studio/compare/v0.3.1...v0.3.2)
+
+Documentation only. The bilingual guide separates user installations from project files and explains how to verify delegation and optional services. See [security](SECURITY.md) and [troubleshooting](docs/troubleshooting.md) for OpenRouter data sharing, access and billing.
+
+中文：新增工作室环境复现清单，区分用户安装、仓库自带资源与可选服务，补充跨模型委派的数据去向和授权排障。岗位、模型、依赖和工具权限不变。已有工作室无需迁移配置。
+
+Checks · 验证：Offline studio checks and local links passed. 未在全新机器上安装，也未重测在线委派或 MCP 服务。
+
 ## [v0.3.1](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.1) · 2026-12-17 UTC
 
 The nine specialists and `delegate` now default to `openrouter/deepseek/deepseek-v4.1-flash-1214`. Sophia keeps the main session model. Delegated context goes to OpenRouter and its model provider and may incur separate charges. Configure access before delegating or remove the `model:` line in each role to restore parent-model inheritance.

@@ -1,12 +1,12 @@
 # Pi Engineering Studio
 
-[English](README.md) · [安装指南](docs/getting-started.md) · [安全说明](SECURITY.md) · [排障](docs/troubleshooting.md)
+[English](README.md) · [安装指南](docs/getting-started.md) · [环境复现](docs/environment.md) · [安全说明](SECURITY.md) · [排障](docs/troubleshooting.md)
 
 用 [Pi](https://github.com/earendil-works/pi) 开发软件或游戏的 GitHub 模板。**一家工作室、一个仓库、一个产品。** 你决定产品方向，主会话 Sophia 可以亲自开发，也可以安排工程师分工。
 
 例如，比较两种跳跃手感时，让 designer 制作原型，让 verifier 验证按键和状态变化，最后由玩家判断哪种更好玩。不需要每次都调动整支团队。
 
-[创建自己的工作室](https://github.com/lightrao/pi-engineering-studio/generate) · [正式版 v0.3.1](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.1) · [版本与实测范围](CHANGELOG.md) · [哪些配置随仓库分发](docs/configuration.md#configuration-boundaries--配置边界)
+[创建自己的工作室](https://github.com/lightrao/pi-engineering-studio/generate) · [正式版 v0.3.2](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.2) · [版本与实测范围](CHANGELOG.md) · [哪些配置随仓库分发](docs/configuration.md#configuration-boundaries--配置边界)
 
 ## 一条命令创建并启动
 

@@ -1,12 +1,12 @@
 # Pi Engineering Studio
 
-[简体中文](README.zh-CN.md) · [Setup](docs/getting-started.md) · [Security](SECURITY.md) · [Troubleshooting](docs/troubleshooting.md)
+[简体中文](README.zh-CN.md) · [Setup](docs/getting-started.md) · [Environment](docs/environment.md) · [Security](SECURITY.md) · [Troubleshooting](docs/troubleshooting.md)
 
 A GitHub template for building **one app or game per repository** with [Pi](https://github.com/earendil-works/pi). Describe the outcome you want. Sophia, the main Pi session, can do the work directly or ask specialists to investigate, prototype, implement, review and run it.
 
 For example, ask the designer to compare two jump timings, the verifier to check that the controls work, and a player to decide which feels better. These are different questions. You don't need to run the whole team for every change.
 
-[Create your studio](https://github.com/lightrao/pi-engineering-studio/generate) · [v0.3.1 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.1) · [What was tested](CHANGELOG.md) · [What carries over to a new studio](docs/configuration.md#configuration-boundaries--配置边界)
+[Create your studio](https://github.com/lightrao/pi-engineering-studio/generate) · [v0.3.2 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.2) · [What was tested](CHANGELOG.md) · [What carries over to a new studio](docs/configuration.md#configuration-boundaries--配置边界)
 
 ## Create and start in one command
 
