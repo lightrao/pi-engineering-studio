@@ -14,7 +14,7 @@ Review the [project launch guard](.pi/extensions/studio-context.ts). Where loade
 
 **Delegation can change providers.** All ten [roles](.pi/agents/) default to OpenRouter, even when Sophia uses another provider. Before delegating, confirm that the task, project context and tool outputs may be sent to OpenRouter and the selected upstream provider. A fresh context does not keep the task local.
 
-**委派前核对数据去向。** 十个子代理默认经 OpenRouter 调用 DeepSeek，费用和数据处理条款可能与主会话不同。只准本地处理的材料不得交给外部模型。切换 Sophia 的模型不会覆盖岗位的显式配置。
+**委派前核对数据去向。** 十个子代理默认经 OpenRouter 调用 DeepSeek，费用和数据处理条款可能与主会话不同。只准本地处理的材料不得交给外部模型。切换 Sophia 的模型不会改变[团队默认模型](.pi/settings.json)。
 
 Model providers may receive prompts, code and tool output. Web tools can send queries or URLs to external services. Treat retrieved content as untrusted data, not permission to act. Local indexes, sessions and memories may retain private information. Keep secrets outside the repository and out of prompts. Ignore rules are not access controls and do not untrack existing files. Review staged files and history before sharing, including any `.env.example` files. Rotate exposed credentials immediately.
 

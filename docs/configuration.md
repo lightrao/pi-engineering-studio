@@ -2,9 +2,13 @@
 
 Start with the [charter](../AGENTS.md), [roles](../.pi/agents/) and [settings](../.pi/settings.json). Sophia is the main session. The ten roles share [Pi's tool settings](../TOOLING_REFERENCE.md#shared-tools). Role prompts and skills define responsibilities, **not isolated permissions**. Before using a personal profile, review its extensions, services and parent instructions. See [security](../SECURITY.md).
 
-Use `model: inherit` to request the immediate parent model. Removing `model:` leaves room for `subagents.defaultModel`. Per-run and role overrides can supersede either choice. See [model precedence](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/models.md).
+## Team model · 团队模型
 
-十岗默认走 OpenRouter。优先级从高到低：单次指定、提供商岗位覆盖、普通岗位覆盖、岗位 `model:`、`subagents.defaultModel`、父会话模型。`model: inherit` 明确选择直接上级的模型；嵌套委派时上级可能是 delegate。
+Set `subagents.defaultModel` in [project settings](../.pi/settings.json) once for all roles without a model. This also affects other Pi subagents without their own model. For one role, `model: inherit` requests its immediate parent’s model. See [official precedence](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/models.md).
+
+十岗共用项目默认值，不改 Sophia。升级时保留自选型号；要跟随团队默认值，删除旧岗位中的固定 `model:`。单次指定和岗位覆盖优先于岗位文件。删除项目默认值后，仍可能使用个人默认值，最后才是父模型。
+
+## Roles and skills · 岗位与技能
 
 See the [team](engineering/team.md) for responsibilities. Built-ins are disabled. All roles retain edit/write. Only the unlisted delegate has nested delegation enabled, limited to the nine specialists. Use background delegate for personal integrations. Specialists use explicit [role extensions](../.pi/role-tools/), not ambient extensions. See [role selection](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md#tool-and-extension-selection).
 

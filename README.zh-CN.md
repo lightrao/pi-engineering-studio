@@ -35,7 +35,7 @@ gh repo create MyFirstApp --template lightrao/pi-engineering-studio --private --
    npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0
    ```
 
-3. 在仓库根目录运行 `pi`，确认可信后再授权。首次启动不要使用 `--offline`，Pi 需要安装项目扩展。用 `/login` 登录模型服务，`/model` 选择支持工具调用的模型。模板不提供账户或额度，多次委派可能增加费用。 Sophia 使用主会话模型。十个子代理默认使用 `openrouter/deepseek/deepseek-v4.1-flash-1214`。委派前请配置 OpenRouter 凭据并确认数据传输与费用，或将 `.pi/agents/*.md` 各岗位设为 `model: inherit` 请求继承父模型。安装后用 `pi --offline --list-models deepseek-v4.1-flash-1214` 检查离线目录，不验证凭据有效性或余额。
+3. 在仓库根目录运行 `pi`，确认可信后再授权。首次启动不要使用 `--offline`，Pi 需要安装项目扩展。用 `/login` 登录模型服务，`/model` 选择支持工具调用的模型。模板不提供账户或额度，多次委派可能增加费用。Sophia 使用主会话模型。委派前确认 OpenRouter 的费用和数据传输范围。Pi 1.10.0 内置目录缺少[团队默认型号](.pi/settings.json)，请先[核对可用性](docs/troubleshooting.md)或[统一更换模型](docs/configuration.md#team-model--团队模型)。
 4. 先发出一条只读请求，不需要 MCP 或联网搜索：
 
    > Sophia，请前台委派 verifier 读取 product/README.md，分别在根目录和 product/ 中查询 Git 根路径。禁止写入，等待完成后报告两个路径。委派失败请说明原因，不要代做。

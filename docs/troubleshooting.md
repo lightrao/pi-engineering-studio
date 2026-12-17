@@ -5,7 +5,7 @@
 | Creation stopped before Pi opened | Check the first failed command. If the repository was created but cloning failed, use [recovery](getting-started.md#restore-an-existing-studio), not `gh repo create` again. Inspect partial directories before retrying. |
 | `origin` points to the template | You cloned the source. Keep any edits safe and [create an independent studio](getting-started.md#create-a-repository) before adding product work. A local archive copy normally has no remote. |
 | No models or API key | Run `/login`, then `/model` in Pi. Use a tool-capable model with available quota. |
-| Sophia works but a child reports a model or billing error | Check the role’s `model:` and the run’s resolved model. Verify OpenRouter access and credit separately from the main session. See [role configuration](configuration.md). |
+| Sophia works but a child reports a model or billing error | Compare the resolved model with `subagents.defaultModel` and any overrides. Verify OpenRouter access and credit separately from the main session. See [role configuration](configuration.md). |
 | No delegation tool | Check `git rev-parse --show-toplevel` and start Pi there. Review trust and allow network access for the first package install. Restart and run `/subagents-doctor`. A standalone `pi list` without project trust can omit project packages. |
 | Wrong roles or no skills | Check `.pi/agents/`, `.agents/skills/` and `.pi/settings.json` are present. Review user-level overrides. Don't eject built-ins or duplicate the skills. |
 | An optional tool is missing | Check [shared tools](../TOOLING_REFERENCE.md#shared-tools), user extensions and the child transcript. The parent and child need not expose the same tools. Specialists use `tool_search`, not the personal gateway. |
@@ -16,9 +16,13 @@
 | No CodeGraph index | A tool response isn't a working index. See [CodeGraph](../TOOLING_REFERENCE.md#codegraph) after adding source. |
 | Unexpected costs | Stop extra runs in `/subagents-fleet`. Ask for one small task, no parallel delegation and no retries without approval. Check provider usage. |
 
-Pi 1.10.0’s bundled OpenRouter catalog lacks the pinned `1214` ID. Use `pi --offline --list-models deepseek-v4.1-flash-1214` to check local discovery. A configured credential can make a model visible without proving it works. If missing, check the current catalog in an online Pi session or explicitly select an available parent model via `model: inherit`; test a small authorized delegation before real work.
+Pi 1.10.0’s bundled OpenRouter catalog lacks the default `1214` ID. Check local discovery after setup. A match does not verify credentials or credit. If missing, check the live catalog or [choose another model](configuration.md#team-model--团队模型).
 
-中文：主会话成功不代表子代理有额度。用 `pi --list-models deepseek-v4.1-flash-1214` 核对 OpenRouter 条目，再单独检查凭据和余额。列表受凭据配置和本地目录影响，不证明凭据有效或有余额。Pi 1.10.0 内置目录不含 `1214`，缺失时在联网会话核对目录或改用 `model: inherit`，再用获准的最小任务验证。没有岗位先检查启动位置、信任和首次安装，再运行 `/subagents-doctor`。MCP 受阻时检查 `/mcp` 并重新审阅授权。主会话可用但专岗不可用时检查[桥接限制](../TOOLING_REFERENCE.md#specialist-bridge--专岗桥接范围)、同名覆盖和适配器版本。后台任务要看子会话实际调用记录，区分工具缺失、索引缺失和审查未完成。不要把写出文件当成通过验收。
+```sh
+pi --offline --list-models deepseek-v4.1-flash-1214
+```
+
+中文：以上命令只查本地目录。Pi 1.10.0 内置目录不含 `1214`，请核对联网目录或[更换团队模型](configuration.md#team-model--团队模型)，另查凭据和余额。没有岗位先检查启动位置、信任和首次安装，再运行 `/subagents-doctor`。MCP 受阻时检查 `/mcp` 并重新审阅授权。主会话可用但专岗不可用时检查[桥接限制](../TOOLING_REFERENCE.md#specialist-bridge--专岗桥接范围)、同名覆盖和适配器版本。后台任务要看子会话实际调用记录，区分工具缺失、索引缺失和审查未完成。不要把写出文件当成通过验收。
 
 [Return to setup](getting-started.md) · [安全说明](../SECURITY.md)
 

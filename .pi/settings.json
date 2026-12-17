@@ -9,6 +9,7 @@
   ],
   "defaultTools": ["+grep", "+find", "+ls", "+codemode", "+tool_search"],
   "subagents": {
+    "defaultModel": "openrouter/deepseek/deepseek-v4.1-flash-1214",
     "disableBuiltins": true,
     "agentExcludeDirs": ["../.agents/skills"]
   }

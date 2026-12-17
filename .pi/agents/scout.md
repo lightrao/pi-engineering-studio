@@ -1,11 +1,8 @@
 ---
 name: scout
-model: openrouter/deepseek/deepseek-v4.1-flash-1214
 description: 系统调查工程师
 advertise: true
-systemPromptMode: replace
 inheritProjectContext: true
-inheritSkills: false
 defaultContext: fresh
 allowedAgents:
 extensions: ../role-tools/search.ts, ../role-tools/specialist.ts

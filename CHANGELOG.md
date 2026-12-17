@@ -4,9 +4,9 @@ This log describes the upstream template, not the products created from it. [Cre
 
 ## Unreleased · 未发布
 
-Specialists now check effective project approvals and exclusions, reject unsupported definitions and report failures. Normal subagent launches use a fresh-context guard. Migrate the new project extension together with the delegate role (including its foreground guard) and recheck CodeGraph approval after the telemetry flag change. Role models and skills are unchanged. Use Pi’s own model list and Subagents diagnostics instead of the template preflight scripts.
+Specialists now check effective project approvals and exclusions, reject unsupported definitions and report failures. Normal subagent launches use a fresh-context guard. Migrate the new project extension together with the delegate role (including its foreground guard) and recheck CodeGraph approval after the telemetry flag change. The same ten roles now share `subagents.defaultModel`; migrate [project settings](.pi/settings.json) and roles together. Use Pi’s own model list and Subagents diagnostics instead of the template preflight scripts.
 
-中文：修复专岗审批与工具过滤，新增常规委派 fresh 保护。环境和岗位诊断交给 Pi 与 Subagents，仅保留桥接和委派扩展的回归测试。升级时同步新增扩展与 delegate 岗位，审阅 CodeGraph 命令，按需重新审批。模型继承请显式写 `model: inherit`，不要仅删除岗位模型行。
+中文：修复专岗审批与工具过滤，新增常规委派 fresh 保护。环境和岗位诊断交给 Pi 与 Subagents，仅保留桥接和委派扩展的回归测试。升级时同步新增扩展与 delegate 岗位，审阅 CodeGraph 命令，按需重新审批。十岗型号不变，改由项目设置统一指定。同步迁移岗位和设置，保留自选模型。
 
 ## [v0.3.2](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.2) · 2026-12-17 UTC
 

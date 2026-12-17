@@ -35,7 +35,7 @@ Already created it? From the parent directory, run `cd MyFirstApp && pi`. GitHub
    npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0
    ```
 
-3. Run `pi` from the repository root. Trust only reviewed code. Allow package installation on the first run. Use `/login` to connect a provider and `/model` to choose a model that supports tools. Model usage may cost money. No credentials or models are bundled. Sophia uses the main session model. All ten subagents default to `openrouter/deepseek/deepseek-v4.1-flash-1214`. Before delegating, authorize OpenRouter and review data sharing and charges, or set `model: inherit` in each `.pi/agents/*.md` to request the parent model. After installation, run `pi --offline --list-models deepseek-v4.1-flash-1214` to check offline discovery, not billing or access.
+3. Run `pi` from the repository root. Trust only reviewed code. Allow package installation on the first run. Use `/login` to connect a provider and `/model` to choose a model that supports tools. Model usage may cost money. No credentials or models are bundled. Sophia uses the main model. Before delegating, review OpenRouter costs and data sharing. The [team default](.pi/settings.json) is missing from Pi 1.10.0’s bundled catalog. [Check availability](docs/troubleshooting.md) or [change the default](docs/configuration.md#team-model--团队模型).
 4. Try a read-only check before building:
 
    > Sophia, delegate one foreground task to verifier. Read product/README.md and report the Git root from both the repository and product/. Do not write anything. Wait for the result. If delegation fails, tell me why; don't do it yourself.
