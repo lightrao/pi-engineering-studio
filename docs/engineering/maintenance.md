@@ -20,7 +20,7 @@ Project definitions are complete copies, not patches. Compare upstream and local
 
 ```sh
 node -p "require('./.pi/npm/node_modules/pi-subagents/package.json').version"
-git status --short -- .pi/settings.json .pi/agents .pi/role-tools .pi/mcp-adapter.json .agents/skills skills-lock.json
+git status --short -- .pi/extensions .pi/settings.json .pi/agents .pi/role-tools .pi/mcp-adapter.json .agents/skills skills-lock.json
 git diff HEAD -- .pi/agents
 diff -u .pi/npm/node_modules/pi-subagents/agents/scout.md .pi/agents/scout.md
 ```
@@ -40,6 +40,31 @@ node scripts/check-studio.mjs
 [The check](../../scripts/check-studio.mjs) uses the installed 0.90.0 discovery, skill injection and launch-plan code in a disposable directory. It copies only the relevant template files, isolates its user settings, checks cold-cache launch plans, specialist allowlists and mock approval denials, and removes the temporary directory. No model, index or server is required. For a product using the same team and both code services, run `node scripts/check-studio.mjs --product` after [setup](../../TOOLING_REFERENCE.md#mcp-setup). Revisit the internal imports and expectations when upgrading the package.
 
 中文：预期 10 个岗位、9 个展示、零固定绑定。检查全员编辑能力、专岗扩展白名单与模拟拒绝授权，模拟省略技能、单项、多项及手动技能过滤，检查 39 个上游技能的调用设置（15 个自动发现、24 个手动）、名称、锁文件中的来源及选中技能的实际路径、共享工具设置、仅 delegate 可再委派、服务默认值与空缓存启动计划。不核验内容哈希，也不证明后台服务或模型可用。运行前先审阅安装包。修改上游技能时核对脚本、许可、锁文件和来源。
+
+### Bridge and delegation checks · 桥接与委派回归
+
+Run from the repository root. Supply the installed Pi **package directory** containing `dist/index.js`, not its CLI shim. The integration test defaults to the user npm adapter; an optional first argument selects a different 7.0.1 package directory. [CI](../../.github/workflows/validate.yml) installs test dependencies before offline checks. No provider credentials are needed.
+
+~~~sh
+node scripts/check-environment.mjs
+node scripts/test-mcp-bridge.mjs
+node scripts/test-mcp-integration.mjs
+node scripts/test-role-isolation.mjs /path/to/@earendil-works/pi-coding-agent /path/to/pi-mcp-adapter
+~~~
+
+桥接测试覆盖配置拒绝、真实适配器临时审批、全局默认值变化、同名服务额外字段和工具排除。SDK 测试加载三个项目扩展，检查常规派工参数与拦截结果，不代表真实会话隔离。可另用 `node scripts/check-environment.mjs --models` 查询当前用户离线目录；不发推理请求，不验证余额、覆盖配置或扩展注册的模型。升级依赖时一起复核适配器私有接口、SDK 类型、工具过滤和启动计划，保留历史测试版本。
+
+### Local rehearsal · 本地模拟验收记录
+
+在 v0.3.2 基线的未发布改动副本里，用 Pi 1.10.0、Pi Subagents 0.90.0、Node 26.15.0 运行真实 CLI 和子会话。模型改接本机回环地址的脚本化响应，临时用户默认上下文设为 fork，关闭本轮任务的自动验收门槛。以下是一次性实测，不是 CI 覆盖项。
+
+- 在主会话历史和 delegate 输入分别放入不同合成标记，先请求显式 fork，再省略上下文。仅靠环境扩展时，前台 delegate 的 fork 成功且 worker 请求出现上级标记。为 delegate 显式加载保护扩展后，前后台均拒绝 fork，正常委派的 worker 请求不含两种标记。升级后要分别检查这两条路径。
+- 前后台各跑一次：delegate 调度 worker 写入求和函数，主会话分别调度 reviewer 读取文件、verifier 执行 Node 断言。空数组和含负数输入均通过。仅验证调度、读取、写入和命令执行，不证明模型能自主审查或默认验收门槛已通过。
+- 另用 Adapter 7.0.1 临时审批两个模拟 stdio 服务，全局设置 exposeResources 为 false。两端提供相同三个工具；worker 用 tool_search 仅发现并成功调用 Serena 的 find_symbol 和 CodeGraph 的 codegraph_explore，显式排除项未出现。未连接真实服务、账号或产品索引。
+
+### Live acceptance · 真实验收（另行授权）
+
+在独立副本用合成输入，请后台 delegate 让 worker 在 product/ 实现一个带空输入测试的求和函数。Sophia 安排两个独立 fresh 会话：reviewer 检查同一差异和边界，verifier 实际运行测试。检查两级委派记录、每次模型和工具、实际差异、测试退出码、审查结论及费用。仅在父历史放无敏感性的唯一标记，检查专岗请求是否包含该历史，不能用专岗口头回答代替请求记录。再按[工具检查](../getting-started.md#full-team-check)验证可选服务。若比较 delegate 的 replace 与 append，仅在第二个副本改模式，记录相同任务下的交接、上报和成本；不把尚未运行的计划记成通过。
 
 ## Child diagnostics · 后台任务排障
 

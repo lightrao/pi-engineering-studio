@@ -30,7 +30,7 @@ try {
   const agentDir = join(home, '.pi/agent');
   mkdirSync(agentDir, { recursive: true });
   Object.assign(process.env, { HOME: home, USERPROFILE: home, PI_CODING_AGENT_DIR: agentDir });
-  for (const path of ['.pi/settings.json', '.pi/mcp-adapter.json', '.pi/agents', '.pi/role-tools', '.agents/skills']) {
+  for (const path of ['.pi/settings.json', '.pi/mcp-adapter.json', '.pi/agents', '.pi/extensions', '.pi/role-tools', '.agents/skills']) {
     cpSync(join(src, path), join(root, path), { recursive: true });
   }
   const { discoverAgents } = await import('../.pi/npm/node_modules/pi-subagents/src/agents/agents.js');
@@ -111,15 +111,17 @@ try {
     const tools = join(root, '.pi/role-tools');
     const search = join(tools, 'search.ts');
     const specialist = join(tools, 'specialist.ts');
+    const guard = join(root, '.pi/extensions/studio-context.ts');
+    assert.ok(existsSync(guard), 'Missing studio context guard');
     assert.deepEqual(a.extensions, shadow ? undefined : [search, specialist], name);
     const exclusions = [];
     assert.deepEqual(a.excludeTools ?? [], exclusions, name);
-    assert.deepEqual(a.subagentOnlyExtensions ?? [], shadow ? [search] : [], name);
+    assert.deepEqual(a.subagentOnlyExtensions ?? [], shadow ? [search, guard] : [], name);
     const p = plan(a);
     assert.deepEqual(p.excludeTools, exclusions, name);
     assert.equal(p.explicitToolAllowlist, false, name);
     assert.equal(p.disableAmbientExtensions, !shadow, name);
-    assert.deepEqual(p.configuredExtensions, shadow ? [search] : [search, specialist], name);
+    assert.deepEqual(p.configuredExtensions, shadow ? [search, guard] : [search, specialist], name);
     assert.equal(p.fanoutAuthorized, shadow, name);
     assert.deepEqual(p.requiredChildTools, [], name);
   }
@@ -140,6 +142,7 @@ try {
     const def = config.mcpServers[server];
     assert.equal(def.disabled, false, server);
     assert.equal(def.directTools, 'search', server);
+    if (server === 'codegraph') assert.ok(def.args.includes('--no-telemetry'));
     const allowed = server === 'codegraph' ? ['codegraph_explore'] : [
       'initial_instructions', 'get_symbols_overview', 'find_symbol', 'find_referencing_symbols',
       'find_implementations', 'get_diagnostics_for_file', 'search_for_pattern',
@@ -151,28 +154,39 @@ try {
   config.mcpServers.notion = { disabled: false, url: 'https://example.invalid' };
   writeFileSync(configPath, JSON.stringify(config));
   const ctx = { cwd: root, isProjectTrusted: () => true };
-  const approve = async (loaded, context) => {
-    assert.equal(context.hasUI, false);
-    assert.equal(loaded.projectServerPolicy, 'ask');
-    assert.deepEqual([...loaded.projectServers.keys()], ['serena', 'codegraph']);
-    assert.equal(loaded.config.mcpServers.notion, undefined);
-    return { config: loaded.config, blockedServers: new Map() };
+  const seen = [];
+  const denied = new Map();
+  const adapter = {
+    parse: JSON.parse,
+    config: { loadMcpConfigWithSources: () => ({ config: json(configPath),
+      projectServers: new Map(['serena', 'codegraph'].map(name => [name, { path: configPath }])) }) },
+    types: { resolveToolPrefix: () => 'server', isToolAllowed: () => true },
+    trust: { applyProjectServerTrust: async (loaded, context) => {
+      assert.equal(context.hasUI, false);
+      assert.equal(loaded.projectServerPolicy, 'ask');
+      assert.equal(loaded.config.mcpServers.notion, undefined);
+      seen.push(...loaded.projectServers.keys());
+      return { config: loaded.config, blockedServers: denied };
+    } },
   };
-  const entries = await codeServers(ctx, approve);
-  assert.deepEqual(entries.map(e => e.name), ['serena', 'codegraph']);
+  const errors = [];
+  const run = () => codeServers(ctx, adapter, error => errors.push(error));
+  const entries = await run();
+  assert.deepEqual(seen, ['serena', 'codegraph']);
+  assert.deepEqual(entries.map(e => e.name), seen);
+  assert.deepEqual(errors, []);
   for (const { name, config: def } of entries) {
     assert.equal(def.exposure, 'hidden');
     assert.deepEqual(Object.keys(def.toolExposure), config.mcpServers[name].includeTools);
   }
-  assert.deepEqual(await codeServers({ ...ctx, isProjectTrusted: () => false }, approve), []);
-  const denied = await codeServers(ctx, async (...args) => ({
-    ...await approve(...args), blockedServers: new Map([['serena', true], ['codegraph', true]]),
-  }));
-  assert.deepEqual(denied, []);
+  assert.deepEqual(await codeServers({ ...ctx, isProjectTrusted: () => false }, adapter, assert.fail), []);
+  denied.set('serena', true).set('codegraph', true);
+  assert.deepEqual(await run(), []);
+  assert.equal(errors.length, 2);
+  denied.clear();
   config.mcpServers.serena.disabled = true;
   writeFileSync(configPath, JSON.stringify(config));
-  const partial = await codeServers(ctx, async ({ config }) => ({ config, blockedServers: new Map() }));
-  assert.deepEqual(partial.map(e => e.name), ['codegraph']);
+  assert.deepEqual((await run()).map(e => e.name), ['codegraph']);
   cpSync(join(src, '.pi/mcp-adapter.json'), configPath);
   const enabled = discover();
   assert.deepEqual(Object.keys(enabled).sort(), Object.keys(base).sort());

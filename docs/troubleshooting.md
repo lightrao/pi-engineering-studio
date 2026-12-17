@@ -16,7 +16,9 @@
 | No CodeGraph index | A tool response isn't a working index. See [CodeGraph](../TOOLING_REFERENCE.md#codegraph) after adding source. |
 | Unexpected costs | Stop extra runs in `/subagents-fleet`. Ask for one small task, no parallel delegation and no retries without approval. Check provider usage. |
 
-中文：主会话成功不代表子代理有额度。用 `pi --list-models deepseek-v4.1-flash-1214` 核对 OpenRouter 条目，再单独检查凭据和余额。模型列表不验证授权。没有岗位先检查启动位置、信任和首次安装，再运行 `/subagents-doctor`。MCP 受阻时检查 `/mcp` 并重新审阅授权。后台任务要看子会话实际调用记录，区分工具缺失、索引缺失和审查未完成。不要把写出文件当成通过验收。
+Pi 1.10.0’s bundled OpenRouter catalog lacks the pinned `1214` ID. The offline check reads locally available models without extensions. A configured credential can make a model visible without proving it works. If missing, check the current catalog in an online Pi session or explicitly select an available parent model via `model: inherit`; test a small authorized delegation before real work.
+
+中文：主会话成功不代表子代理有额度。用 `pi --list-models deepseek-v4.1-flash-1214` 核对 OpenRouter 条目，再单独检查凭据和余额。列表受凭据配置和本地目录影响，不证明凭据有效或有余额。Pi 1.10.0 内置目录不含 `1214`，缺失时在联网会话核对目录或改用 `model: inherit`，再用获准的最小任务验证。没有岗位先检查启动位置、信任和首次安装，再运行 `/subagents-doctor`。MCP 受阻时检查 `/mcp` 并重新审阅授权。主会话可用但专岗不可用时检查[桥接限制](../TOOLING_REFERENCE.md#specialist-bridge--专岗桥接范围)、同名覆盖和适配器版本。后台任务要看子会话实际调用记录，区分工具缺失、索引缺失和审查未完成。不要把写出文件当成通过验收。
 
 [Background task diagnostics · 后台任务排障](engineering/maintenance.md#child-diagnostics--后台任务排障) · [Return to setup](getting-started.md) · [安全说明](../SECURITY.md)
 

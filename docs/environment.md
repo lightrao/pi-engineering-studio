@@ -17,6 +17,8 @@ Baseline / 核对基线：[40e7071](https://github.com/lightrao/pi-engineering-s
 | [Pi MCP Adapter](https://github.com/nicobailon/pi-mcp-adapter) | 7.0.1 | Optional code services. [专岗](../.pi/role-tools/specialist.ts)依赖此版本读取审批；版本不符时不加载代码服务。 |
 | [Serena](https://github.com/oraios/serena) | serena-agent 2.1.0 · uv 0.13.9 | Optional CLI on PATH. 用 Python 3.13 安装；语言服务按产品另配。 |
 
+Run `node scripts/check-environment.mjs` from the studio root to compare local versions. 专岗按 Pi 用户目录下的 `npm/node_modules` 查找可选包，不查找 Git 或其他安装路径。下方命令为推荐基线；历史测试版本见[维护记录](engineering/maintenance.md)。
+
 Optional commands for a **new** user environment. Run only the lines you need, outside the repository. These change user settings. 新环境按需逐条执行；已有环境先查 `pi list` 和 `uv tool list`，不要覆盖现有配置。
 
 ```sh
@@ -32,7 +34,7 @@ Reference profile / 个人配置差异：`~/.pi/agent/settings.json` 中两个 P
 | Component / 组件 | Tracked / 随仓库分发 | Local action / 本地操作 |
 | --- | --- | --- |
 | [Pi Subagents](https://github.com/nicobailon/pi-subagents) 0.90.0 | [Package declaration and filters](../.pi/settings.json) | Review and allow project installation on first launch. 首次信任后由 Pi 安装到 `.pi/npm/`，不再全局安装。内置岗位、`council-mode` 和包内提示模板已排除。 |
-| [Team / 岗位](../.pi/agents/) | 9 specialists + `delegate` · [role tools](../.pi/role-tools/) | Sophia is the main session, not another install. 十岗默认 `openrouter/deepseek/deepseek-v4.1-flash-1214`；授权 OpenRouter，或移除各岗 `model:` 继承父模型并记录偏差。 |
+| [Team / 岗位](../.pi/agents/) | 9 specialists + `delegate` · [role tools](../.pi/role-tools/) | Sophia is the main session, not another install. 十岗默认 `openrouter/deepseek/deepseek-v4.1-flash-1214`；授权 OpenRouter，或改用 `model: inherit` 并核对[覆盖顺序](configuration.md)。 |
 | [Matt Pocock Skills](https://github.com/mattpocock/skills) | [39 copies](../.agents/skills/) · [source lock](../skills-lock.json) | No reinstall. 15 个可发现、24 个手动调用。[Skills CLI](https://github.com/vercel-labs/skills) 是维护工具，启动不需要重新拉取技能。 |
 | [Serena MCP](../.serena/project.yml) | Read-only / 只读，`language_servers: []` | Choose a language server for real product code. 空列表不是可用的符号分析环境。 |
 | [CodeGraph](https://github.com/colbymchenry/codegraph) | [MCP command](../.pi/mcp-adapter.json) · `@colbymchenry/codegraph@1.6.5` | `npx` may download the package. 有源码后审查索引范围，按[索引指南](../TOOLING_REFERENCE.md#codegraph)在仓库根目录初始化；缓存不是项目索引。 |

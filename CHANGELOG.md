@@ -2,6 +2,12 @@
 
 This log describes the upstream template, not the products created from it. [Create a studio](https://github.com/lightrao/pi-engineering-studio/generate) from the default branch or [reproduce a specific release](docs/getting-started.md#reproduce-a-release).
 
+## Unreleased · 未发布
+
+Specialists now check effective project approvals and exclusions, reject unsupported definitions and report failures. Normal subagent launches use a fresh-context guard. Migrate the new project extension together with the delegate role (including its foreground guard) and recheck CodeGraph approval after the telemetry flag change. Role models and skills are unchanged.
+
+中文：修复专岗审批与工具过滤，新增常规委派 fresh 保护、环境预检和回归测试。升级时同步新增扩展与 delegate 岗位，审阅 CodeGraph 命令，按需重新审批。模型继承请显式写 `model: inherit`，不要仅删除岗位模型行。
+
 ## [v0.3.2](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.2) · 2026-12-17 UTC
 
 [Environment guide](docs/environment.md) · [Reproduce this release](docs/getting-started.md#reproduce-a-release) · [v0.3.1 → v0.3.2](https://github.com/lightrao/pi-engineering-studio/compare/v0.3.1...v0.3.2)

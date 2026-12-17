@@ -1,25 +1,34 @@
-import { createMcpExtension, getAgentDir, type ExtensionAPI } from '@earendil-works/pi-coding-agent';
-import { existsSync, readFileSync } from 'node:fs';
+import { createMcpExtension, getAgentDir, type ExtensionAPI, type LoadedMcpConfig } from '@earendil-works/pi-coding-agent';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { codeServers } from './servers.mjs';
+import { pathToFileURL } from 'node:url';
+import { codeServers, loadAdapter } from './servers.mjs';
 
-// No ambient adapter, global MCP files, personal gateways or unapproved subprocesses.
+// No ambient adapter, personal gateway or unapproved subprocess. Reset on reload.
 export default async function specialist(pi: ExtensionAPI) {
   const packages = join(getAgentDir(), 'npm/node_modules');
   const adapter = join(packages, 'pi-mcp-adapter');
-  let servers = [];
+  let config: LoadedMcpConfig = { servers: [], errors: [] };
   pi.on('session_start', async (_, ctx) => {
-    servers = [];
+    config = { servers: [], errors: [] };
     if (!ctx.isProjectTrusted() || !existsSync(join(adapter, 'package.json'))) return;
-    // The approval reader is internal to the pinned adapter. Fail closed on upgrades.
-    if (JSON.parse(readFileSync(join(adapter, 'package.json'), 'utf8')).version !== '7.0.1') {
-      ctx.ui.notify('Studio code tools require a reviewed pi-mcp-adapter 7.0.1 approval reader.', 'warning');
-      return;
+    const report = (message: string) => {
+      config.errors.push(message);
+      if (!ctx.hasUI) console.warn(message);
+    };
+    try {
+      config.servers = await codeServers(ctx, await loadAdapter(adapter), report);
+    } catch {
+      report('Studio code tools unavailable: verify user npm installation of pi-mcp-adapter 7.0.1.');
     }
-    const { applyProjectServerTrust } = await import(join(adapter, 'dist/project-server-trust.js'));
-    servers = await codeServers(ctx, applyProjectServerTrust);
   });
-  await createMcpExtension({ loadConfig: () => ({ servers, errors: [] }) })(pi);
+  await createMcpExtension({ loadConfig: () => config })(pi);
   const web = join(packages, 'pi-web-access/dist/index.js');
-  if (existsSync(web)) await (await import(web)).default(pi);
+  if (existsSync(web)) {
+    try {
+      await (await import(pathToFileURL(web).href)).default(pi);
+    } catch {
+      console.warn('Studio Web unavailable: verify user npm installation of pi-web-access.');
+    }
+  }
 }

@@ -29,7 +29,8 @@
         "-y",
         "@colbymchenry/codegraph@1.6.5",
         "serve",
-        "--mcp"
+        "--mcp",
+        "--no-telemetry"
       ],
       "directTools": "search",
       "disabled": false,

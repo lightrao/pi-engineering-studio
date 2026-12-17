@@ -86,10 +86,10 @@ Check out the intended branch if it is not the default. Follow [first session](#
 
 1. Read [Security](../SECURITY.md). Install [Pi](https://github.com/earendil-works/pi/tree/v1.10.0/packages/coding-agent) if needed: `npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0`. This installs the CLI for your user environment, not inside the product. Check `pi --version`.
 2. Run `pi` at the new repository root. Review trust prompts. On a trusted first launch Pi installs `pi-subagents@0.90.0` in `.pi/npm/`. Do not start offline. The roles and 39 Matt Pocock skills are already present; no export or skill install is needed.
-3. Use `/login` with a supported subscription or API key, then `/model`. Use a tool-capable model. Check provider charges before delegating: each child can make several model calls. Never paste credentials into chat or commit them. Sophia uses the main session model. All ten subagents default to `openrouter/deepseek/deepseek-v4.1-flash-1214`. Before delegating, authorize OpenRouter and review data sharing and charges, or remove `model:` from each `.pi/agents/*.md` file to inherit the parent model.
+3. Use `/login` with a supported subscription or API key, then `/model`. Use a tool-capable model. Check provider charges before delegating: each child can make several model calls. Never paste credentials into chat or commit them. Sophia uses the main session model. All ten subagents default to `openrouter/deepseek/deepseek-v4.1-flash-1214`. Before delegating, authorize OpenRouter and review data sharing and charges, or set `model: inherit` in each `.pi/agents/*.md` to request the parent model. After installation, run `node scripts/check-environment.mjs --models` to check offline discovery, not billing or access.
 4. Run `/subagents-doctor`, then the [read-only check](../README.md#quick-start). Inspect the actual result. Try the [counter](examples/software-development.md) next. If the extension isn't available, restart in the same root after installation.
 
-中文：在仓库根目录运行 `pi`，检查后信任项目。首次安装需要访问 npm。用 `/login` 登录服务、`/model` 选择支持工具的模型，留意子会话费用。Sophia 使用主会话模型。十个子代理默认使用 `openrouter/deepseek/deepseek-v4.1-flash-1214`。委派前请配置 OpenRouter 凭据并确认数据传输与费用，或删除 `.pi/agents/*.md` 各文件中的 `model:` 行以继承父会话模型。执行 `/subagents-doctor` 后尝试[中文只读检查](../README.zh-CN.md#第一次使用)。
+中文：在仓库根目录运行 `pi`，检查后信任项目。首次安装需要访问 npm。用 `/login` 登录服务、`/model` 选择支持工具的模型，留意子会话费用。Sophia 使用主会话模型。十个子代理默认使用 `openrouter/deepseek/deepseek-v4.1-flash-1214`。委派前请配置 OpenRouter 凭据并确认数据传输与费用，或将 `.pi/agents/*.md` 各岗位设为 `model: inherit` 请求继承父模型。安装后用 `node scripts/check-environment.mjs --models` 检查离线目录，不验证凭据有效性或余额。执行 `/subagents-doctor` 后尝试[中文只读检查](../README.zh-CN.md#第一次使用)。
 
 ## Full team check
 
@@ -100,4 +100,4 @@ Run one check at a time. Use [optional setup](../TOOLING_REFERENCE.md) only for 
 - **Serena:** after configuring a language server, ask a background reviewer to discover the named tools via `tool_search`, call `initial_instructions`, locate a known product symbol with `find_symbol` and check a known caller with `find_referencing_symbols`. No edits.
 - **CodeGraph:** after indexing product source, ask a background scout to discover and use `codegraph_explore` with the absolute studio root as `projectPath`, a known symbol as `query` and `maxFiles: 1`. Verify file, source and caller against the checkout. Don't build the index during the check.
 
-中文：先在没有可选扩展的环境核对本地任务，再在已配置的环境用原岗位检查 Web、Serena 和 CodeGraph。需要环境扩展时明确指定后台执行。工具缺失、授权不足、索引缺失和查询未命中是不同问题。参见[排障](troubleshooting.md)。
+中文：先在没有可选扩展的环境核对本地任务，再在已配置的环境用原岗位检查 Web、Serena 和 CodeGraph。下列后台检查是推荐流程；专岗显式扩展在前台也可加载。依赖环境扩展的 delegate 需要后台执行。工具缺失、授权不足、索引缺失和查询未命中是不同问题。参见[排障](troubleshooting.md)。

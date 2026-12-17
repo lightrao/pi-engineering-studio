@@ -20,7 +20,7 @@ Sophia 交代目标、授权范围和验收依据，按任务用 `options.skill`
 
 全员可以使用 edit、write、工具发现、Serena 和 CodeGraph。编辑限于本次授权范围，明确只读的任务不得写入。运行验证使用约定的环境和临时数据。scout、reviewer、verifier 仅在任务要求时联网，其余岗位按需使用 Web。
 
-只有 Sophia 与后台 delegate 可通过个人适配器访问 Notion。九个专岗必须用 fresh 上下文，不得通过 Shell、Web、凭据或其他路径访问 Notion，不向专岗转交 Notion 内容或含该内容的历史。工具配置不是沙箱；需要强制隔离时使用独立账号、文件和网络边界。
+只有 Sophia 与后台 delegate 可通过个人适配器访问 Notion。Sophia 与 delegate 每次委派都显式指定 `options.context: "fresh"`，只提供完成任务所需的已授权输入。九个专岗必须用 fresh 上下文，不得通过 Shell、Web、凭据或其他路径访问 Notion，不向专岗转交 Notion 内容或含该内容的历史。工具配置不是沙箱；需要强制隔离时使用独立账号、文件和网络边界。
 
 个人服务、凭据、生产资源、环境变更、建分支、工单变更、提交、推送、部署、发布及不可逆操作均需用户明确授权。私有资料仅在获准的本地环境内处理。
 

@@ -1,0 +1,30 @@
+name: Studio checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  template:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: Prepare test dependencies (no install scripts)
+        run: |
+          npm install --prefix .pi/npm --no-save --ignore-scripts pi-subagents@0.90.0
+          npm install --prefix "$RUNNER_TEMP/studio" --no-save --ignore-scripts \
+            @earendil-works/pi-coding-agent@1.10.0 pi-mcp-adapter@7.0.1 typescript@6.0.2 @types/node@26
+      - name: Offline regression and Pi SDK checks
+        run: |
+          deps="$RUNNER_TEMP/studio/node_modules"
+          node scripts/check-studio.mjs
+          node scripts/test-mcp-bridge.mjs
+          node scripts/test-mcp-integration.mjs "$deps/pi-mcp-adapter"
+          node scripts/test-role-isolation.mjs "$deps/@earendil-works/pi-coding-agent" "$deps/pi-mcp-adapter"
+          cp -R .pi/role-tools .pi/extensions "$RUNNER_TEMP/studio/"
+          cd "$RUNNER_TEMP/studio"
+          "$deps/.bin/tsc" --noEmit --allowJs --strict --skipLibCheck --module nodenext --target es2023 --types node role-tools/*.ts extensions/*.ts

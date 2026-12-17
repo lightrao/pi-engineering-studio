@@ -2,9 +2,9 @@
 
 Start with the [charter](../AGENTS.md), [roles](../.pi/agents/) and [settings](../.pi/settings.json). Sophia is the main session. The ten roles share [Pi's tool settings](../TOOLING_REFERENCE.md#shared-tools). Role prompts and skills define responsibilities, **not isolated permissions**. Before using a personal profile, review its extensions, services and parent instructions. See [security](../SECURITY.md).
 
-The ten role files specify a default OpenRouter model. Remove a role’s `model:` line to inherit its parent’s model instead.
+Use `model: inherit` to request the immediate parent model. Removing `model:` leaves room for `subagents.defaultModel`. Per-run and role overrides can supersede either choice. See [model precedence](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/models.md).
 
-十份岗位文件随模板分发模型标识，不含凭据。删除某个岗位的 `model:` 行即可恢复继承父会话模型。
+十岗默认走 OpenRouter。优先级从高到低：单次指定、提供商岗位覆盖、普通岗位覆盖、岗位 `model:`、`subagents.defaultModel`、父会话模型。`model: inherit` 明确选择直接上级的模型；嵌套委派时上级可能是 delegate。
 
 | Role | Responsibility |
 | --- | --- |
@@ -21,7 +21,7 @@ The ten role files specify a default OpenRouter model. Remove a role’s `model:
 
 Built-ins are disabled. All roles retain edit/write. Only the unlisted delegate has nested delegation enabled, limited to the nine specialists. Use background delegate for personal integrations. Specialists use explicit [role extensions](../.pi/role-tools/), not ambient extensions. See [role selection](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md#tool-and-extension-selection).
 
-**Fresh vs fork.** All roles default to fresh. Do not fork a parent transcript into a specialist: it may contain Notion data. Pass only authorized task inputs.
+**Fresh vs fork.** All roles default to fresh. Do not fork a parent transcript into a specialist: it may contain Notion data. Pass only authorized task inputs. The [project guard](../.pi/extensions/studio-context.ts) inserts `options.context: "fresh"` on ordinary `subagent` launches and rejects `fork` and `profile`. Without the hook, the [global default](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/configuration.md#defaultsubagentcontext) in the user extension config outranks role defaults. See [limits](../SECURITY.md).
 
 **Skills.** [Pi](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/docs/skills.md) discovers 39 shared skills under `.agents/skills/`. The `../.agents/skills` exclusion is relative to `.pi/` and affects role scanning only. [Pi Subagents](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/agents.md#skills) resolves `skillPath` relative to the role file, so every role can locate [Matt’s project copies](../.agents/skills/) without preselecting any. Sophia may pass `options.skill` on a task. The child receives metadata and paths for on-demand `read`, not the full text. Verify the resolved paths: missing files can trigger fallback discovery or warnings. See the [lockfile](../skills-lock.json).
 
@@ -31,12 +31,12 @@ Built-ins are disabled. All roles retain edit/write. Only the unlisted delegate 
 {
   "agent": "worker",
   "task": "在 product/ 计分器中实现重置功能。已确认从公开按钮验证：加两次再重置，显示 0。仅修改计分器及其测试。",
-  "options": { "skill": "tdd" },
+  "options": { "context": "fresh", "skill": "tdd" },
   "async": false
 }
 ```
 
-普通调查可以省略 `options.skill`；多项用逗号分隔，如 `"options": { "skill": "tdd, diagnosing-bugs" }`。选择只对本次委派生效。用 fresh 核对实际路径；fork 还可能看到父会话目录。手动技能保留用户入口。详见[任务交接](engineering/workflow.md)。
+普通调查可以省略 `options.skill`；多项用逗号分隔，如 `"options": { "context": "fresh", "skill": "tdd, diagnosing-bugs" }`。选择只对本次委派生效。用 fresh 核对实际路径；fork 还可能看到父会话目录。手动技能保留用户入口。详见[任务交接](engineering/workflow.md)。
 
 ## Configuration boundaries · 配置边界
 
@@ -65,5 +65,7 @@ A new studio inherits repository files, not the creator’s Pi profile. Start Pi
 ## Updating a studio · 更新已有工作室
 
 A template copy has independent Git history. Compare [releases](../CHANGELOG.md), selectively migrate reviewed changes on a branch, and preserve `product/`, custom roles, local settings, licenses and credentials. From v0.2.0, migrate role files, charter, workflow and offline check together. Remove fixed `skills` fields, retain `skillPath` and migrate `.pi/role-tools/` with the new role files. Re-enable only reviewed services. Repeat the [first check](getting-started.md#first-session) and [background checks](getting-started.md#full-team-check).
+
+从 v0.3.2 迁移时一起审阅 `.pi/agents/delegate.md` 中的 `subagentOnlyExtensions`、`.pi/extensions/studio-context.ts`、`.pi/role-tools/` 和 `.pi/mcp-adapter.json`，重启后核对扩展及 CodeGraph 新命令的审批。不要复制旧审批文件。
 
 从 v0.2.0 升级时一起核对岗位、章程、工作方法和离线脚本。保留产品与个人设置，同步岗位扩展和 MCP 配置，保留原版技能。运行 `node scripts/check-studio.mjs`，重启后用 `/subagents-doctor` 和实际委派复核。已启用两个代码服务的产品见[产品检查](engineering/maintenance.md#offline-check--离线核对岗位和技能)。

@@ -22,7 +22,7 @@ Install only what you need, **outside the template**. These commands change your
 
 ```sh
 # Optional background web research
-pi install npm:pi-web-access@0.48.0
+pi install npm:pi-web-access@0.49.0
 # Optional project MCP services
 pi install npm:pi-mcp-adapter@7.0.1
 # Only for Serena
@@ -30,7 +30,7 @@ uv tool install -p 3.13 'serena-agent==2.1.0'
 serena --version
 ```
 
-Pi Web Access can expose `web_search`, `fetch_content`, `get_search_content` and `source_check`. Depending on [activation settings](https://github.com/nicobailon/pi-web-access/tree/v0.48.0), use `web_enable` first if offered. No role requires all four tools. Without live access, distinguish reviewing supplied sources from independently retrieving them.
+Pi Web Access can expose `web_search`, `fetch_content`, `get_search_content` and `source_check`. Depending on [activation settings](https://github.com/nicobailon/pi-web-access/tree/v0.49.0), use `web_enable` first if offered. No role requires all four tools. Without live access, distinguish reviewing supplied sources from independently retrieving them.
 
 ## MCP setup
 
@@ -39,7 +39,15 @@ Pi Web Access can expose `web_search`, `fetch_content`, `get_search_content` and
 3. Check the service in `/mcp`, exercise a known query and restart Pi after first discovery. Use the same role for a [background check](docs/getting-started.md#full-team-check). A changed definition, installation or product copy may require new approval or refreshed metadata.
 4. Leave `directTools: "search"` and the service filters in place. For Sophia and background delegate use the adapter's [discovery tools](https://github.com/nicobailon/pi-mcp-adapter/blob/v7.0.1/docs/tools.md), e.g. `mcp({ search: "find_symbol" })` or `mcp({ server: "codegraph" })`. Call the discovered tool through the gateway or directly when offered. No role needs a strict `mcp:` selector or preloaded cache. To retire a service, finish running tasks, use `/mcp-adapter disable serena` or `/mcp-adapter disable codegraph`, then restart.
 
-专岗通过 `tool_search` 查找 `mcp__serena__find_symbol` 或 `mcp__codegraph__codegraph_explore`，没有通用 mcp 网关。扩展从 Pi 用户目录的 npm/node_modules 读取可选 Web 包和 7.0.1 适配器。仅复用该项目已保存的精确命令审批，不自动批准。依赖[此版本内部审批接口](https://github.com/nicobailon/pi-mcp-adapter/blob/v7.0.1/project-server-trust.ts)；版本变化时专岗停用代码服务，复核后再升级。个人 Notion 不存在时不补建。后台 delegate 继承个人扩展，强制前台不会自动加载。
+专岗通过 `tool_search` 查找 `mcp__serena__find_symbol` 或 `mcp__codegraph__codegraph_explore`，没有通用 mcp 网关。扩展从 Pi 用户目录的 npm/node_modules 读取可选 Web 包和 7.0.1 适配器。仅复用该项目已保存的精确命令审批，不自动批准。依赖[此版本内部审批接口](https://github.com/nicobailon/pi-mcp-adapter/blob/v7.0.1/project-server-trust.ts)；版本变化时专岗停用代码服务，复核后再升级。个人 Notion 不存在时不补建。后台 delegate 继承个人扩展，强制前台不会自动加载。保留 delegate 的 `subagentOnlyExtensions` 中的搜索和委派保护扩展，确保前台再委派也执行 fresh 检查。
+
+### Specialist bridge · 专岗桥接范围
+
+The bridge reads adapter configuration to compare definitions; only locally defined `serena` and `codegraph` can reach the specialist registry. It checks saved approval against the effective definition. It accepts the `exposeResources` default but never forwards a personal server or inherited launch fields. Changed CodeGraph arguments (`--no-telemetry`) require review and may require fresh approval.
+
+- 项目文件支持 JSONC。`disabled` 缺省为启用，仍须审批。保留 `directTools: "search"`，`includeTools` 必须列出原始工具名，不支持包含通配符；`excludeTools` 按适配器选择器优先排除，全部排除时不注册服务。
+- 仅支持 stdio 字面量命令和参数、绝对 `cwd`、字面量 `env`、`description` 和正整数 `requestTimeoutMs`（转秒）。不支持动态变量、命令取密、额外执行字段或需逐工具批准的策略。专岗服务保持 `hidden`，只开放选中工具。
+- 同名全局配置引入额外字段时拒绝该服务，不将个人配置降级为专岗配置。排查来源、保存审批和子会话诊断；不要为消除报错放宽个人安全策略。
 
 ### Product acceptance · 产品验收
 
