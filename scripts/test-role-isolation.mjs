@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -51,6 +51,13 @@ try {
   } finally {
     console.warn = warn;
   }
+  const roles = new URL('../.pi/agents/', import.meta.url);
+  const delegate = readFileSync(new URL('delegate.md', roles), 'utf8');
+  assert.match(delegate, /^subagentOnlyExtensions: .*\.\.\/extensions\/studio-context\.ts/m, 'Keep the foreground delegate guard');
+  for (const file of readdirSync(roles).filter(f => f.endsWith('.md') && f !== 'delegate.md')) {
+    const header = readFileSync(new URL(file, roles), 'utf8').split(/^---\r?$/m)[1];
+    assert.match(header, /^extensions: \.\.\/role-tools\/search\.ts, \.\.\/role-tools\/specialist\.ts$/m, file);
+  }
   const [guard] = loaded[0].handlers.get('tool_call');
   const call = input => guard({ toolName: 'subagent', input });
   for (const input of [{ agent: 'worker' }, { agent: 'delegate', options: { skill: 'tdd' } }, { workflow: true }]) {
@@ -61,6 +68,7 @@ try {
   for (const input of [{ context: 'fork' }, { options: { context: 'fork' } }, { options: { context: 'profile' } }]) {
     assert.equal((await call(input)).block, true);
   }
+  for (const options of [null, 'bad', []]) assert.equal((await call({ options })).block, true);
   const list = { action: 'list' };
   await call(list);
   assert.deepEqual(list, { action: 'list' });

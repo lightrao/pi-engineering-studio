@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { codeServers, loadAdapter } from '../.pi/role-tools/servers.mjs';
+import { codeServers, convertServer, loadAdapter } from '../.pi/role-tools/servers.mjs';
 
 const pkg = resolve(process.argv[2] ?? join(process.env.PI_CODING_AGENT_DIR || join(homedir(), '.pi/agent'), 'npm/node_modules/pi-mcp-adapter'));
 const template = JSON.parse(readFileSync(new URL('../.pi/mcp-adapter.json', import.meta.url)));
@@ -35,6 +35,20 @@ try {
     }
     assert.equal((await applyProjectServerTrust(loaded, ctx)).blockedServers.size, 0);
   }
+  assert.deepEqual(await codeServers({ ...ctx, isProjectTrusted: () => false }, adapter, assert.fail), []);
+  for (const text of [undefined, '{', '{}', 'null', '{"mcpServers":[]}']) {
+    if (text !== undefined) writeFileSync(project, text);
+    assert.deepEqual(await names(), []);
+    assert.match(errors.pop(), /mcp-adapter.json/);
+  }
+  for (const patch of [
+    { includeTools: undefined }, { includeTools: [] }, { includeTools: ['*'] }, { includeTools: [1] },
+    { excludeTools: 'allowed' }, { excludeTools: [null] }, { disabled: 'false' }, { args: 'not-array' },
+    { env: { MODE: '!command' } }, { env: { MODE: '${TOKEN}' } }, { cwd: '../other' },
+    { args: ['$env:TOKEN'] }, { command: '{env:COMMAND}' },
+    { requestTimeoutMs: 'bad' }, { url: 'https://example.invalid' }, { approveTools: true }, { inheritEnv: false },
+  ]) assert.throws(() => convertServer('serena', { ...template.mcpServers.serena, ...patch }, {}, adapter.types));
+  assert.ok(template.mcpServers.codegraph.args.includes('--no-telemetry'));
   save(project, template);
   const personal = { notion: { command: 'never-start-this', env: { PRIVATE: 'synthetic-marker' } } };
   save(globalPath, { settings: { exposeResources: false }, mcpServers: personal });
@@ -53,8 +67,22 @@ try {
   await approve();
   assert.deepEqual(await names(), ['codegraph']);
   assert.ok(!JSON.stringify([await run(), errors]).includes('synthetic-marker'));
-  save(globalPath, { settings: { approveTools: true }, mcpServers: personal });
-  assert.deepEqual(await names(), []);
+  save(globalPath, { mcpServers: personal });
+  await approve();
+  for (const approveTools of [true, 'destructive', ['find_symbol']]) {
+    save(globalPath, { settings: { approveTools }, mcpServers: personal });
+    assert.deepEqual(await names(), []);
+  }
+  for (const requestTimeoutMs of [0, -1]) {
+    save(globalPath, { settings: { approveTools: [], requestTimeoutMs }, mcpServers: personal });
+    const entries = await codeServers({ ...ctx, cwd: '.' }, adapter, assert.fail);
+    assert.deepEqual(entries.map(e => e.name), ['serena', 'codegraph']);
+    for (const {name, config} of entries) {
+      assert.equal(config.timeout, undefined);
+      assert.equal(config.exposure, 'hidden');
+      assert.deepEqual(Object.keys(config.toolExposure), template.mcpServers[name].includeTools);
+    }
+  }
   save(globalPath, { mcpServers: personal });
   const def = template.mcpServers.serena;
   delete def.disabled;

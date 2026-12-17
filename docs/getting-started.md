@@ -41,7 +41,7 @@ git rev-parse 'v0.3.2^{commit}'
 git fsck --no-dangling
 ```
 
-Both revisions should match the commit listed in the [v0.3.2 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.2) target. This identifies the template files, not your main session model, user extensions or transitive dependencies. For the next checks, follow [First session](#first-session) and [offline verification](engineering/maintenance.md#offline-check--离线核对岗位和技能).
+Both revisions should match the commit listed in the [v0.3.2 release](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.2) target. This identifies the template files, not your main session model, user extensions or transitive dependencies. For the next checks, follow [First session](#first-session).
 
 中文：v0.3.2 是附注标签。标签对象与提交的哈希不同；上面的 `^{commit}` 解析到提交，应与 HEAD 一致。检出标签进入 detached HEAD 属正常现象。若提交不符，先检查远端与版本，不要直接启动项目扩展。
 
@@ -84,12 +84,9 @@ Check out the intended branch if it is not the default. Follow [first session](#
 
 ## First session
 
-1. Read [Security](../SECURITY.md). Install [Pi](https://github.com/earendil-works/pi/tree/v1.10.0/packages/coding-agent) if needed: `npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0`. This installs the CLI for your user environment, not inside the product. Check `pi --version`.
-2. Run `pi` at the new repository root. Review trust prompts. On a trusted first launch Pi installs `pi-subagents@0.90.0` in `.pi/npm/`. Do not start offline. The roles and 39 Matt Pocock skills are already present; no export or skill install is needed.
-3. Use `/login` with a supported subscription or API key, then `/model`. Use a tool-capable model. Check provider charges before delegating: each child can make several model calls. Never paste credentials into chat or commit them. Sophia uses the main session model. All ten subagents default to `openrouter/deepseek/deepseek-v4.1-flash-1214`. Before delegating, authorize OpenRouter and review data sharing and charges, or set `model: inherit` in each `.pi/agents/*.md` to request the parent model. After installation, run `node scripts/check-environment.mjs --models` to check offline discovery, not billing or access.
-4. Run `/subagents-doctor`, then the [read-only check](../README.md#quick-start). Inspect the actual result. Try the [counter](examples/software-development.md) next. If the extension isn't available, restart in the same root after installation.
+Follow [Quick start](../README.md#quick-start) for installation, model selection and a read-only verifier task. Use `/subagents-doctor` if delegation is missing. Check the [model catalog and credentials](troubleshooting.md) before retrying.
 
-中文：在仓库根目录运行 `pi`，检查后信任项目。首次安装需要访问 npm。用 `/login` 登录服务、`/model` 选择支持工具的模型，留意子会话费用。Sophia 使用主会话模型。十个子代理默认使用 `openrouter/deepseek/deepseek-v4.1-flash-1214`。委派前请配置 OpenRouter 凭据并确认数据传输与费用，或将 `.pi/agents/*.md` 各岗位设为 `model: inherit` 请求继承父模型。安装后用 `node scripts/check-environment.mjs --models` 检查离线目录，不验证凭据有效性或余额。执行 `/subagents-doctor` 后尝试[中文只读检查](../README.zh-CN.md#第一次使用)。
+参照[第一次使用](../README.zh-CN.md#第一次使用)安装和授权。确认 verifier 实际返回两个相同的 Git 根路径，再尝试[计分器](examples/software-development.md)。
 
 ## Full team check
 

@@ -8,6 +8,10 @@ Review [role extensions](.pi/role-tools/) before trusting the project. Sophia an
 
 Review the [project launch guard](.pi/extensions/studio-context.ts). Where loaded, it sets ordinary `subagent` calls to fresh and blocks non-fresh requests. It does not filter task text, project files, management actions or independent RPC and shell launches. An explicit fork outside this path can copy private history. The shared CodeGraph MCP command disables [usage telemetry](https://github.com/colbymchenry/codegraph/tree/v1.6.5#telemetry); separate CLI runs have their own settings.
 
+**Session sharing publishes content.** Never request `share: true` for private work. A secret Gist is readable by anyone with the link. For an account-wide opt-out see [Subagents configuration](https://github.com/nicobailon/pi-subagents/blob/v0.90.0/docs/configuration.md#disabledfeatures).
+
+不要分享私人会话。恢复任务可能保留历史；fresh 不清除已有记录。要禁用扩展的 Gist 分享，用户可自行在 Pi 用户目录的 `extensions/subagent/config.json` 的 `disabledFeatures` 列表加入 `session-sharing` 并重启。模板不修改个人设置。
+
 **Delegation can change providers.** All ten [roles](.pi/agents/) default to OpenRouter, even when Sophia uses another provider. Before delegating, confirm that the task, project context and tool outputs may be sent to OpenRouter and the selected upstream provider. A fresh context does not keep the task local.
 
 **委派前核对数据去向。** 十个子代理默认经 OpenRouter 调用 DeepSeek，费用和数据处理条款可能与主会话不同。只准本地处理的材料不得交给外部模型。切换 Sophia 的模型不会覆盖岗位的显式配置。

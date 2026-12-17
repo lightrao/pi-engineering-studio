@@ -46,20 +46,20 @@ Pi Web Access can expose `web_search`, `fetch_content`, `get_search_content` and
 The bridge reads adapter configuration to compare definitions; only locally defined `serena` and `codegraph` can reach the specialist registry. It checks saved approval against the effective definition. It accepts the `exposeResources` default but never forwards a personal server or inherited launch fields. Changed CodeGraph arguments (`--no-telemetry`) require review and may require fresh approval.
 
 - 项目文件支持 JSONC。`disabled` 缺省为启用，仍须审批。保留 `directTools: "search"`，`includeTools` 必须列出原始工具名，不支持包含通配符；`excludeTools` 按适配器选择器优先排除，全部排除时不注册服务。
-- 仅支持 stdio 字面量命令和参数、绝对 `cwd`、字面量 `env`、`description` 和正整数 `requestTimeoutMs`（转秒）。不支持动态变量、命令取密、额外执行字段或需逐工具批准的策略。专岗服务保持 `hidden`，只开放选中工具。
+- 仅支持 stdio 字面量命令和参数、绝对 `cwd`、字面量 `env`、`description` 和整数 `requestTimeoutMs`（正值转秒，非正值用默认超时）。不支持动态变量、命令取密、额外执行字段或需逐工具批准的策略。全局 `approveTools` 只接受未设置、`false` 或空数组；不推测非空名单是否与专岗无关。专岗服务保持 `hidden`，只开放选中工具。
 - 同名全局配置引入额外字段时拒绝该服务，不将个人配置降级为专岗配置。排查来源、保存审批和子会话诊断；不要为消除报错放宽个人安全策略。
 
 ### Product acceptance · 产品验收
 
-1. 在工作室根目录运行 `node scripts/check-studio.mjs --product`。它检查团队配置、开关、只读模式、语言列表和产品及索引目录的初步迹象，不验证语言支持、索引内容或服务可用性。
+1. 在工作室根目录核对 Serena 的只读配置和产品语言服务器，确认 CodeGraph 已按授权范围索引产品源码。
 2. 选取一个有已知跨文件调用方的产品符号。让 Sophia 用一次并行后台委派，分别让两个 fresh scout 通过 Serena 的 `find_symbol`、`find_referencing_symbols` 和 CodeGraph 的 `codegraph_explore` 查询。禁止改文件、建索引或代为授权。
-3. 核对两份子会话的真实工具记录、定义、调用位置和源码。若服务缺失、结果不符或仅文本命中，记录缺口，按[排障指南](docs/engineering/maintenance.md#child-diagnostics--后台任务排障)处理，不把工具可见当作通过。
+3. 核对两份子会话的真实工具记录、定义、调用位置和源码。若服务缺失、结果不符或仅文本命中，记录缺口，按[排障指南](docs/troubleshooting.md)处理，不把工具可见当作通过。
 
 ## Serena
 
 Run Pi from the studio root. `--project .` activates it. Use distinct directory names. [Project configuration](.serena/project.yml) fixes `agent_interface: tools` for individually named operations instead of the REPL, and `read_only: true` disables Serena edits. Leave those in place. Before enabling Serena configure a supported language server for **your product**, e.g. `language_servers: [typescript]` for a JS/TS product using LSP. The template's empty list is not a working symbol setup. Use `.serena/project.local.yml` for private overrides. Check [languages](https://github.com/oraios/serena/blob/v2.1.0/docs/01-about/020_programming-languages.md) and [interfaces](https://github.com/oraios/serena/blob/v2.1.0/docs/02-usage/050_configuration.md#agent-interfaces).
 
-中文：先配置语言服务并核对已知符号与引用。只命中文本不等于符号功能正常；若能查定义却查不到已知调用方，检查语言服务项目范围，参见[隔离验证](docs/engineering/maintenance.md#local-smoke-check--本次隔离验证)。仅看到 `serena_repl` 时先查接口、服务定义和缓存，不要为此放开适配器的工具过滤。
+中文：先配置语言服务并核对已知符号与引用。只命中文本不等于符号功能正常；若能查定义却查不到已知调用方，检查语言服务项目范围，参见[隔离验证](https://github.com/lightrao/pi-engineering-studio/blob/5f761156e502395158e65cf9d524ebcaddd689d1/docs/engineering/maintenance.md#local-smoke-check--本次隔离验证)。仅看到 `serena_repl` 时先查接口、服务定义和缓存，不要为此放开适配器的工具过滤。
 
 ## CodeGraph
 

@@ -35,7 +35,7 @@ gh repo create MyFirstApp --template lightrao/pi-engineering-studio --private --
    npm install -g --ignore-scripts @earendil-works/pi-coding-agent@1.10.0
    ```
 
-3. 在仓库根目录运行 `pi`，确认可信后再授权。首次启动不要使用 `--offline`，Pi 需要安装项目扩展。用 `/login` 登录模型服务，`/model` 选择支持工具调用的模型。模板不提供账户或额度，多次委派可能增加费用。 Sophia 使用主会话模型。十个子代理默认使用 `openrouter/deepseek/deepseek-v4.1-flash-1214`。委派前请配置 OpenRouter 凭据并确认数据传输与费用，或将 `.pi/agents/*.md` 各岗位设为 `model: inherit` 请求继承父模型。安装后用 `node scripts/check-environment.mjs --models` 检查离线目录，不验证凭据有效性或余额。
+3. 在仓库根目录运行 `pi`，确认可信后再授权。首次启动不要使用 `--offline`，Pi 需要安装项目扩展。用 `/login` 登录模型服务，`/model` 选择支持工具调用的模型。模板不提供账户或额度，多次委派可能增加费用。 Sophia 使用主会话模型。十个子代理默认使用 `openrouter/deepseek/deepseek-v4.1-flash-1214`。委派前请配置 OpenRouter 凭据并确认数据传输与费用，或将 `.pi/agents/*.md` 各岗位设为 `model: inherit` 请求继承父模型。安装后用 `pi --offline --list-models deepseek-v4.1-flash-1214` 检查离线目录，不验证凭据有效性或余额。
 4. 先发出一条只读请求，不需要 MCP 或联网搜索：
 
    > Sophia，请前台委派 verifier 读取 product/README.md，分别在根目录和 product/ 中查询 Git 根路径。禁止写入，等待完成后报告两个路径。委派失败请说明原因，不要代做。
@@ -48,7 +48,7 @@ gh repo create MyFirstApp --template lightrao/pi-engineering-studio --private --
 - 从根目录启动 Pi。源码、资产、文档和测试放在 [product/](product/README.md)，产品命令在其中运行，不另建仓库。每份副本独立维护，不自动同步母版。
 - 按专长委派，工程师自主选择工具。9 个展示岗位和主管替身 `delegate` 通过[岗位提示词](.pi/agents/)标明身份。Sophia 按任务用 `options.skill` 选配技能，岗位零固定绑定。保留 [Matt 的 39 个技能](.agents/skills/)的原版调用设置：15 个可自动发现、24 个仅手动调用。另有一个可自动发现的 `pi-subagents` 指南。Serena 和 CodeGraph 已配置为开启；有源码后按[工具说明](TOOLING_REFERENCE.md#mcp-setup)完成授权和验证。
 - 全员保留 `edit`、`write` 和工具发现。只有 Sophia 与后台 `delegate` 继承个人 Notion 适配器，两者均可调度九个专岗。只读要求是工作约定，不是沙箱。需要强制隔离时先准备[受限环境](SECURITY.md)。
-- [协作章程](AGENTS.md) · [岗位分工](docs/engineering/team.md) · [工作方法](docs/engineering/workflow.md) · [定制](docs/configuration.md) · [工具配置](TOOLING_REFERENCE.md) · [维护与对照实验](docs/engineering/maintenance.md)
+- [协作章程](AGENTS.md) · [岗位分工](docs/engineering/team.md) · [工作方法](docs/engineering/workflow.md) · [定制](docs/configuration.md) · [工具配置](TOOLING_REFERENCE.md) · [升级检查](docs/engineering/maintenance.md)
 
 ## 许可和致谢
 

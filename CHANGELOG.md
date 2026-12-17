@@ -4,9 +4,9 @@ This log describes the upstream template, not the products created from it. [Cre
 
 ## Unreleased · 未发布
 
-Specialists now check effective project approvals and exclusions, reject unsupported definitions and report failures. Normal subagent launches use a fresh-context guard. Migrate the new project extension together with the delegate role (including its foreground guard) and recheck CodeGraph approval after the telemetry flag change. Role models and skills are unchanged.
+Specialists now check effective project approvals and exclusions, reject unsupported definitions and report failures. Normal subagent launches use a fresh-context guard. Migrate the new project extension together with the delegate role (including its foreground guard) and recheck CodeGraph approval after the telemetry flag change. Role models and skills are unchanged. Use Pi’s own model list and Subagents diagnostics instead of the template preflight scripts.
 
-中文：修复专岗审批与工具过滤，新增常规委派 fresh 保护、环境预检和回归测试。升级时同步新增扩展与 delegate 岗位，审阅 CodeGraph 命令，按需重新审批。模型继承请显式写 `model: inherit`，不要仅删除岗位模型行。
+中文：修复专岗审批与工具过滤，新增常规委派 fresh 保护。环境和岗位诊断交给 Pi 与 Subagents，仅保留桥接和委派扩展的回归测试。升级时同步新增扩展与 delegate 岗位，审阅 CodeGraph 命令，按需重新审批。模型继承请显式写 `model: inherit`，不要仅删除岗位模型行。
 
 ## [v0.3.2](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.3.2) · 2026-12-17 UTC
 
@@ -36,13 +36,13 @@ Serena and CodeGraph are enabled but still require project approval, a language 
 
 中文：全员保留编辑与写入工具。主管替身 `delegate` 默认在后台运行，可调度九个专岗。只有 Sophia 与后台助手继承个人 Notion 适配器；专岗默认使用全新上下文和独立扩展。这不是系统级隔离。两项代码服务已开启，仍需逐项目审批和准备语言服务、索引。已有工作室不会自动升级。
 
-[Checks · 验证](docs/engineering/maintenance.md#v030-发行复核)：离线岗位、技能及权限检查通过。隔离的 Pi SDK 会话使用模拟服务验证了专岗工具发现与 Notion 排除；未验证真实外部服务、完整嵌套委派或产品交付。
+[Checks · 验证](https://github.com/lightrao/pi-engineering-studio/blob/5f761156e502395158e65cf9d524ebcaddd689d1/docs/engineering/maintenance.md#v030-发行复核)：离线岗位、技能及权限检查通过。隔离的 Pi SDK 会话使用模拟服务验证了专岗工具发现与 Notion 排除；未验证真实外部服务、完整嵌套委派或产品交付。
 
 ## [v0.2.1](https://github.com/lightrao/pi-engineering-studio/releases/tag/v0.2.1) · 2026-12-16 UTC
 
 [v0.2.0 → v0.2.1](https://github.com/lightrao/pi-engineering-studio/compare/v0.2.0...v0.2.1) · [Reproduce this release](docs/getting-started.md#reproduce-a-release)
 
-Keep nine advertised roles and the unlisted fallback `delegate`. Shorter role prompts and charter; per-task `options.skill` replaces 15 fixed bindings. Only worker and designer retain the default `edit` and `write` tools. Shell access remains. See [migration](docs/configuration.md#updating-a-studio--更新已有工作室) and [local checks](docs/engineering/maintenance.md#v021-本地候选验收).
+Keep nine advertised roles and the unlisted fallback `delegate`. Shorter role prompts and charter; per-task `options.skill` replaces 15 fixed bindings. Only worker and designer retain the default `edit` and `write` tools. Shell access remains. See [migration](docs/configuration.md#updating-a-studio--更新已有工作室) and [local checks](https://github.com/lightrao/pi-engineering-studio/blob/5f761156e502395158e65cf9d524ebcaddd689d1/docs/engineering/maintenance.md#v021-本地候选验收).
 
 中文：保留 9 个展示岗位和备用助手，精简章程与岗位职责。Sophia 按任务选配技能，保留 Matt 原版 39 个技能和 MCP 配置。八个岗位排除编辑工具，仍可通过 Shell 写入。更新离线检查，使用 OpenRouter `deepseek/deepseek-v4.1-flash-1214` 验证零、单、双技能三种前台只读委派。未验证后台服务或完整产品交付。
 
@@ -50,17 +50,17 @@ Keep nine advertised roles and the unlisted fallback `delegate`. Shorter role pr
 
 **Release commit · 发行提交**: [`3d00d434ece86db96dd611165584adca10b24232`](https://github.com/lightrao/pi-engineering-studio/commit/3d00d434ece86db96dd611165584adca10b24232) · [v0.1.0 → v0.2.0](https://github.com/lightrao/pi-engineering-studio/compare/v0.1.0...v0.2.0) · [Reproduce this release](docs/getting-started.md#reproduce-a-release)
 
-All ten roles share [Pi's configured tools](TOOLING_REFERENCE.md#shared-tools) instead of per-role allowlists. **This expands shell, write and extension access.** Review [security](SECURITY.md) before upgrading. Web and MCP are optional. Serena and CodeGraph start disabled. The project also disables the adapter entry named `notion`. All 39 Matt skills retain upstream invocation settings. Only the delegation guide remains from the package (no council or prompts). Eight roles have 15 explicit bindings; role prompts and the charter define deliverables. Reviewer can inspect fixed revisions with Git. See [migration](docs/configuration.md#updating-a-studio--更新已有工作室) and [offline checks](docs/engineering/maintenance.md#offline-check--离线核对岗位和技能).
+All ten roles share [Pi's configured tools](TOOLING_REFERENCE.md#shared-tools) instead of per-role allowlists. **This expands shell, write and extension access.** Review [security](SECURITY.md) before upgrading. Web and MCP are optional. Serena and CodeGraph start disabled. The project also disables the adapter entry named `notion`. All 39 Matt skills retain upstream invocation settings. Only the delegation guide remains from the package (no council or prompts). Eight roles have 15 explicit bindings; role prompts and the charter define deliverables. Reviewer can inspect fixed revisions with Git. See [migration](docs/configuration.md#updating-a-studio--更新已有工作室) and [offline checks](https://github.com/lightrao/pi-engineering-studio/blob/5f761156e502395158e65cf9d524ebcaddd689d1/docs/engineering/maintenance.md#offline-check--离线核对岗位和技能).
 
 中文：10 个固定岗位共享工具，按职责和任务范围自主选用。所有岗位都可能执行命令、写入文件和使用外部服务；升级前应复查环境。两个代码服务默认关闭，项目另行屏蔽名为 `notion` 的适配器服务。39 个 Matt 技能沿用原版调用设置。包内只保留委派指南和扩展，不加载会议技能和六个模板。8 个岗位共 15 项绑定。交付要求写入岗位提示词和章程，新增离线检查。下方首版验证不代表本次变更。
 
-Added a [maintenance guide](docs/engineering/maintenance.md) for controlled comparisons, role upgrades, offline skill checks and background task diagnostics. Earlier prototype observations are separate from release results.
+Added a [maintenance guide](https://github.com/lightrao/pi-engineering-studio/blob/5f761156e502395158e65cf9d524ebcaddd689d1/docs/engineering/maintenance.md) for controlled comparisons, role upgrades, offline skill checks and background task diagnostics. Earlier prototype observations are separate from release results.
 
 Documentation: added [one-command local and hosted creation](README.md#create-and-start-in-one-command), [recovery after reinstalling](docs/getting-started.md#restore-an-existing-studio), release verification, version selection and [instructions for existing studios](docs/configuration.md). That documentation update alone did not change runtime settings.
 
 ### Verification · 验证范围
 
-The offline check passed with Pi Subagents 0.90.0: ten roles, 15 skill bindings across eight roles, upstream invocation flags (15 discoverable and 24 manual), no nested launches, and cold-cache launch plans. This is not a live MCP test. See the [release checks and separate historical results](docs/engineering/maintenance.md#local-smoke-check--本次隔离验证).
+The offline check passed with Pi Subagents 0.90.0: ten roles, 15 skill bindings across eight roles, upstream invocation flags (15 discoverable and 24 manual), no nested launches, and cold-cache launch plans. This is not a live MCP test. See the [release checks and separate historical results](https://github.com/lightrao/pi-engineering-studio/blob/5f761156e502395158e65cf9d524ebcaddd689d1/docs/engineering/maintenance.md#local-smoke-check--本次隔离验证).
 
 On macOS arm64 with Node.js 26.15.0 and Pi 1.10.0, an anonymous clone of [02d4b2a](https://github.com/lightrao/pi-engineering-studio/commit/02d4b2a159a07ff7bfd8132bdf67db1f242f0df7) installed Pi Subagents 0.90.0 on first trusted launch with an empty user profile and npm cache. RPC listed 61 commands, including 40 skills and `subagents-doctor`. In a separate authenticated session in the clone, GPT-6.3 Astra delegated to a foreground verifier with fresh context. It read the product placeholder and returned matching Git roots. No tracked or untracked changes remained. Only release documentation changed after this check.
 

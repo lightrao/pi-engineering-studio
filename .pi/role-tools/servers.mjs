@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { isAbsolute, join } from 'node:path';
+import { isAbsolute, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 
@@ -27,7 +27,9 @@ const literal = value => typeof value === 'string' && !value.includes('\0') && !
 // This is a deliberately narrow stdio profile, not a second adapter. In particular,
 // never turn an env value into a shell command or a selector into a Pi wildcard.
 export function convertServer(name, def, settings, types) {
-  if (Object.keys(def).some(key => !fields.has(key)) || settings.approveTools ||
+  const { approveTools = false } = settings;
+  const noApproval = approveTools === false || (Array.isArray(approveTools) && !approveTools.length);
+  if (!noApproval || Object.keys(def).some(key => !fields.has(key)) ||
       (def.disabled !== undefined && def.disabled !== false) ||
       (def.directTools !== undefined && def.directTools !== 'search') ||
       (def.exposeResources !== undefined && typeof def.exposeResources !== 'boolean')) {
@@ -50,17 +52,17 @@ export function convertServer(name, def, settings, types) {
   const tools = includeTools.filter(t => types.isToolAllowed(t, name, prefix, includeTools, excludeTools));
   if (!tools.length) return;
   const ms = def.requestTimeoutMs ?? settings.requestTimeoutMs;
-  if (ms !== undefined && (!Number.isSafeInteger(ms) || ms <= 0)) throw new Error('invalid request timeout');
+  if (ms !== undefined && !Number.isSafeInteger(ms)) throw new Error('invalid request timeout');
   return { command, args, ...(env && { env }), ...(cwd && { cwd }),
-    ...(description !== undefined && { description }), ...(ms && { timeout: ms / 1000 }),
+    ...(description !== undefined && { description }), ...(ms > 0 && { timeout: ms / 1000 }),
     exposure: 'hidden', toolExposure: Object.fromEntries(tools.map(t => [t, 'deferred'])),
   };
 }
 
 export async function codeServers(ctx, adapter, report) {
   if (!ctx.isProjectTrusted()) return [];
-  const { cwd } = ctx;
-  const source = join(cwd, '.pi/mcp-adapter.json');
+  const cwd = resolve(ctx.cwd);
+  const source = adapter.config.getProjectPiConfigPath(cwd);
   let raw, effective;
   try {
     raw = adapter.parse(readFileSync(source, 'utf8')).mcpServers;

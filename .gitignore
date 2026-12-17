@@ -1,4 +1,5 @@
 # Local tool state, not part of a studio template.
+/.pi/subagents/schedules/
 /.codegraph/
 /.serena/memories/
 .DS_Store
